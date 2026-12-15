@@ -1,11 +1,13 @@
 """Draw a labelled floor plan of each furnished module.
 
-usage: render_plan.py --game <Barotrauma install folder> --out <folder>
+usage: render_plan.py --game <Barotrauma install folder> --out <folder> [--only <key>]
 
 Bare pieces are grey, added pieces, added and rerouted wires green, doors, hatches, stairs
 and ladders red, reserved floor space blue.  One PNG per module goes into the
 ``--out`` folder, which should be outside the repository.  The plans are
 drawn from the in-memory build, so a table that fails a check still draws.
+``--only`` draws one table, by its ``key``; ``--layouts`` reads the tables
+from another folder (such as drafts from ``tools/draft_layout.py``).
 """
 
 from __future__ import annotations
@@ -97,15 +99,20 @@ def render(module: bm.BuiltModule, bare: bm.SubDoc, game: bm.GameData, out: Path
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Render every placement table."""
+    """Render every placement table, or the one ``--only`` names."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--game", required=True, type=Path, help="Barotrauma install folder")
     parser.add_argument("--out", required=True, type=Path, help="folder for the PNG files")
+    parser.add_argument("--only", help="key of the one table to draw")
+    parser.add_argument("--layouts", type=Path, default=bm.LAYOUT_DIR, help="table folder")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     try:
         game = bm.load_game(args.game)
-        for lay in bm.load_layouts():
+        layouts = [lay for lay in bm.load_layouts(args.layouts) if args.only in (None, lay.key)]
+        if not layouts:
+            raise bm.BuildError(f"no placement table with key {args.only}")
+        for lay in layouts:
             bare_text = bm.read_sub(args.game / lay.bare_file)
             sources = {k: bm.read_sub(args.game / v) for k, v in lay.sources.items()}
             module = bm.furnish(lay, bare_text, sources, game)

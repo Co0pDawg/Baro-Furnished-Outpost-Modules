@@ -122,11 +122,104 @@ ALLOWED_IDENTIFIERS = frozenset(
         # wiring for the basin planters and their junction box
         "redwire",
         "junctionbox",
-        # empty storage for planting supplies (basin only, checked empty)
-        "suppliescabinet",
+        # more furniture and decoration items
+        "op_boxcart",
+        "op_clothesrack",
+        "op_metalchair",
+        "op_circusposter.png",
+        "op_clownposter1",
+        "op_clownposter2",
+        "op_directionsign.png",
+        "op_electricalstoresign",
+        "op_medicalstoresign",
+        "op_hiringsign.png",
+        "op_plaque.png",
+        "op_shipyardsign1.png",
+        "op_shipyardsign2.png",
+        "op_gardenbags1",
+        "op_gardenbags2",
+        "op_gardendistiller",
+        "op_inkpainting",
+        "op_trophy2",
+        "op_lightbox2",
+        "op_researchtable",
+        "op_researchcontainmenttank1",
+        "op_researchcontainmenttank3",
+        "op_workbenchlamp",
+        "opdeco_bunks1",
+        "opdeco_chair2",
+        "opdeco_officechair",
+        "opdeco_hospitalbed",
+        "opdeco_medcurtain",
+        "opdeco_medcurtain2",
+        "opdeco_surgicallights",
+        "opdeco_xrayscreen",
+        "opdeco_xrayscreen3",
+        "opdeco_screen01",
+        "opdeco_screen02",
+        "opdeco_screen03",
+        "opdeco_screen04",
+        "shop_decoration09",
+        "shop_decoration15",
+        "shop_decoration16",
+        "shop_shelf4",
+        "neonlights",
+        "neonlightv",
+        # structures without a physics body (check "solid" refuses one with a body)
+        "opdeco_box4",
+        "opdeco_box5",
+        "opdeco_boxes2",
+        "opdeco_computer",
+        "opdeco_monitor01",
+        "opdeco_monitor02",
+        "opdeco_desk",
+        "opdeco_officedesk1",
+        "opdeco_officedesk3",
+        "opdeco_officeshelf1",
+        "opdeco_officeshelf2",
+        "opdeco_shelflarge",
+        "opdeco_shelfmedium",
+        "opdeco_shelfsmall",
+        "opdeco_largetable2",
+        "opdeco_medbench",
+        "opdeco_toolrack2",
+        "opdeco_tongs",
+        "opdeco_hrcalendar",
+        "opdeco_hrelectricpanel",
+        "opdeco_hrsign",
+        "opdeco_hrsign2",
+        "opdeco_hrsign3",
+        "opdeco_nuclearsign",
+        "opdeco_subblueprint1",
+        "opdeco_subblueprint3",
+        "blueprint_orca",
+        "blueprint_typhon",
+        "engineerequipment02",
+        "metal_box3",
+        "metal_box4",
+        "finadeco02",
+        "finadeco07",
+        "finadeco10",
+        "trolley01",
+        "trolley02",
+        "shovel",
+        "ersign",
+        "labelsiconmedical",
+        "labelsletterc",
+        "labelsletterw",
+        "labelscaptureitnumber0",
+        "labelscaptureitnumber5",
+        "opbgshopa1",
     }
     | {f"labelscaptureitletter{c}" for c in "abcdefghijklmnopqrstuvwxyz"}
 )
+# Structures whose identifier starts with one of these are allowed too.
+ALLOWED_STRUCTURE_PREFIXES = ("cableholder", "decowire", "opbg_")
+# Painted backdrops: each must fit inside one room of the bare module (check "allowed").
+BACKDROP_PATTERN = re.compile(r"^opbg")
+# Pieces only a module whose bare prefab category is FARMING_CATEGORY may hold.
+FARMING_ONLY = frozenset({"largeplanter", "smallplanter", "growlight", "hydroponicplanter"})
+FARMING_CATEGORY = "farming"
 # Identifiers matching this pattern are refused even if someone adds them to
 # the allow-list: free gear, loot and the grim outpost decoration.
 DENIED_PATTERN = re.compile(
@@ -135,8 +228,25 @@ DENIED_PATTERN = re.compile(
     r"|weapon(?!holder)|gun|ammo"
 )
 # Containers sold as storage that must be built empty (check "allowed").
-EMPTY_LOCKERS = frozenset({"suppliescabinet"})
+EMPTY_LOCKERS = frozenset(
+    {
+        "suppliescabinet",
+        "medcabinet",
+        "mediumsteelcabinet",
+        "steelcabinet",
+        "securesteelcabinet",
+        "opdeco_cabinetsdorm",
+        "opdeco_medcompartment1",
+    }
+)
+# The storage that must be able to hold seeds and fertilizer (the basin's).
+PLANTING_STORAGE = "suppliescabinet"
 # Saved tag that vanilla items name as their preferred container (loot spawn).
+# Loot rule: items spawn in, or are put away into, a container whose tags match a
+# PreferredContainer primary or secondary tag of the item, and ContainerTags.xml
+# lists the tags a container may be given.  So an added container keeps no saved
+# tag from either list (GameData.container_tags, plus this one) unless its prefab
+# has that tag itself, and its AutoFill is off.
 LOOT_TAG = "outpostsupplycab"
 PLANTING_SUPPLIES = ("fertilizer",)
 PLANTING_SUPPLY_TAG = "seed"
@@ -462,6 +572,21 @@ class GameData:
     catalog: Mapping[str, CatalogEntry]
     module_prefabs: Mapping[str, ET.Element]
     game_version: str
+    # Every PreferredContainer primary/secondary tag and every ContainerTags.xml tag.
+    container_tags: frozenset[str] = frozenset()
+    # The name each buildable bare module shows in the build menu, by prefab identifier.
+    module_names: Mapping[str, str] = field(default_factory=dict)
+
+    def loot_tags(self, identifier: str) -> frozenset[str]:
+        """Return the saved tags an added container of ``identifier`` must not keep."""
+        prefab = self.items.get(identifier.lower())
+        own = prefab.tags if prefab is not None else frozenset()
+        return (self.container_tags | {LOOT_TAG}) - own
+
+    def category(self, bare_prefab: str) -> str:
+        """Return the build-menu category of a bare module prefab, lower case."""
+        entry = self.module_prefabs.get(bare_prefab.lower())
+        return (entry.get("category", "") if entry is not None else "").lower()
 
     def base_price(self, identifier: str) -> int:
         """Return an item's vanilla base price, failing if it has none.
@@ -562,7 +687,61 @@ def load_game(game: Path) -> GameData:
         if el.tag == "PurchasableOutpostModule"
     }
     version = _xml(game / dlc_list).get("gameversion", "")
-    return GameData(items, frozenset(solid), stairs, catalog, modules, version)
+    container_tags: set[str] = set()
+    for package in (VANILLA_PACKAGE, dlc_list):
+        for path in _package_files(game, package, ["Item"]):
+            for el in _xml(path).iter():
+                if el.tag.lower() == "preferredcontainer":
+                    for attr in ("primary", "secondary"):
+                        container_tags.update(_split_tags(_ci(el, attr) or ""))
+        for path in _package_files(game, package, ["ContainerTag"]):
+            container_tags.update(
+                _split_tags(",".join(c.get("identifier", "") for c in _xml(path)))
+            )
+    names = load_module_names(game, modules)
+    return GameData(
+        items, frozenset(solid), stairs, catalog, modules, version, frozenset(container_tags), names
+    )
+
+
+def _split_tags(text: str) -> set[str]:
+    return {t.strip().lower() for t in text.split(",") if t.strip()}
+
+
+def load_module_names(game: Path, modules: Mapping[str, ET.Element]) -> dict[str, str]:
+    """Return the English build-menu name of every DLC module, by prefab identifier.
+
+    As PurchasableOutpostModulePrefab.DisplayName: the prefab's ``name`` text tag,
+    else ``Submarine.Name.<root name of the module file>``.  Only modules whose
+    file is in the DLC (``%ModDir%``) are buildable bare modules; a module whose
+    name has no English text is left out.
+    """
+    texts: dict[str, str] = {}
+    for package in (VANILLA_PACKAGE, DLC_DIR / "filelist.xml"):
+        for path in _package_files(game, package, ["Text"]):
+            if "english" not in path.as_posix().lower():
+                continue
+            for el in _xml(path):
+                texts.setdefault(el.tag.lower(), (el.text or "").strip())
+    out: dict[str, str] = {}
+    for ident, el in modules.items():
+        modulefile = el.get("modulefile", "")
+        if not modulefile.startswith("%ModDir%"):
+            continue
+        tag = el.get("name", "")
+        if not tag:
+            path = game / DLC_DIR / modulefile.replace("%ModDir%/", "")
+            try:
+                with gzip.open(path, "rb") as f:
+                    head = f.read(4096).decode("utf-8-sig", "replace")
+            except OSError as err:
+                raise BuildError(f"cannot read {path.name}: {err}") from err
+            m = re.search(r'<Submarine [^>]*?\bname="([^"]*)"', head)
+            tag = f"submarine.name.{m.group(1) if m else path.stem}"
+        name = texts.get(tag.lower(), "")
+        if name:
+            out[ident] = name
+    return out
 
 
 def _item_prefab(ident: str, raw: Mapping[str, ET.Element]) -> ItemPrefab:
@@ -716,6 +895,7 @@ class Layout:
     exceptions: Mapping[int, str] = field(default_factory=dict)
     reserved: tuple[ReservedArea, ...] = ()
     reroutes: tuple[RerouteSpec, ...] = ()
+    summary: str = ""  # the README table's "Furniture added" cell
 
     @property
     def identifier(self) -> str:
@@ -772,6 +952,7 @@ LAYOUT_KEYS = frozenset(
         "reroutes",
         "exceptions",
         "reserved",
+        "summary",
     }
 )
 PIECE_KEYS = frozenset(
@@ -898,6 +1079,7 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
         exceptions=exceptions,
         reserved=tuple(reserved),
         reroutes=tuple(reroutes),
+        summary=str(data.get("summary", "")),
     )
 
 
@@ -1173,18 +1355,22 @@ def _piece_text(
     head = set_attr(head, "ID", str(new_id))
     head = set_attr(head, "rect", rect.text())
     ident = attrs.get("identifier", "").lower()
-    if text.startswith("<Item ") and (ident in game.catalog or p.fixed):
-        tags = [t for t in attrs.get("Tags", "").split(",") if t]
-        if "Tags" not in attrs:
+    body = text[len(text[: text.index(">") + 1]) :]
+    if text.startswith("<Item "):
+        sellable = ident in game.catalog or p.fixed
+        if sellable and "Tags" not in attrs:
             raise BuildError(f"{where}: item has no Tags attribute")
-        # A fixed piece drops the tag, so no catalogue can pick it up.
-        drop = {LOOT_TAG, DETACHABLE} if p.fixed else {LOOT_TAG}
+        tags = [t for t in attrs.get("Tags", "").split(",") if t]
+        prefab = game.items.get(ident)
+        container = "<ItemContainer " in body or (prefab is not None and prefab.has_container)
+        drop = set(game.loot_tags(ident)) if container else {LOOT_TAG}
+        if p.fixed:  # a fixed piece drops the tag, so no catalogue can pick it up
+            drop.add(DETACHABLE)
         kept = [t for t in tags if t.strip().lower() not in drop]
-        if not p.fixed and DETACHABLE not in (t.strip().lower() for t in kept):
+        if sellable and not p.fixed and DETACHABLE not in (t.strip().lower() for t in kept):
             kept.append(DETACHABLE)
         if kept != tags:
             head = set_attr(head, "Tags", ",".join(kept))
-    body = text[len(text[: text.index(">") + 1]) :]
 
     def remap(m: re.Match[str]) -> str:
         ids = m.group(1)
@@ -1201,6 +1387,8 @@ def _piece_text(
         return f'contained="{re.sub(r"\d+", one, ids)}"'
 
     body = re.sub(r'contained="([^"]*)"', remap, body)
+    if p.empty:  # an emptied planter also loses its saved water and fertilizer
+        body = re.sub(r"<Planter [^>]*>", _clean_planter, body)
     body, n = re.subn(r'AutoFill="[^"]*"', 'AutoFill="False"', body)
     if ident in EMPTY_LOCKERS:
         if not p.empty:
@@ -1208,6 +1396,13 @@ def _piece_text(
         if n == 0:
             raise BuildError(f"{where}: storage has no AutoFill attribute to switch off")
     return head + body
+
+
+def _clean_planter(m: re.Match[str]) -> str:
+    tag = m.group(0)
+    for attr in ("CurrentWater", "Fertilizer"):
+        tag = re.sub(rf'(\s{attr}=)"[^"]*"', r'\1"0"', tag)
+    return tag
 
 
 def module_price(
@@ -1408,6 +1603,20 @@ def check_detachable(ctx: ModuleContext) -> list[str]:
     return errors
 
 
+def is_allowed(ident: str, kind: str) -> bool:
+    """Return True if a table may add ``ident`` (an ``Item`` or ``Structure``).
+
+    Farming-only pieces count as allowed here; check "allowed" also limits them
+    to farming modules.
+    """
+    ident = ident.lower()
+    if DENIED_PATTERN.search(ident):
+        return False
+    if ident in ALLOWED_IDENTIFIERS | EMPTY_LOCKERS | FARMING_ONLY:
+        return True
+    return kind == "Structure" and ident.startswith(ALLOWED_STRUCTURE_PREFIXES)
+
+
 def check_allowed(ctx: ModuleContext) -> list[str]:
     """Only allow-listed, non-loot pieces, empty containers, clean planters."""
     errors = []
@@ -1416,9 +1625,13 @@ def check_allowed(ctx: ModuleContext) -> list[str]:
         for m in re.finditer(r'contained="([^"]*)"', e.text):
             for i in re.findall(r"\d+", m.group(1)):
                 contained_ids[int(i)] = e.id or 0
+    category = ctx.game.category(ctx.layout.bare_prefab)
+    rooms = [h.rect for h in ctx.bare.entities if h.kind == "Hull" and h.rect]
     for e in ctx.added:
         ident = e.ident
-        if ident not in ALLOWED_IDENTIFIERS or DENIED_PATTERN.search(ident):
+        if ident in FARMING_ONLY and category != FARMING_CATEGORY:
+            errors.append(f"{ident} {e.id} is for farming modules only")
+        elif not is_allowed(ident, e.kind):
             errors.append(f"{ident} {e.id} is not on the allow-list")
         if e.id in contained_ids:  # nothing may sit inside an added item
             errors.append(f"{ident} {e.id} sits inside item {contained_ids[e.id]}")
@@ -1426,8 +1639,22 @@ def check_allowed(ctx: ModuleContext) -> list[str]:
             errors += _locker_errors(ctx, e, contained_ids)
         if 'AutoFill="True"' in e.text:
             errors.append(f"{ident} {e.id} fills itself with loot")
-        if LOOT_TAG in (t.strip().lower() for t in e.attrs.get("Tags", "").split(",")):
-            errors.append(f"{ident} {e.id} carries the loot tag {LOOT_TAG}")
+        saved_tags = {t.strip().lower() for t in e.attrs.get("Tags", "").split(",")}
+        prefab = ctx.game.items.get(ident)
+        container = "<ItemContainer " in e.text or (prefab is not None and prefab.has_container)
+        loot = ctx.game.loot_tags(ident) if container else frozenset({LOOT_TAG})
+        for tag in sorted(saved_tags & loot):
+            errors.append(f"{ident} {e.id} carries the loot tag {tag}")
+        r = e.rect
+        if (
+            BACKDROP_PATTERN.search(ident)
+            and r is not None
+            and not any(
+                area_outside(r, [room.inflated(HULL_TOLERANCE, HULL_TOLERANCE)]) == 0
+                for room in rooms
+            )
+        ):
+            errors.append(f"{ident} {e.id} at {r.text()} does not fit inside one room")
         if any(k.lower() == "layer" for k in e.attrs):
             errors.append(f"{ident} {e.id} belongs to a layer the module may hide")
         if "<Planter " in e.text:
@@ -1450,6 +1677,8 @@ def _locker_errors(ctx: ModuleContext, e: Entity, contained: Mapping[int, int]) 
     prefab = ctx.game.items.get(e.ident)
     if prefab is None:
         return [*errors, f"no prefab for {e.ident}"]
+    if e.ident != PLANTING_STORAGE:
+        return errors
     seed = next((p for p in ctx.game.items.values() if PLANTING_SUPPLY_TAG in p.tags), None)
     supplies = [ctx.game.items.get(i) for i in PLANTING_SUPPLIES] + [seed]
     for item in supplies:
@@ -1459,15 +1688,16 @@ def _locker_errors(ctx: ModuleContext, e: Entity, contained: Mapping[int, int]) 
     return errors
 
 
-def _supports(ctx: ModuleContext) -> list[Rect]:
+def support_rects(doc: SubDoc, game: GameData) -> list[Rect]:
+    """Return what a floor piece may stand on in ``doc``: solid floors, tables, shelves, boxes."""
     out: list[Rect] = []
-    for e in ctx.bare.entities:
+    for e in doc.entities:
         r = e.rect
         if r is None:
             continue
         if (
             e.kind == "Structure"
-            and e.ident in ctx.game.solid_structures
+            and e.ident in game.solid_structures
             and r.w >= r.h
             or e.kind in ("Item", "Structure")
             and SUPPORT_PATTERN.search(e.ident)
@@ -1476,10 +1706,18 @@ def _supports(ctx: ModuleContext) -> list[Rect]:
     return out
 
 
+def stands_on(r: Rect, support: Rect) -> bool:
+    """Return True if a piece at ``r`` stands on ``support``."""
+    gap = support.top - r.bottom
+    return -FLOOR_TOLERANCE_ABOVE <= gap <= FLOOR_TOLERANCE_BELOW and r.overlap_width(
+        support
+    ) >= min(FLOOR_MIN_OVERLAP, r.w // 2)
+
+
 def check_floor(ctx: ModuleContext) -> list[str]:
     """Each added floor piece stands on a floor or on another piece."""
     errors = []
-    base = _supports(ctx)
+    base = support_rects(ctx.bare, ctx.game)
     floor_pieces = [e.rect for e, mount in ctx.specs() if mount == "floor" and e.rect]
     for e, mount in ctx.specs():
         r = e.rect
@@ -1490,14 +1728,7 @@ def check_floor(ctx: ModuleContext) -> list[str]:
             errors.append(f"{e.ident} {e.id} attaches to the floor but is mounted {mount}")
         if mount != "floor":
             continue
-        ok = False
-        for s in base + [f for f in floor_pieces if f != r]:
-            gap = s.top - r.bottom
-            if -FLOOR_TOLERANCE_ABOVE <= gap <= FLOOR_TOLERANCE_BELOW and r.overlap_width(s) >= min(
-                FLOOR_MIN_OVERLAP, r.w // 2
-            ):
-                ok = True
-                break
+        ok = any(stands_on(r, s) for s in base + [f for f in floor_pieces if f != r])
         if not ok:
             errors.append(f"{e.ident} {e.id} at {r.text()} does not stand on anything")
     return errors
@@ -1798,8 +2029,66 @@ def check_prefab(ctx: ModuleContext) -> list[str]:
     return errors
 
 
+def check_solid(ctx: ModuleContext) -> list[str]:
+    """No added structure has a physics body, unless the bare module has it in the same place."""
+    bare = {(e.ident, e.rect) for e in ctx.bare.entities if e.kind == "Structure"}
+    return [
+        f"{e.ident} {e.id} is a structure with a physics body"
+        for e in ctx.added
+        if e.kind == "Structure"
+        and e.ident in ctx.game.solid_structures
+        and (e.ident, e.rect) not in bare
+    ]
+
+
+def expected_display_name(bare_prefab: str, game: GameData) -> str:
+    """Return the name a furnished module must show: "Furnished <bare build-menu name>".
+
+    When other DLC modules show the same bare name (the four crew modules all
+    show "Crew Module"), the number at the end of the bare prefab identifier
+    follows, so every furnished name is distinct: "Furnished Crew Module 3".
+    Raises BuildError when the bare module has no name or needs a number it lacks.
+    """
+    name = game.module_names.get(bare_prefab.lower())
+    if not name:
+        raise BuildError(f"no build-menu name for {bare_prefab}")
+    if sum(1 for n in game.module_names.values() if n == name) == 1:
+        return f"Furnished {name}"
+    number = re.search(r"(\d+)$", bare_prefab)
+    if number is None:
+        raise BuildError(f"{bare_prefab} shares the name {name!r} and has no number")
+    return f"Furnished {name} {int(number.group(1))}"
+
+
+def check_names(ctx: ModuleContext) -> list[str]:
+    """The display name is "Furnished <bare name>", numbered when bare names repeat."""
+    try:
+        expected = expected_display_name(ctx.layout.bare_prefab, ctx.game)
+    except BuildError as err:
+        return [str(err)]
+    if ctx.layout.display_name != expected:
+        return [f"display name {ctx.layout.display_name!r}, expected {expected!r}"]
+    return []
+
+
+def check_unique(layouts: Sequence[Layout]) -> list[str]:
+    """Return the keys, prefabs, outputs and display names that two tables share."""
+    errors = []
+    for what, values in (
+        ("key", [lay.key for lay in layouts]),
+        ("bare prefab", [lay.bare_prefab for lay in layouts]),
+        ("output", [lay.output.lower() for lay in layouts]),
+        ("display name", [lay.display_name for lay in layouts]),
+    ):
+        counts = Counter(values)
+        errors += [f"{n} tables share the {what} {v!r}" for v, n in counts.items() if n > 1]
+    return errors
+
+
 CHECKS: dict[str, Callable[[ModuleContext], list[str]]] = {
     "root": check_root,
+    "names": check_names,
+    "solid": check_solid,
     "bare_kept": check_bare_kept,
     "ids": check_ids,
     "detachable": check_detachable,
@@ -1869,6 +2158,8 @@ class BuildResult:
 def build(game_dir: Path, layouts: Sequence[Layout], game: GameData | None = None) -> BuildResult:
     """Build every module in memory and run all checks; raise on any failure."""
     game = game or load_game(game_dir)
+    if shared := check_unique(layouts):
+        raise BuildError("placement tables clash:\n  " + "\n  ".join(shared))
     modules = []
     bares = {}
     for lay in layouts:

@@ -234,7 +234,7 @@ def test_prefab_entry_copies_the_bare_entry() -> None:
         "identifier": "furnished_testmodule",
         "name": "furnishedoutpostmodules.test.name",
         "description": "furnishedoutpostmodules.test.description",
-        "category": "test",
+        "category": "farming",
         "timestepstobuild": "2",
         "modulefile": "%ModDir%/Map/Furnished_Test.sub",
         "price": str(world.PRICE),
@@ -262,7 +262,7 @@ def test_sub_files_compare_decompressed() -> None:
 def test_texts_name_the_module() -> None:
     root = ET.fromstring(bm.text_xml([world.layout()]))
     assert {c.tag: c.text for c in root} == {
-        "furnishedoutpostmodules.test.name": "Furnished Test",
+        "furnishedoutpostmodules.test.name": "Furnished Test Module",
         "furnishedoutpostmodules.test.description": "A test module.",
     }
 
@@ -713,3 +713,48 @@ def test_couch_counts_as_a_chair_by_its_prefab_tags() -> None:
 @pytest.mark.parametrize("attrs", [' IsWetRoom="True"', ' AvoidStaying="true"'])
 def test_wet_and_avoided_rooms_do_not_count(attrs: str) -> None:
     assert bm.furnished_hulls(_room(attrs), _couch_game(), ["chair", "chair", "table"]) == []
+
+
+def test_container_loses_every_saved_container_tag_its_prefab_lacks() -> None:
+    source = world.SOURCE.replace('Tags="container,outpostsupplycab"', 'Tags="container,medcab"')
+    built = bm.furnish(world.layout(), world.BARE, {"src": source}, world.game())
+    # "container" is a container tag too, but the cabinet's prefab carries it
+    assert bm.parse_sub(built.text).by_id()[9].attrs["Tags"] == "container,detachable"
+
+
+def test_container_not_sold_in_a_catalogue_loses_its_loot_tags() -> None:
+    data = world.game()
+    catalog = {k: v for k, v in data.catalog.items() if k != "suppliescabinet"}
+    built = bm.furnish(
+        world.layout(), world.BARE, {"src": world.SOURCE}, replace(data, catalog=catalog)
+    )
+    assert bm.parse_sub(built.text).by_id()[9].attrs["Tags"] == "container"
+
+
+def test_emptied_planter_loses_its_water_and_fertilizer() -> None:
+    dirty = world.PLANTER.replace(
+        'CurrentWater="0" Fertilizer="0"', 'CurrentWater="80" Fertilizer="5.5"'
+    )
+    clean = world.layout(lambda d: d["templates"].update(hydroponicplanter=dirty))  # type: ignore[attr-defined]
+    planter = bm.parse_sub(world.build(clean).text).by_id()[11]
+    assert '<Planter CurrentWater="80" Fertilizer="5.5" />' in planter.text
+
+    def emptied(d: dict[str, object]) -> None:
+        d["templates"] = {"hydroponicplanter": dirty}
+        pieces = d["pieces"]
+        assert isinstance(pieces, list)
+        pieces[3]["empty"] = True
+
+    planter = bm.parse_sub(world.build(world.layout(emptied)).text).by_id()[11]
+    assert '<Planter CurrentWater="0" Fertilizer="0" />' in planter.text
+
+
+def test_build_refuses_tables_that_clash(tmp_path: Path) -> None:
+    _write_game(tmp_path)
+    with pytest.raises(bm.BuildError, match="2 tables share the key 'test'"):
+        bm.build(tmp_path, [world.layout(), world.layout()], world.game())
+
+
+def test_summary_is_read_from_the_table() -> None:
+    assert world.layout(lambda d: d.update(summary="chairs")).summary == "chairs"
+    assert world.layout().summary == ""

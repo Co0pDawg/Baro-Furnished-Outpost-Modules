@@ -31,7 +31,17 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] There are no free items: no drinks on the bar, no diving suits, oxygen tanks, extinguishers, weapons or filled lockers.
 - [ ] Pick up a chair with the decoration catalogue: it can be detached and put back.
 
-## Furnished Crew Module
+## Furnished Admin Module 1
+
+- [ ] In the build menu it is listed as "Furnished Admin Module 1", next to the bare "Admin Module".
+- [ ] Build it. The office shelf, screens and monitors, the bench, the metal chair, the secure steel cabinet, the HR signs, posters and painted backdrops are in place.
+- [ ] Open the secure steel cabinet: it is **empty**. Leave the outpost, come back, and check it is still empty.
+- [ ] The floor of the upper room left of the HR calendar is clear. Place an HR workstation there with the catalogue: it fits, and the hatch and ladder stay usable.
+- [ ] The bare manager's workstation and its office chair in the lower right room can still be used.
+- [ ] Each hatch, door and ladder can be used, and nothing blocks them; no piece floats or leaves the walls.
+- [ ] Pick up the metal chair with the decoration catalogue.
+
+## Furnished Crew Module 3
 
 - [ ] Build it. The four bunk beds, the bench, the crate, posters, signs, flyers and the trash can are in place, and the upper right room has two couches and a table with a plant on it.
 - [ ] Sit on both couches in the upper right room.
@@ -41,7 +51,7 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] Pick up a bunk bed with the device catalogue.
 - [ ] Try to pick up a poster or the crate: it cannot be picked up (the catalogues do not sell it).
 
-## Furnished Basin Module
+## Furnished Basin Module 2
 
 - [ ] Build it. The three hydroponic planters stand on the basin floor, with a junction box, a crate with a plant, the supplies cabinet, a garden planter, a seed shelf and a poster in the dry rooms.
 - [ ] With the outpost powered, each hydroponic planter is powered (its light comes on when a plant grows in it). Plant a seed in each to check.

@@ -13,6 +13,7 @@
 key = "nightclub"
 display_name = "Furnished Nightclub Module"
 description = "The nightclub module with its stage, bar, seating and neon signs already in place. Furniture sold in the catalogues can be picked up again."
+summary = "stage, bar, seating and neon signs from the vanilla nightclub"
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyNightclubModule_01.sub"
 bare_prefab = "nightclubmodule"
 output = "Furnished_Nightclub.sub"

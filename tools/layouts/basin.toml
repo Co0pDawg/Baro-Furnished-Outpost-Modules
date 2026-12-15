@@ -18,8 +18,9 @@
 # bare small pump 181 and water detector 182 stand there and cannot move; the
 # workstation covers them, which is accepted.  Everything else is kept clear.
 key = "basin02"
-display_name = "Furnished Basin Module"
+display_name = "Furnished Basin Module 2"
 description = "The open-sea basin module with three powered hydroponic planters, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the junction box, which powers the planters and the bilge pump."
+summary = "3 powered hydroponic planters and a junction box for them, garden planters, a crate, a seed shelf, a poster and an empty supplies cabinet"
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyBasin_02.sub"
 bare_prefab = "basinmodule02"
 output = "Furnished_Basin.sub"

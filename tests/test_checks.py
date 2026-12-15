@@ -321,7 +321,7 @@ def test_filelist_without_the_dlc_requirement_fails(old: str, new: str) -> None:
 
 def test_every_module_check_is_registered() -> None:
     defined = {v for k, v in vars(bm).items() if k.startswith("check_")}
-    assert set(bm.CHECKS.values()) == defined - {bm.check_filelist}
+    assert set(bm.CHECKS.values()) == defined - {bm.check_filelist, bm.check_unique}
 
 
 def test_loot_tag_fails() -> None:
@@ -556,3 +556,137 @@ def test_wired_item_without_a_prefab_is_reported() -> None:
     items = {k: v for k, v in data.items.items() if k != "junctionbox"}
     failures = bm.check_wires(world.context(data=replace(data, items=items)))
     assert failures == ["junctionbox 5 has no connection power"]
+
+
+def _module_names(names: dict[str, str]) -> bm.GameData:
+    return replace(world.game(), module_names=names)
+
+
+def test_farming_only_piece_in_another_category_fails() -> None:
+    data = world.game()
+    prefab = ET.fromstring(world.BARE_PREFAB.replace('category="farming"', 'category="crew"'))
+    crew = replace(data, module_prefabs={"testmodule": prefab})
+    failures = bm.check_allowed(world.context(data=crew))
+    assert failures == ["hydroponicplanter 11 is for farming modules only"]
+    assert bm.check_allowed(world.context()) == []
+
+
+def _structure(ident: str, rect: str) -> str:
+    poster = _text().index('<Item identifier="op_cafeteriaposter1"')
+    end = _text().index("/>", poster) + 2
+    return (
+        _text()[:poster]
+        + f'<Structure identifier="{ident}" ID="10" rect="{rect}" />'
+        + _text()[end:]
+    )
+
+
+def test_added_structure_with_a_body_fails() -> None:
+    text = _structure("floorwall", "200,120,40,20")
+    assert bm.check_solid(world.context(text)) == [
+        "floorwall 10 is a structure with a physics body"
+    ]
+
+
+def test_structure_with_a_body_the_bare_module_has_in_place_passes() -> None:
+    assert bm.check_solid(world.context(_structure("floorwall", "0,16,800,16"))) == []
+    assert bm.check_solid(world.context(_structure("opdeco_desk", "200,120,40,20"))) == []
+
+
+def test_container_keeping_a_preferred_container_tag_fails() -> None:
+    text = _edit('Tags="container,detachable"', 'Tags="container,medcab,detachable"')
+    # "container" is in the container tags too, but the cabinet's prefab has it
+    assert bm.check_allowed(world.context(text)) == [
+        "suppliescabinet 9 carries the loot tag medcab"
+    ]
+
+
+def test_backdrop_must_fit_inside_one_room() -> None:
+    wide = _structure("opbg_hall", "-200,190,1200,100")
+    assert bm.check_allowed(world.context(wide)) == [
+        "opbg_hall 10 at -200,190,1200,100 does not fit inside one room"
+    ]
+    assert bm.check_allowed(world.context(_structure("opbg_hall", "100,190,200,100"))) == []
+
+
+@pytest.mark.parametrize(
+    ("ident", "kind", "allowed"),
+    [
+        ("opdeco_desk", "Structure", True),
+        ("cableholder3", "Structure", True),
+        ("decowire_a", "Structure", True),
+        ("opbg_tunnel3", "Structure", True),
+        ("opbg_tunnel3", "Item", False),
+        ("cableholder3", "Item", False),
+        ("steelcabinet", "Item", True),
+        ("growlight", "Item", True),
+        ("op_huskposter1", "Item", False),
+    ],
+)
+def test_allow_list(ident: str, kind: str, allowed: bool) -> None:
+    assert bm.is_allowed(ident, kind) is allowed
+
+
+def test_no_allowed_identifier_is_denied() -> None:
+    every = bm.ALLOWED_IDENTIFIERS | bm.EMPTY_LOCKERS | bm.FARMING_ONLY
+    assert [i for i in sorted(every) if bm.DENIED_PATTERN.search(i)] == []
+
+
+def test_storage_other_than_the_supplies_cabinet_need_not_hold_seeds() -> None:
+    data = world.game()
+    items = dict(data.items)
+    items["steelcabinet"] = replace(items["suppliescabinet"], identifier="steelcabinet")
+    items["steelcabinet"] = replace(items["steelcabinet"], containable=frozenset({"tool"}))
+    text = _edit('identifier="suppliescabinet"', 'identifier="steelcabinet"')
+    assert bm.check_allowed(world.context(text, data=replace(data, items=items))) == []
+    tail = ' />\r\n  </Item>\r\n  <Item identifier="op_c'
+    full = _edit('contained=""' + tail, 'contained="10"' + tail, text)
+    failures = bm.check_allowed(world.context(full, data=replace(data, items=items)))
+    assert "locker 9 has contents" in failures
+
+
+@pytest.mark.parametrize(
+    ("prefab", "name"),
+    [
+        ("crewmodule03", "Furnished Crew Module 3"),
+        ("crewmodule01", "Furnished Crew Module 1"),
+        ("nightclubmodule", "Furnished Nightclub Module"),
+    ],
+)
+def test_expected_display_name(prefab: str, name: str) -> None:
+    data = _module_names(
+        {
+            "crewmodule01": "Crew Module",
+            "crewmodule03": "Crew Module",
+            "nightclubmodule": "Nightclub Module",
+        }
+    )
+    assert bm.expected_display_name(prefab, data) == name
+
+
+def test_shared_bare_name_without_a_number_is_refused() -> None:
+    data = _module_names({"testmodule": "Test Module", "other1": "Test Module"})
+    assert bm.check_names(world.context(data=data)) == [
+        "testmodule shares the name 'Test Module' and has no number"
+    ]
+
+
+def test_wrong_display_name_fails() -> None:
+    lay = world.layout(lambda d: d.update(display_name="Furnished Test"))
+    assert bm.check_names(world.context(lay=lay)) == [
+        "display name 'Furnished Test', expected 'Furnished Test Module'"
+    ]
+    assert bm.check_names(world.context(data=_module_names({}))) == [
+        "no build-menu name for testmodule"
+    ]
+
+
+def test_tables_sharing_a_key_name_or_output_clash() -> None:
+    one = world.layout()
+    two = world.layout(lambda d: d.update(bare_prefab="other"))
+    assert bm.check_unique([one, two]) == [
+        "2 tables share the key 'test'",
+        "2 tables share the output 'furnished_test.sub'",
+        "2 tables share the display name 'Furnished Test Module'",
+    ]
+    assert bm.check_unique([one]) == []
