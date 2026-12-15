@@ -4,10 +4,20 @@
   <furnishedoutpostmodules.admin01.description>The admin module with office shelves and screens, a bench, a chair, an empty secure cabinet, HR signs and posters already in place, and floor kept clear for an HR workstation. Furniture sold in the catalogues can be picked up again.</furnishedoutpostmodules.admin01.description>
   <furnishedoutpostmodules.basin02.name>Furnished Basin Module 2</furnishedoutpostmodules.basin02.name>
   <furnishedoutpostmodules.basin02.description>The open-sea basin module with three powered hydroponic planters, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the junction box, which powers the planters and the bilge pump.</furnishedoutpostmodules.basin02.description>
+  <furnishedoutpostmodules.basin01.name>Furnished Basin Module 1</furnishedoutpostmodules.basin01.name>
+  <furnishedoutpostmodules.basin01.description>The basin module with three powered hydroponic planters, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the junction box, which powers the planters.</furnishedoutpostmodules.basin01.description>
   <furnishedoutpostmodules.bathhouse.name>Furnished Bathhouse Module</furnishedoutpostmodules.bathhouse.name>
   <furnishedoutpostmodules.bathhouse.description>The bathhouse with a furnished cafe, dressing room, lounge and a sauna bucket and ladle already in place. Furniture sold in the catalogues can be picked up again.</furnishedoutpostmodules.bathhouse.description>
   <furnishedoutpostmodules.crew03.name>Furnished Crew Module 3</furnishedoutpostmodules.crew03.name>
   <furnishedoutpostmodules.crew03.description>The crew module with bunk beds, a lounge, a bench, a crate, posters and signs already in place. Furniture sold in the catalogues can be picked up again.</furnishedoutpostmodules.crew03.description>
+  <furnishedoutpostmodules.farming01.name>Furnished Farming Module 1</furnishedoutpostmodules.farming01.name>
+  <furnishedoutpostmodules.farming01.description>The farming module with powered planters and grow lights, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the two junction boxes, which power the planters and grow lights.</furnishedoutpostmodules.farming01.description>
+  <furnishedoutpostmodules.farming02.name>Furnished Farming Module 2</furnishedoutpostmodules.farming02.name>
+  <furnishedoutpostmodules.farming02.description>The farming module with powered planters and grow lights, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the two junction boxes, which power the planters and grow lights.</furnishedoutpostmodules.farming02.description>
+  <furnishedoutpostmodules.farming03.name>Furnished Farming Module 3</furnishedoutpostmodules.farming03.name>
+  <furnishedoutpostmodules.farming03.description>The farming module with powered planters and grow lights, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the two junction boxes, which power the planters and grow lights.</furnishedoutpostmodules.farming03.description>
+  <furnishedoutpostmodules.farming04.name>Furnished Farming Module 4</furnishedoutpostmodules.farming04.name>
+  <furnishedoutpostmodules.farming04.description>The farming module with powered planters and grow lights, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the two junction boxes, which power the planters and grow lights.</furnishedoutpostmodules.farming04.description>
   <furnishedoutpostmodules.nightclub.name>Furnished Nightclub Module</furnishedoutpostmodules.nightclub.name>
   <furnishedoutpostmodules.nightclub.description>The nightclub module with its stage, bar, seating and neon signs already in place. Furniture sold in the catalogues can be picked up again.</furnishedoutpostmodules.nightclub.description>
 </infotexts>

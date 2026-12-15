@@ -11,6 +11,11 @@
     <ResourceCost item="computersystems" amount="1" />
     <RequiredResearch identifier="aquafarming" />
   </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_basinmodule01" name="furnishedoutpostmodules.basin01.name" description="furnishedoutpostmodules.basin01.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Basin01.sub" price="2213">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <ResourceCost item="computersystems" amount="1" />
+    <RequiredResearch identifier="aquafarming" />
+  </PurchasableOutpostModule>
   <PurchasableOutpostModule identifier="furnished_bathhousemodule" name="furnishedoutpostmodules.bathhouse.name" description="furnishedoutpostmodules.bathhouse.description" category="misc" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Bathhouse.sub" price="2314">
     <ResourceCost item="constructionmaterials" amount="3" />
     <ResourceCost item="incendium" amount="5" />
@@ -19,6 +24,22 @@
   <PurchasableOutpostModule identifier="furnished_crewmodule03" name="furnishedoutpostmodules.crew03.name" description="furnishedoutpostmodules.crew03.description" category="crew" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Crew.sub" price="1514">
     <ResourceCost item="constructionmaterials" amount="1" />
     <RequiredResearch identifier="dwellerfacilities" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_farmingmodule01" name="furnishedoutpostmodules.farming01.name" description="furnishedoutpostmodules.farming01.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Farming01.sub" price="3382">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="basicfarming" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_farmingmodule02" name="furnishedoutpostmodules.farming02.name" description="furnishedoutpostmodules.farming02.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Farming02.sub" price="3224">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="basicfarming" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_farmingmodule03" name="furnishedoutpostmodules.farming03.name" description="furnishedoutpostmodules.farming03.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Farming03.sub" price="3166">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="basicfarming" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_farmingmodule04" name="furnishedoutpostmodules.farming04.name" description="furnishedoutpostmodules.farming04.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Farming04.sub" price="3264">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="basicfarming" />
   </PurchasableOutpostModule>
   <PurchasableOutpostModule identifier="furnished_nightclubmodule" name="furnishedoutpostmodules.nightclub.name" description="furnishedoutpostmodules.nightclub.description" category="misc" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Nightclub.sub" price="1574">
     <ResourceCost item="constructionmaterials" amount="3" />
