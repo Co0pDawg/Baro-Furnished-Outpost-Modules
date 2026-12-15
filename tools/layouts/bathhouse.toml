@@ -1,0 +1,93 @@
+# Placement table: furnished bathhouse.
+# Source: the vanilla BathhouseModule_01, which lines up with the bare
+# EmptyBathhouseModule_01 (dx = dy = 0) except where the rooms differ.  The
+# bare module has a second staircase (id 1, top cafe to the middle floor at
+# x 420..676) and a door (id 429) between the dressing room and the middle
+# room, where the vanilla module has one open room, a hatch and a ladder.
+# So the cafe tables and chairs over that staircase are left out (vanilla 17,
+# 19, 20, 21), the bench moves left of door 429, and the shower and sauna signs
+# move off doors 235 and 279.  Also left out: the planter over staircase 108
+# (448), a float in front of door 235 (554), the heater that overlaps the
+# couches (322), the clown ball that leaves the hull (272), pieces that would
+# stand in front of bare items (cart 101 on a vent, newspaper rack 323 on a
+# pump, floats 552 and 553, planter 446 on the sauna benches), and everything
+# Separatist, bandit, husk, pirate, wired or not furniture.
+key = "bathhouse"
+display_name = "Furnished Bathhouse Module"
+description = "The bathhouse with a furnished cafe, dressing room, lounge and a sauna bucket and ladle already in place. Furniture sold in the catalogues can be picked up again."
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyBathhouseModule_01.sub"
+bare_prefab = "bathhousemodule"
+output = "Furnished_Bathhouse.sub"
+
+sources = { bath = "Content/Map/Outposts/BathhouseModule_01.sub" }
+
+pieces = [
+  # top floor cafe (floor at y 120)
+  { source = "bath", id = 311, dx = 0, dy = 0, mount = "floor" },  # opdeco_diningtablesmall
+  { source = "bath", id = 312, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 313, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 9, dx = 0, dy = 0, mount = "floor" },  # opdeco_diningtablesmall
+  { source = "bath", id = 10, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 11, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 12, dx = 0, dy = 0, mount = "floor" },  # opdeco_diningtablesmall
+  { source = "bath", id = 13, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 14, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 99, dx = 0, dy = 70, mount = "wall" },  # op_cafeteriaposter2, above the jukebox
+  { source = "bath", id = 100, dx = 0, dy = 70, mount = "wall" },  # op_cafeteriaposter1, above the jukebox
+  { source = "bath", id = 16, dx = 0, dy = 0, mount = "floor" },  # opdeco_diningtablesmall
+  { source = "bath", id = 18, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 316, dx = 0, dy = 0, mount = "floor" },  # opdeco_diningtablesmall
+  { source = "bath", id = 318, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "bath", id = 317, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  # neon "BATH CAFE" over the cafe window
+  { source = "bath", id = 22, dx = 0, dy = 0, mount = "wall" },  # neonlightb
+  { source = "bath", id = 24, dx = 0, dy = 0, mount = "wall" },  # neonlighta
+  { source = "bath", id = 25, dx = 0, dy = 0, mount = "wall" },  # neonlightt
+  { source = "bath", id = 26, dx = 0, dy = 0, mount = "wall" },  # neonlighth
+  { source = "bath", id = 27, dx = 0, dy = 0, mount = "wall" },  # neonlightc
+  { source = "bath", id = 28, dx = 0, dy = 0, mount = "wall" },  # neonlighta
+  { source = "bath", id = 29, dx = 0, dy = 0, mount = "wall" },  # neonlightf
+  { source = "bath", id = 30, dx = 0, dy = 0, mount = "wall" },  # neonlighte
+  { source = "bath", id = 257, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
+  { source = "bath", id = 258, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
+  { source = "bath", id = 259, dx = 0, dy = 0, mount = "wall" },  # neonlightwire3
+  { source = "bath", id = 260, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "bath", id = 261, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "bath", id = 262, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
+  { source = "bath", id = 263, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1
+  # middle floor: showers, dressing room, office (floor at y -136)
+  { source = "bath", id = 109, dx = 0, dy = 0, mount = "floor" },  # opdeco_towelrack
+  { source = "bath", id = 145, dx = 40, dy = 0, mount = "wall" },  # op_storesign2.png (SHOWER)
+  { source = "bath", id = 146, dx = 40, dy = 0, mount = "wall" },  # labelscaptureitletters
+  { source = "bath", id = 147, dx = 40, dy = 0, mount = "wall" },  # labelscaptureitletterh
+  { source = "bath", id = 148, dx = 40, dy = 0, mount = "wall" },  # labelscaptureitlettero
+  { source = "bath", id = 150, dx = 40, dy = 0, mount = "wall" },  # labelscaptureitletterw
+  { source = "bath", id = 149, dx = 40, dy = 0, mount = "wall" },  # labelscaptureitlettere
+  { source = "bath", id = 153, dx = 40, dy = 0, mount = "wall" },  # labelscaptureitletterr
+  { source = "bath", id = 453, dx = 0, dy = 0, mount = "floor", drop_layer = true },  # op_gardenplanter2
+  { source = "bath", id = 273, dx = -48, dy = 0, mount = "floor" },  # op_wetsign, off the stairs
+  { source = "bath", id = 38, dx = 0, dy = 0, mount = "wall" },  # op_towellocker
+  { source = "bath", id = 39, dx = 0, dy = 0, mount = "wall" },  # op_towellocker
+  { source = "bath", id = 73, dx = -168, dy = 0, mount = "floor" },  # opdeco_hrbench, moved left of door 429
+  { source = "bath", id = 105, dx = 0, dy = 0, mount = "floor" },  # opdeco_hrheater
+  { source = "bath", id = 167, dx = 0, dy = 0, mount = "floor" },  # opdeco_Cashier_Desk
+  { source = "bath", id = 170, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  # bottom floor: lounge and sauna
+  { source = "bath", id = 172, dx = 0, dy = 0, mount = "floor" },  # op_smallcouch
+  { source = "bath", id = 299, dx = 0, dy = 0, mount = "floor" },  # opdeco_SmallTable
+  { source = "bath", id = 171, dx = 0, dy = 0, mount = "floor" },  # op_smallcouch
+  { source = "bath", id = 445, dx = 0, dy = 0, mount = "floor" },  # bucket, on the table
+  { source = "bath", id = 551, dx = 0, dy = 0, mount = "wall" },  # ladle
+  { source = "bath", id = 166, dx = 0, dy = 0, mount = "wall" },  # op_painting1
+  { source = "bath", id = 293, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_gardenplanter3
+  { source = "bath", id = 139, dx = -60, dy = 0, mount = "wall" },  # op_storesign2.png (SAUNA)
+  { source = "bath", id = 140, dx = -60, dy = 0, mount = "wall" },  # labelscaptureitletters
+  { source = "bath", id = 141, dx = -60, dy = 0, mount = "wall" },  # labelscaptureitlettera
+  { source = "bath", id = 142, dx = -60, dy = 0, mount = "wall" },  # labelscaptureitletteru
+  { source = "bath", id = 143, dx = -60, dy = 0, mount = "wall" },  # labelscaptureitlettern
+  { source = "bath", id = 144, dx = -60, dy = 0, mount = "wall" },  # labelscaptureitlettera
+  { source = "bath", id = 252, dx = 0, dy = 0, mount = "floor" },  # bucket, on the sauna bench
+  { source = "bath", id = 443, dx = 0, dy = 0, mount = "wall" },  # ladle
+  { source = "bath", id = 385, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_gardenplanter3
+  { source = "bath", id = 386, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_gardenplanter3
+]
