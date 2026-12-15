@@ -6,6 +6,8 @@ to its bare version, and costs more than it because it comes with furniture
 already built. The mod is XML only: there is no Lua and no code that runs in
 the game.
 
+[Furnished Outpost Modules on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856861336).
+
 **Needs the Home & Harbor DLC.** The furnished modules are built from the
 DLC's own module files, so the game refuses to load this mod without it.
 
