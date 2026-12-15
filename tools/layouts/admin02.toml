@@ -1,0 +1,72 @@
+# Placement table: furnished admin module 02.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Admin_G4.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyAdmin_02, then tuned: the hiring sign and its neon
+# wire move 32 right and the medium shelf 2 left, off the HR workstation floor; the
+# small table, which stood on that floor, moves to the empty upper middle room; the
+# shelf and cabinet in the manager's office move 24 down onto the floor; the upright
+# trash can 104 replaces the knocked-over 138; the notice board 144 (Separatists layer,
+# not on the floor) goes on the office wall; the metal chair 163, which blocked hatch
+# 136, moves to the lower room by the HR bench.  Layers: the trash can 104 is on the
+# Coalition layer and the notice board 144 on the Separatists layer; neither layer's
+# other piece at the same spot is kept (the knocked-over trash can 138, and the
+# propaganda poster 162, which is not allowed), so no two alternatives show together.
+# Catalogue workstations in the source (the bare module has the manager's, at x 401):
+#   outpostmanagerworkstation 140: reserved rect "400,191,208,168"
+#   hrworkstation 156: reserved rect "-531,190,80,168"
+# Left out:
+#   not allowed:
+#     banditprop4 [136]
+#     banditprop5 [133]
+#     banditprop7 [132]
+#     graffiti5 [135]
+#     hrworkstation [156]
+#     lightfluorescentl01 [122]
+#     op_huskposter3 [108]
+#     op_rippedposter [131]
+#     op_sepdebris2 [134]
+#     opdeco_propagandaposter1 [109]
+#     opdeco_propagandaposter3 [162]
+#     outpostmanagerworkstation [140]
+#     rustwalldecal6 [194]
+#     textdisplay [70]
+#     windowgframevertical [249]
+#   opdeco_trashcan 138: knocked over; the upright 104 stands in its place
+#   opbg_barracks2 117: blocks door 128
+#   decowire11 41: a copy of the bare decowire11 40, 16 pixels away
+#   opdeco_shelfmedium 69: stacked 25 pixels above the shelf 71
+#   opdeco_officechair 141: the bare office chair 121 stands there
+key = "admin02"
+display_name = "Furnished Admin Module 2"
+description = "The admin module with shelves, an empty secure cabinet, a small table, a bench, a metal chair, a notice board, a hiring sign, a poster and a trash can already in place, and floor kept clear for an HR workstation. Furniture sold in the catalogues can be picked up again."
+summary = "shelves, an empty secure steel cabinet, a small table, an HR bench, a metal chair, a notice board, a hiring sign, a poster and a trash can, and floor kept clear for an HR workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyAdmin_02.sub"
+bare_prefab = "adminmodule02"
+output = "Furnished_Admin_02.sub"
+
+sources = { src = "Content/Map/Outposts/Admin_G4.sub" }
+
+pieces = [
+  # upper left room (HR)
+  { source = "src", id = 71, dx = -2, dy = 0, mount = "floor" },  # opdeco_shelfmedium, off the HR workstation
+  { source = "src", id = 77, dx = 32, dy = 0, mount = "wall" },  # op_hiringsign.png, off the HR workstation
+  { source = "src", id = 29, dx = 32, dy = 0, mount = "wall" },  # neonlightwire1, with the sign
+  # upper middle room
+  { key = "small_table", source = "src", id = 100, x = 40, bottom = 24, mount = "floor" },  # opdeco_smalltable, from the HR workstation floor
+  # upper right room (manager's office)
+  { source = "src", id = 246, dx = 0, dy = 0, mount = "wall" },  # opdeco_officeshelf2
+  { source = "src", id = 247, dx = 0, dy = -24, mount = "floor" },  # opdeco_shelfmedium, onto the floor
+  { source = "src", id = 56, dx = 0, dy = -24, mount = "wall", empty = true },  # securesteelcabinet, with its shelf
+  { source = "src", id = 144, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # opdeco_hrelectricpanel
+  # lower room
+  { source = "src", id = 88, dx = 0, dy = 0, mount = "floor" },  # opdeco_hrbench
+  { key = "metal_chair", source = "src", id = 163, x = 30, bottom = -232, mount = "floor" },  # op_metalchair, from hatch 136
+  { source = "src", id = 107, dx = 0, dy = 0, mount = "wall" },  # op_clownposter2
+  { source = "src", id = 104, dx = 0, dy = 0, mount = "floor", drop_layer = true },  # opdeco_trashcan, upright
+]
+
+# The vanilla twin's HR workstation (156) stands here; build one with the catalogue.
+reserved = [
+  { label = "HR workstation", rect = "-531,190,80,168", ignore = [
+    { id = 94, reason = "ceiling light above the workstation, as in the vanilla twin" },
+  ] },
+]

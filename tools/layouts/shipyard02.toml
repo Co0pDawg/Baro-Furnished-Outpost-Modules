@@ -1,0 +1,49 @@
+# Placement table: furnished shipyard module 02.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/ShipyardModule_02.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyShipyard_02, then tuned: the two long tables are
+# left out, as the bare module has its own 1 pixel away; the crate pile 125 moves 22
+# left, clear of the bare crates 124; the shipyard sign and the decorative wire hang on
+# the wall.  The bare module has both shipyard workstations, so no floor is reserved.
+# Left out:
+#   not allowed:
+#     banditprop4 [211]
+#     emergencylight [206]
+#     memorycomponent [111]
+#     opdeco_ladder [122]
+#     rustwalldecal2 [162]
+#     shuttleengine [155, 202]
+#     smallpump [113]
+#     sshella18 [209]
+#   opdeco_largetable2 41, 191: copies of the bare long tables 41 and 123, 1 pixel away
+#   opdeco_box2 124: stood on the bare crates 124
+#     waterdetector [112]
+key = "shipyard02"
+display_name = "Furnished Shipyard Module 2"
+description = "The shipyard module with crates and boxes, engineering equipment, a computer, a medium shelf, a tool rack, two chairs, workbench lamps, shipyard signs with neon lights and a trash can already in place. Furniture sold in the catalogues can be picked up again."
+summary = "crates and boxes, engineering equipment, a computer, a medium shelf, a tool rack, two chairs, two workbench lamps, two shipyard signs with neon lights and a trash can"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyShipyard_02.sub"
+bare_prefab = "shipyardmodule02"
+output = "Furnished_Shipyard_02.sub"
+
+sources = { src = "Content/Map/Outposts/ShipyardModule_02.sub" }
+
+pieces = [
+  { source = "src", id = 125, dx = -22, dy = 0, mount = "floor" },  # opdeco_boxes1, clear of the bare crates
+  { source = "src", id = 144, dx = 0, dy = 0, mount = "wall" },  # engineerequipment02
+  { source = "src", id = 145, dx = 0, dy = 0, mount = "wall" },  # opdeco_boxes2
+  { source = "src", id = 146, dx = 0, dy = 0, mount = "floor" },  # opdeco_computer
+  { source = "src", id = 147, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign2.png
+  { source = "src", id = 148, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1
+  { source = "src", id = 149, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
+  { source = "src", id = 156, dx = 0, dy = 0, mount = "floor" },  # metal_box3
+  { source = "src", id = 157, dx = 0, dy = 0, mount = "floor" },  # opdeco_box3
+  { source = "src", id = 163, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+  { source = "src", id = 200, dx = 0, dy = 0, mount = "wall" },  # finadeco10
+  { source = "src", id = 203, dx = 0, dy = 0, mount = "floor" },  # opdeco_toolrack2
+  { source = "src", id = 204, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 205, dx = 0, dy = 0, mount = "wall" },  # op_workbenchlamp
+  { source = "src", id = 207, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 208, dx = 0, dy = 0, mount = "wall" },  # decowire14
+  { source = "src", id = 210, dx = 0, dy = 0, mount = "floor" },  # opdeco_shelfmedium
+  { source = "src", id = 212, dx = 0, dy = 0, mount = "wall" },  # op_workbenchlamp
+]
