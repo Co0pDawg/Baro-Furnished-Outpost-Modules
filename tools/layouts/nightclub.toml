@@ -1,0 +1,104 @@
+# Placement table: furnished nightclub.
+# Furniture copied from the vanilla NightclubModule_01 (seen loading in the
+# real game on a save): default shift dx=-80, dy=+16 into the bare module's
+# coordinates, with per-piece shifts where the bare walls differ.  Left out on
+# purpose: the neon arrows (vanilla ids 7, 55, 346) and the loose neon wire 348
+# that pointed at the furnished layout's hatch, the rum (id 392, worth 130) and
+# its holder (418), the beer bottles 396, 398, 400, 402 and 420 (worth 60 each,
+# so not free) with their invisible holders 417 and 419, and the right-hand
+# fence (8), which is longer than the
+# space between the top of stairs 1 and ladder 50, and the crates 127 and 129
+# and janitor cart 252, which would cover the bare junction boxes 61, 63 and 64.
+key = "nightclub"
+display_name = "Furnished Nightclub Module"
+description = "The nightclub module with its stage, bar, seating and neon signs already in place. Built furniture can be picked up with the decoration catalogue."
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyNightclubModule_01.sub"
+bare_prefab = "nightclubmodule"
+output = "Furnished_Nightclub.sub"
+
+sources = { club = "Content/Map/Outposts/NightclubModule_01.sub" }
+
+pieces = [
+  { source = "club", id = 5, dx = -51, dy = 16, mount = "floor" },  # op_clownfence, clear of door 9
+  { source = "club", id = 6, dx = -80, dy = 16, mount = "floor" },  # opdeco_Cashier_Desk
+  { source = "club", id = 9, dx = 46, dy = 16, mount = "floor" },  # opdeco_Cashier_Desk
+  { source = "club", id = 24, dx = 0, dy = 16, mount = "floor" },  # op_clownfence
+  { source = "club", id = 27, dx = -80, dy = 49, mount = "floor" },  # opdeco_LargeTable, legs on the floor instead of 37 px into it
+  { source = "club", id = 29, dx = -80, dy = 16, mount = "floor" },  # opdeco_officebench
+  { source = "club", id = 30, dx = -110, dy = 16, mount = "floor" },  # op_smallcouch
+  { source = "club", id = 31, dx = -110, dy = 16, mount = "floor" },  # opdeco_SmallTable
+  { source = "club", id = 32, dx = -110, dy = 16, mount = "floor" },  # op_smallcouch
+  { source = "club", id = 54, dx = -80, dy = 16, mount = "floor" },  # op_cafeteriachair
+  { source = "club", id = 71, dx = -11, dy = 16, mount = "floor" },  # op_clowninstrument1
+  { source = "club", id = 128, dx = 56, dy = 16, mount = "floor" },  # opdeco_box3
+  { source = "club", id = 130, dx = -80, dy = 16, mount = "wall" },  # neonlightwire3
+  { source = "club", id = 131, dx = -80, dy = 16, mount = "wall" },  # neonlightwire2
+  { source = "club", id = 132, dx = -80, dy = 16, mount = "wall" },  # neonlightwire2
+  { source = "club", id = 133, dx = -80, dy = 16, mount = "wall" },  # neonlightwire2
+  { source = "club", id = 208, dx = -80, dy = 16, mount = "wall" },  # neonlighto
+  { source = "club", id = 209, dx = -80, dy = 16, mount = "wall" },  # neonlightb
+  { source = "club", id = 210, dx = -80, dy = 16, mount = "wall" },  # neonlightu
+  { source = "club", id = 211, dx = -80, dy = 16, mount = "wall" },  # neonlightl
+  { source = "club", id = 212, dx = -80, dy = 16, mount = "wall" },  # neonlighti
+  { source = "club", id = 213, dx = -80, dy = 16, mount = "wall" },  # neonlightn
+  { source = "club", id = 214, dx = -80, dy = 16, mount = "wall" },  # neonlighta
+  { source = "club", id = 215, dx = -80, dy = 16, mount = "wall" },  # neonlighte
+  { source = "club", id = 216, dx = -80, dy = 16, mount = "wall" },  # neonlightc
+  { source = "club", id = 217, dx = -80, dy = 16, mount = "wall" },  # neonlightc
+  { source = "club", id = 218, dx = -80, dy = 16, mount = "wall" },  # neonlightc
+  { source = "club", id = 219, dx = -80, dy = 16, mount = "wall" },  # neonlightwire2
+  { source = "club", id = 220, dx = -80, dy = 16, mount = "wall" },  # neonlightwire4
+  { source = "club", id = 221, dx = -80, dy = 16, mount = "wall" },  # neonlightwire4
+  { source = "club", id = 222, dx = -80, dy = 16, mount = "wall" },  # neonlightwire4
+  { source = "club", id = 223, dx = -80, dy = 16, mount = "wall" },  # neonlightwire1
+  { source = "club", id = 225, dx = -80, dy = 16, mount = "wall" },  # neonlightwire3
+  { source = "club", id = 226, dx = -80, dy = 16, mount = "wall" },  # neonlightwire3
+  { source = "club", id = 227, dx = 0, dy = 16, mount = "wall" },  # op_cafeteriaposter2
+  { source = "club", id = 228, dx = 0, dy = 16, mount = "wall" },  # op_cafeteriaposter1
+  { source = "club", id = 253, dx = -80, dy = 16, mount = "wall" },  # op_gardenplanter3
+  { source = "club", id = 254, dx = -80, dy = 16, mount = "floor" },  # op_gardenplanter2
+  { source = "club", id = 255, dx = 92, dy = 16, mount = "floor" },  # op_gardenplanter2, off the landing of stairs 26
+  { source = "club", id = 312, dx = -80, dy = 16, mount = "floor" },  # op_cafeteriachair
+  { source = "club", id = 315, dx = -80, dy = 16, mount = "floor" },  # op_cafeteriachair
+  { source = "club", id = 316, dx = -80, dy = 16, mount = "floor" },  # op_cafeteriachair
+  { source = "club", id = 317, dx = -80, dy = 16, mount = "floor" },  # opdeco_trashcan
+  { source = "club", id = 328, dx = -80, dy = 16, mount = "wall" },  # advertisment
+  { source = "club", id = 329, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterd
+  { source = "club", id = 330, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterr
+  { source = "club", id = 331, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletteri
+  { source = "club", id = 332, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettern
+  { source = "club", id = 333, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterk
+  { source = "club", id = 334, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettern
+  { source = "club", id = 335, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterc
+  { source = "club", id = 336, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterh
+  { source = "club", id = 337, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletteri
+  { source = "club", id = 338, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterl
+  { source = "club", id = 339, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterl
+  { source = "club", id = 341, dx = 80, dy = 16, mount = "wall" },  # op_clownball1
+  { source = "club", id = 350, dx = -80, dy = 16, mount = "wall" },  # neonlightb
+  { source = "club", id = 351, dx = -80, dy = 16, mount = "wall" },  # neonlighta
+  { source = "club", id = 352, dx = -80, dy = 16, mount = "wall" },  # neonlightr
+  { source = "club", id = 361, dx = -80, dy = 16, mount = "wall" },  # neonlightwire4
+  { source = "club", id = 369, dx = -80, dy = 16, mount = "wall" },  # neonlightwire4
+  { source = "club", id = 370, dx = -80, dy = 16, mount = "floor" },  # op_gardenproducebox
+  { source = "club", id = 371, dx = -28, dy = 16, mount = "wall" },  # op_raptorhead
+  { source = "club", id = 372, dx = -80, dy = 16, mount = "wall" },  # shop_decoration19
+  { source = "club", id = 373, dx = -80, dy = 16, mount = "floor" },  # op_clownmic
+  { source = "club", id = 375, dx = -80, dy = 16, mount = "wall" },  # op_clownsign2
+  { source = "club", id = 376, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterp
+  { source = "club", id = 377, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettera
+  { source = "club", id = 378, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterr
+  { source = "club", id = 379, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettert
+  { source = "club", id = 380, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettery
+  { source = "club", id = 381, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterk
+  { source = "club", id = 382, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettere
+  { source = "club", id = 383, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettere
+  { source = "club", id = 384, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterp
+  { source = "club", id = 385, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterd
+  { source = "club", id = 386, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettera
+  { source = "club", id = 387, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettern
+  { source = "club", id = 388, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterc
+  { source = "club", id = 389, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletteri
+  { source = "club", id = 390, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitlettern
+  { source = "club", id = 391, dx = -80, dy = 16, mount = "wall" },  # labelscaptureitletterg
+]

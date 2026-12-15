@@ -1,0 +1,50 @@
+# Placement table: furnished crew module 03.
+# Source: the vanilla CrewModule_G2, whose hulls are identical to the bare
+# EmptyCrew_03, so pieces keep their position (dx = dy = 0) unless noted.
+# Kept: bunk beds, boxes, the bench, flyers, posters, signs and the trash can.
+# Added in the upper right room: a lounge (two small couches, a small dining
+# table with a planter, two posters) from the nightclub, bathhouse and farming
+# modules.  The small couch carries the chair tag and the dining table the
+# table tag; the vanilla opdeco_SmallTable is a structure and would not count.
+# Left out under rule F or because they are not furniture: the diving suit
+# locker, suit, oxygen tanks and shelf, extinguisher and bracket, storefront
+# workstation, vending machine, text display, wired lights, Separatist
+# graffiti, poster, debris and body, the bandit prop, the husk poster, the
+# crates 162 and 164 (no free floor that does not hide a bare pump), the
+# fake ladder and the roll-up door decoration.
+key = "crew03"
+display_name = "Furnished Crew Module"
+description = "The crew module with bunk beds, a lounge, a bench, a crate, posters and signs already in place. Built furniture can be picked up with the decoration catalogue."
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyCrew_03.sub"
+bare_prefab = "crewmodule03"
+output = "Furnished_Crew.sub"
+
+sources = { g2 = "Content/Map/Outposts/CrewModule_G2.sub", club = "Content/Map/Outposts/NightclubModule_01.sub", bath = "Content/Map/Outposts/BathhouseModule_01.sub", farm2 = "Content/Map/Outposts/FarmingModule_02.sub" }
+
+pieces = [
+  # bunk rooms, lower floor
+  { source = "g2", id = 206, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "g2", id = 205, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "g2", id = 33, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "g2", id = 34, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "g2", id = 163, dx = -195, dy = 0, mount = "floor", drop_layer = true },  # opdeco_box1, between the two bunks
+  { source = "g2", id = 287, dx = 11, dy = 20, mount = "wall" },  # op_cafeteriaposter1, above the bunks
+  { source = "g2", id = 288, dx = -154, dy = 40, mount = "wall" },  # op_gardenposter1, apart from the other poster
+  { source = "g2", id = 270, dx = 8, dy = 0, mount = "wall" },  # opdeco_instructionsign, off door 187
+  # corridor, middle floor
+  { source = "g2", id = 64, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriabench
+  { source = "g2", id = 218, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_cafeteriaposter2
+  { source = "g2", id = 58, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_storesign1.png
+  { source = "g2", id = 102, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+  # upper rooms
+  { source = "g2", id = 78, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrflyers
+  { source = "g2", id = 272, dx = -267, dy = 21, mount = "wall" },  # op_cafeteriaposter1, off the painted door
+  # upper right room lounge (floor at y 152): two couches (tag chair) and a
+  # dining table (tag table), so the room counts as a leisure hull
+  { key = "couch_left", source = "club", id = 30, x = 100, bottom = 152, mount = "floor" },  # op_smallcouch, clear of door 8 and on top of floor duct 162
+  { key = "lounge_table", source = "bath", id = 9, x = 234, bottom = 152, mount = "floor" },  # opdeco_diningtablesmall
+  { key = "couch_right", source = "club", id = 32, x = 317, bottom = 152, mount = "floor" },  # op_smallcouch
+  { key = "table_planter", source = "club", id = 253, x = 251, bottom = 228, mount = "floor" },  # op_gardenplanter3 on the table
+  { key = "lounge_poster1", source = "farm2", id = 203, x = 150, bottom = 257, mount = "wall" },  # op_gardenposter1, left of cafeteria poster 272
+  { key = "lounge_poster2", source = "club", id = 227, x = 390, bottom = 250, mount = "wall" },  # op_cafeteriaposter2
+]
