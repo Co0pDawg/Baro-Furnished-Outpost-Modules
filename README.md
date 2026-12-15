@@ -36,7 +36,7 @@ number: "Furnished Crew Module 3" is built from crew module 03.
 | Furnished Crew Module 4 | Crew Module (`crewmodule04`) | 300 | 1820 | 4 bunk beds, an empty medium steel cabinet, boxes, a computer and chair, a small dining table with two chairs, posters, a painting, HR flyers, a light box, a calendar, signs, a plaque and a trash can, and floor kept clear for a storefront workstation (21 pieces) |
 | Furnished Engineering Module 1 | Engineering Module (`engineeringmodule01`) | 500 | 892 | crates, a desk, a tool rack, an empty medium steel cabinet, two chairs, a sub blueprint, signs and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (22 pieces) |
 | Furnished Engineering Module 2 | Engineering Module (`engineeringmodule02`) | 500 | 814 | a trolley, crates, a desk, a chair, an empty medium steel cabinet and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (15 pieces) |
-| Furnished Engineering Module 3 | Engineering Module (`engineeringmodule03`) | 500 | 854 | crates, a desk, a medium shelf, an empty medium steel cabinet, a computer and chair, shipyard signs with neon lights and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (21 pieces) |
+| Furnished Engineering Module 3 | Engineering Module (`engineeringmodule03`) | 500 | 854 | crates, a desk, a medium shelf, an empty medium steel cabinet, a computer and chair, shipyard signs with neon lights and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (20 pieces) |
 | Furnished Engineering Module 4 | Engineering Module (`engineeringmodule04`) | 500 | 892 | engineering equipment, crates, a metal box, a desk, two chairs, an empty medium steel cabinet, shipyard, nuclear and instruction signs, a calendar and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (20 pieces) |
 | Furnished Engineering Module 5 | Engineering Module (`engineeringmodule05`) | 500 | 796 | crates, a metal box, a trolley, a computer, an empty medium steel cabinet, a workbench lamp, shipyard and instruction signs, flyers, a poster and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (23 pieces) |
 | Furnished Engineering Module 6 | Engineering Module (`engineeringmodule06`) | 500 | 834 | crates, a desk and chair, an empty medium steel cabinet, an electrical store sign with neon lights, a poster, signs and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (16 pieces) |
@@ -66,8 +66,13 @@ resources, research and category are the bare module's.
 
 Every added piece the catalogues sell can be picked up again with the catalogue
 that sells it (the device or the decoration catalogue), like furniture you
-build yourself, except the basin's junction box. Pieces the catalogues do not
+build yourself, except the junction boxes in the basin and farming modules. Pieces the catalogues do not
 sell cannot be picked up with a catalogue.
+
+### Modules that stay bare
+
+The Basic, Ranching, Mine, Rocket Bay and turret modules have no furnished
+version: they are small, or their floor is needed for what you build in them.
 
 ### What is left out
 
@@ -77,7 +82,42 @@ workstations or filled lockers, and none of the graffiti, rust, debris or
 bandit, separatist or husk decoration. The drinks on the vanilla nightclub
 bar (beer, worth 60 each, and rum) are left out too.
 
-### Basin: power, supplies cabinet and farmer's workstation
+### Cabinets
+
+Every storage cabinet in a furnished module is built **empty**, with auto-fill
+off and without the tags vanilla items look for when they spawn in outpost
+cabinets.
+
+### Floor kept clear for workstations and machines
+
+No workstation is added (some bare modules come with one, and it stays). Where the bare module is meant for
+one, a piece of floor as large as the workstation is kept clear, so you can
+place it with the catalogue:
+
+| Modules | Floor kept clear for |
+|---|---|
+| Admin 1 to 4 | an HR workstation |
+| Crew 1, 2 and 4 | a storefront workstation |
+| Engineering 1 to 6 | a mechanic's and an electrician's workstation |
+| Farming 1 to 4, Basin 1 and 2 | a farmer's workstation |
+
+The engineering and medical modules have mounting points for a reactor and
+other large devices. Only flat wall wiring is drawn behind those; no furniture
+stands on them.
+
+### Farming modules: grow lights
+
+Each farming module has three grow lights, one over each planter, powered from
+two added junction boxes that are fed from the module's own. The added boxes
+cannot be picked up with the catalogue. The lights keep the setting they have
+in the vanilla farming modules, where each draws 5 W; a grow light you build
+from the catalogue draws 500 W.
+
+### Basin modules: power, supplies cabinet and farmer's workstation
+
+The details below are for Basin Module 2. Basin Module 1 has the same
+planters, added junction box, empty supplies cabinet and workstation floor in
+its own rooms.
 
 The three hydroponic planters get power from an added junction box in the
 upper left room. It is fed from the module's own junction box, which also
@@ -102,9 +142,9 @@ detector stand on that floor and belong to the bare module, so the
 workstation covers them. Whether the pump can still be selected for repairs
 behind the workstation has not been checked in game yet (see `TESTING.md`).
 
-### Crew module: lounge
+### Crew Module 3: lounge
 
-The upper right room of the crew module has two small couches and a small
+The upper right room of Crew Module 3 has two small couches and a small
 dining table, so it counts as a leisure room for outpost happiness (two
 chairs and a table in one room).
 

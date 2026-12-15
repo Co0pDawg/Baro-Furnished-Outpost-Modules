@@ -82,7 +82,6 @@ pieces = [
   { source = "src", id = 216, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
   { source = "src", id = 219, dx = 0, dy = 0, mount = "floor" },  # decowire13
   { source = "src", id = 243, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
-  { source = "src", id = 75, dx = 0, dy = 18, mount = "wall" },  # finadeco10, out of the floor
   { source = "src", id = 221, dx = 0, dy = 0, mount = "wall" },  # decowire4
   # upper left room: a desk and a shelf under the shipyard sign
   { key = "desk", source = "adminc", id = 285, x = -430, bottom = 8, mount = "floor" },  # opdeco_desk

@@ -690,3 +690,29 @@ def test_tables_sharing_a_key_name_or_output_clash() -> None:
         "2 tables share the display name 'Furnished Test Module'",
     ]
     assert bm.check_unique([one]) == []
+
+
+@pytest.mark.parametrize(
+    ("ident", "expected"),
+    [
+        ("opdeco_desk", ["opdeco_desk 10 covers devicehardpoint 99"]),
+        ("decowire4", []),
+        ("cableholder2", []),
+    ],
+)
+def test_only_wall_wiring_may_cover_a_hardpoint(ident: str, expected: list[str]) -> None:
+    ctx = world.context(_structure(ident, "200,120,40,20"))
+    ladder = next(e for e in ctx.bare.entities if e.ident == "ladder")
+    attrs = {"identifier": "devicehardpoint", "ID": "99", "rect": "230,120,40,20"}
+    point = replace(ladder, attrs=attrs)
+    # the furnished copy holds every bare entity first, so both get the point
+    n = len(ctx.bare.entities)
+    ctx = replace(
+        ctx,
+        bare=replace(ctx.bare, entities=(*ctx.bare.entities, point)),
+        furnished=replace(
+            ctx.furnished,
+            entities=(*ctx.furnished.entities[:n], point, *ctx.furnished.entities[n:]),
+        ),
+    )
+    assert bm.check_hardpoints(ctx) == expected

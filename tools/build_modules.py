@@ -214,7 +214,8 @@ ALLOWED_IDENTIFIERS = frozenset(
     | {f"labelscaptureitletter{c}" for c in "abcdefghijklmnopqrstuvwxyz"}
 )
 # Structures whose identifier starts with one of these are allowed too.
-ALLOWED_STRUCTURE_PREFIXES = ("cableholder", "decowire", "opbg_")
+WALL_WIRING_PREFIXES = ("cableholder", "decowire")
+ALLOWED_STRUCTURE_PREFIXES = (*WALL_WIRING_PREFIXES, "opbg_")
 # Painted backdrops: each must fit inside one room of the bare module (check "allowed").
 BACKDROP_PATTERN = re.compile(r"^opbg")
 # Pieces only a module whose bare prefab category is FARMING_CATEGORY may hold.
@@ -1828,6 +1829,18 @@ def check_clearance(ctx: ModuleContext) -> list[str]:
     return errors
 
 
+def check_hardpoints(ctx: ModuleContext) -> list[str]:
+    """Nothing but wall wiring covers a mounting point for a reactor, device or turret."""
+    points = [e for e in ctx.bare.entities if e.ident.endswith("hardpoint") and e.rect]
+    return [
+        f"{e.ident} {e.id} covers {point.ident} {point.id}"
+        for e, mount in ctx.specs()
+        if mount != "wire" and e.rect and not e.ident.startswith(WALL_WIRING_PREFIXES)
+        for point in points
+        if point.rect and e.rect.overlaps(point.rect)
+    ]
+
+
 def _door_linked(doc: SubDoc) -> list[Entity]:
     """Return the power boxes the game wires to a neighbouring module's box."""
     doors = {e.id for e in doc.entities if e.kind == "Gap" or "<Door " in e.text}
@@ -2095,6 +2108,7 @@ CHECKS: dict[str, Callable[[ModuleContext], list[str]]] = {
     "allowed": check_allowed,
     "floor": check_floor,
     "clearance": check_clearance,
+    "hardpoints": check_hardpoints,
     "posters": check_posters,
     "wires": check_wires,
     "hallway_pins": check_hallway_pins,
