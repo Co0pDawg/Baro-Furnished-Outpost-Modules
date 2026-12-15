@@ -119,7 +119,7 @@ ALLOWED_IDENTIFIERS = frozenset(
         "neonlightwire2",
         "neonlightwire3",
         "neonlightwire4",
-        # wiring for the basin planters and their junction box
+        # wiring for the basin and farming planters, grow lights and their junction boxes
         "redwire",
         "junctionbox",
         # more furniture and decoration items
@@ -226,7 +226,7 @@ FARMING_CATEGORY = "farming"
 DENIED_PATTERN = re.compile(
     r"divingsuit|oxygentank|extinguisher|storefront|graffiti|rust|debris|^op_sep"
     r"|separatist|bandit|pirate|husk|body|corpse|skeleton|blood|noose"
-    r"|weapon(?!holder)|gun|ammo"
+    r"|weapon(?!holder)|gun|ammo|wreck|^opbg_jail|^opbg_rock"
 )
 # Containers sold as storage that must be built empty (check "allowed").
 EMPTY_LOCKERS = frozenset(
@@ -255,9 +255,10 @@ KEPT_SAVED_TAGS = frozenset({"detachable", "light"})
 # Layers of a vanilla module that a spawned outpost shows by faction.  Every other
 # layer is event scenery that stays hidden until its event shows it.
 FACTION_LAYERS = frozenset({"coalition", "separatists"})
-# Height of the tallest machine each mounting point takes, at its scale of 0.5.
-# Machines stand on the point's floor, centred on it, and reach at most 10 past its sides.
-MACHINE_HEIGHTS = {"devicehardpoint": 200, "reactorhardpoint": 176}
+# For each mounting point: the height of its tallest machine at scale 0.5, and how
+# far its widest one reaches past the point's sides.  Machines stand on the point's
+# floor, centred on it.
+MACHINE_SPACES = {"devicehardpoint": (200, 8), "reactorhardpoint": (176, 10)}
 PLANTING_SUPPLIES = ("fertilizer",)
 PLANTING_SUPPLY_TAG = "seed"
 POWER_NAMES = frozenset({"power", "power_in", "power_out"})
@@ -495,7 +496,7 @@ def read_sub(path: Path) -> str:
     try:
         with gzip.open(path, "rb") as f:
             data = f.read()
-    except OSError as err:
+    except (OSError, EOFError) as err:
         raise BuildError(f"cannot read {path.name}: {err}") from err
     return data.decode("utf-8-sig")
 
@@ -719,7 +720,7 @@ def _split_tags(text: str) -> set[str]:
 
 
 def load_module_names(game: Path, modules: Mapping[str, ET.Element]) -> dict[str, str]:
-    """Return the English build-menu name of every DLC module, by prefab identifier.
+    """Return the English build-menu name of every sold DLC module, by prefab identifier.
 
     As PurchasableOutpostModulePrefab.DisplayName: the prefab's ``name`` text tag,
     else ``Submarine.Name.<root name of the module file>``.  Only modules whose
@@ -736,17 +737,13 @@ def load_module_names(game: Path, modules: Mapping[str, ET.Element]) -> dict[str
     out: dict[str, str] = {}
     for ident, el in modules.items():
         modulefile = el.get("modulefile", "")
-        if not modulefile.startswith("%ModDir%"):
+        sold = (_ci(el, "sold") or "true").strip().lower() != "false"
+        if not sold or not modulefile.startswith("%ModDir%"):
             continue
         tag = el.get("name", "")
         if not tag:
             path = game / DLC_DIR / modulefile.replace("%ModDir%/", "")
-            try:
-                with gzip.open(path, "rb") as f:
-                    head = f.read(4096).decode("utf-8-sig", "replace")
-            except OSError as err:
-                raise BuildError(f"cannot read {path.name}: {err}") from err
-            m = re.search(r'<Submarine [^>]*?\bname="([^"]*)"', head)
+            m = re.search(r'<Submarine [^>]*?\bname="([^"]*)"', read_sub(path))
             tag = f"submarine.name.{m.group(1) if m else path.stem}"
         name = texts.get(tag.lower(), "")
         if name:
@@ -1354,10 +1351,10 @@ def _piece_text(
     if "linked" in attrs or "<link " in text:
         raise BuildError(f"{where}: copied pieces must not carry links or wires")
     layers = [k for k in attrs if k.lower() == "layer"]
-    if layers and not p.drop_layer:
-        raise BuildError(f"{where}: piece is on layer {attrs[layers[0]]}; set drop_layer")
     if layers and attrs[layers[0]].strip().lower() not in FACTION_LAYERS | {""}:
         raise BuildError(f"{where}: piece is on event layer {attrs[layers[0]]}")
+    if layers and not p.drop_layer:
+        raise BuildError(f"{where}: piece is on layer {attrs[layers[0]]}; set drop_layer")
     for name in layers:
         head = re.sub(rf'\s{name}="[^"]*"', "", head, count=1)
     if p.dx is not None and p.dy is not None:
@@ -1379,7 +1376,7 @@ def _piece_text(
         if p.fixed:  # a fixed piece drops the tag, so no catalogue can pick it up
             drop.add(DETACHABLE)
         if prefab is not None:
-            drop |= {t.strip().lower() for t in tags} - prefab.tags - KEPT_SAVED_TAGS
+            drop |= _split_tags(attrs.get("Tags", "")) - prefab.tags - KEPT_SAVED_TAGS
         kept = [t for t in tags if t.strip().lower() not in drop]
         if sellable and not p.fixed and DETACHABLE not in (t.strip().lower() for t in kept):
             kept.append(DETACHABLE)
@@ -1653,14 +1650,14 @@ def check_allowed(ctx: ModuleContext) -> list[str]:
             errors += _locker_errors(ctx, e, contained_ids)
         if 'AutoFill="True"' in e.text:
             errors.append(f"{ident} {e.id} fills itself with loot")
-        saved_tags = {t.strip().lower() for t in e.attrs.get("Tags", "").split(",")}
+        saved_tags = _split_tags(e.attrs.get("Tags", ""))
         prefab = ctx.game.items.get(ident)
         container = "<ItemContainer " in e.text or (prefab is not None and prefab.has_container)
         loot = ctx.game.loot_tags(ident) if container else frozenset({LOOT_TAG})
         for tag in sorted(saved_tags & loot):
             errors.append(f"{ident} {e.id} carries the loot tag {tag}")
         if prefab is not None:
-            extra = saved_tags - prefab.tags - KEPT_SAVED_TAGS - loot - {""}
+            extra = saved_tags - prefab.tags - KEPT_SAVED_TAGS - loot
             errors += [f"{ident} {e.id} carries the extra tag {tag}" for tag in sorted(extra)]
         r = e.rect
         if (
@@ -1846,12 +1843,12 @@ def check_clearance(ctx: ModuleContext) -> list[str]:
 
 
 def _machine_rect(point: Entity) -> Rect | None:
-    """Return the space above a mounting point that its tallest machine takes."""
+    """Return the space above a mounting point that its largest machines take."""
     r = point.rect
-    if r is None or point.ident not in MACHINE_HEIGHTS:
+    if r is None or point.ident not in MACHINE_SPACES:
         return r
-    h = MACHINE_HEIGHTS[point.ident]
-    return Rect(r.x, r.bottom + h, r.w, h)
+    h, side = MACHINE_SPACES[point.ident]
+    return Rect(r.x - side, r.bottom + h, r.w + 2 * side, h)
 
 
 def check_hardpoints(ctx: ModuleContext) -> list[str]:
@@ -1898,6 +1895,7 @@ def check_powered(ctx: ModuleContext) -> list[str]:
 
     Its power input is wired to a junction box that power wires join to a box
     linked to a door or gap; a bare module without one counts all its own boxes.
+    No catalogue can pick up an added junction box.
     """
     joined: dict[int, set[int]] = {}
     for e in ctx.furnished.entities:
@@ -1916,7 +1914,12 @@ def check_powered(ctx: ModuleContext) -> list[str]:
         new = {i for ids in joined.values() if ids & reached & boxes for i in ids} - reached
         reached |= new
         grown = bool(new)
-    return [
+    errors = [
+        f"{e.ident} {e.id} can be picked up, which cuts the power; set fixed"
+        for e in ctx.added
+        if "junctionbox" in e.ident and DETACHABLE in _split_tags(e.attrs.get("Tags", ""))
+    ]
+    return errors + [
         f"{e.ident} {e.id} gets no power from the module's junction boxes"
         for e in ctx.added
         if e.ident in FARMING_ONLY and e.id not in reached

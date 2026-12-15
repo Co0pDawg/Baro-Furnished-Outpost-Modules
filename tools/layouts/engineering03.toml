@@ -78,7 +78,7 @@ pieces = [
   { source = "src", id = 208, x = 838, bottom = -186, mount = "floor" },  # opdeco_boxes1, on the crate, off hardpoint 53
   { source = "src", id = 222, dx = 0, dy = 0, mount = "wall" },  # decowire3
   # upper right room
-  { source = "src", id = 158, x = 12, bottom = 8, mount = "floor", empty = true },  # mediumsteelcabinet, out of wall 67
+  { source = "src", id = 158, x = 10, bottom = 8, mount = "floor", empty = true },  # mediumsteelcabinet, out of wall 67
   { source = "src", id = 216, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
   { source = "src", id = 219, dx = 0, dy = 0, mount = "floor" },  # decowire13
   { source = "src", id = 243, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2

@@ -26,7 +26,7 @@
 key = "farming01"
 display_name = "Furnished Farming Module 1"
 description = "The farming module with powered planters and grow lights, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the two junction boxes, which power the planters and grow lights."
-summary = "3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, garden bags, crates, a calendar, posters, an empty steel cabinet, a lounge with a bench, small tables and a trash can, and floor kept clear for a farmer's workstation"
+summary = "3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, garden bags, crates, a calendar, posters, an empty steel cabinet, a seating corner with a bench, small tables and a trash can, and floor kept clear for a farmer's workstation"
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyFarming_01.sub"
 bare_prefab = "farmingmodule01"
 output = "Furnished_Farming01.sub"

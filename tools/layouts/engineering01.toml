@@ -64,7 +64,7 @@ sources = { src = "Content/Map/Outposts/EngineeringModule_01.sub", adminc = "Con
 
 pieces = [
   # machine floor (lower room)
-  { source = "src", id = 108, dx = -32, dy = 0, mount = "floor" },  # opdeco_box2, off hardpoint 123
+  { source = "src", id = 108, dx = -42, dy = 0, mount = "floor" },  # opdeco_box2, off hardpoint 123
   { source = "src", id = 109, dx = -32, dy = 0, mount = "floor" },  # opdeco_box1, off hardpoint 123
   { source = "src", id = 124, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes2
   { source = "src", id = 297, x = 512, bottom = -393, mount = "floor", drop_layer = true },  # opdeco_boxes1, off hardpoint 115 into the lower right corner

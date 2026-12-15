@@ -81,7 +81,7 @@ pieces = [
   { source = "src", id = 189, dx = 0, dy = 0, mount = "wall" },  # decowire4
   # machine floor
   { source = "src", id = 117, x = -660, bottom = -362, mount = "floor" },  # opdeco_box1, off hardpoint 4
-  { source = "src", id = 133, x = -156, bottom = -361, mount = "floor" },  # metal_box4, off hardpoint 3, under the stairs
+  { source = "src", id = 133, x = -150, bottom = -361, mount = "floor" },  # metal_box4, off hardpoint 3, under the stairs
   { source = "src", id = 161, dx = 0, dy = 0, mount = "wall" },  # opdeco_instructionsign
   { source = "src", id = 184, dx = 0, dy = 0, mount = "wall" },  # decowire11
   { source = "src", id = 185, dx = 0, dy = 0, mount = "wall" },  # decowire13

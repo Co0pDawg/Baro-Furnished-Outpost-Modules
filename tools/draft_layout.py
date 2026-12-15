@@ -2,6 +2,7 @@
 
 usage: draft_layout.py --game <Barotrauma install folder> --bare <path> --source <path>
                        [--dx N --dy N] --key <key> --prefab <id> --out <file>
+                       [--force]
 
 ``--bare`` and ``--source`` are ``.sub`` paths relative to the install, as the
 tables give them.  The draft keeps every piece of the source that the bare
@@ -445,8 +446,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--key", required=True, help="table key")
     parser.add_argument("--prefab", required=True, help="bare module prefab identifier")
     parser.add_argument("--out", required=True, type=Path, help="TOML file to write")
+    parser.add_argument("--force", action="store_true", help="replace an existing --out")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.out.exists() and not args.force:
+        logger.error("draft failed: %s exists; pass --force to replace it", args.out)
+        return 1
     try:
         game = bm.load_game(args.game)
         bare_file = _relative(args.game, args.bare)
@@ -461,7 +466,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.dx,
             args.dy,
         )
-    except (bm.BuildError, KeyError) as err:
+    except bm.BuildError as err:
         logger.error("draft failed: %s", err)
         return 1
     args.out.parent.mkdir(parents=True, exist_ok=True)

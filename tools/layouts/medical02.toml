@@ -56,6 +56,6 @@ pieces = [
   { source = "src", id = 165, dx = 0, dy = 0, mount = "wall" },  # ersign
   { source = "src", id = 176, dx = 0, dy = 0, mount = "wall" },  # opdeco_xrayscreen3
   { source = "src", id = 177, dx = 0, dy = 0, mount = "wall" },  # neonlightwire3
-  { source = "src", id = 209, x = -90, bottom = -266, mount = "floor", drop_layer = true },  # opdeco_box5, from in front of the bench
+  { source = "src", id = 209, x = -98, bottom = -266, mount = "floor", drop_layer = true },  # opdeco_box5, from in front of the bench
   { key = "surgicallights", source = "med1", id = 107, x = -430, bottom = 120, mount = "wall" },  # opdeco_surgicallights, over the bed
 ]

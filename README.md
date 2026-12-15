@@ -40,7 +40,7 @@ number: "Furnished Crew Module 3" is built from crew module 03.
 | Furnished Engineering Module 4 | Engineering Module (`engineeringmodule04`) | 500 | 892 | engineering equipment, crates, a metal box, a desk, two chairs, an empty medium steel cabinet, shipyard, nuclear and instruction signs, a calendar and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (20 pieces) |
 | Furnished Engineering Module 5 | Engineering Module (`engineeringmodule05`) | 500 | 796 | crates, a metal box, a trolley, a computer, an empty medium steel cabinet, a workbench lamp, shipyard and instruction signs, flyers, a poster and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (23 pieces) |
 | Furnished Engineering Module 6 | Engineering Module (`engineeringmodule06`) | 500 | 834 | crates, a desk and chair, an empty medium steel cabinet, an electrical store sign with neon lights, a poster, signs and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation (16 pieces) |
-| Furnished Farming Module 1 | Farming Module (`farmingmodule01`) | 300 | 3382 | 3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, garden bags, crates, a calendar, posters, an empty steel cabinet, a lounge with a bench, small tables and a trash can, and floor kept clear for a farmer's workstation (29 pieces, 8 wires) |
+| Furnished Farming Module 1 | Farming Module (`farmingmodule01`) | 300 | 3382 | 3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, garden bags, crates, a calendar, posters, an empty steel cabinet, a seating corner with a bench, small tables and a trash can, and floor kept clear for a farmer's workstation (29 pieces, 8 wires) |
 | Furnished Farming Module 2 | Farming Module (`farmingmodule02`) | 300 | 3224 | 3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, a produce box, garden bags, crates, a trash can, posters, an empty steel cabinet, and floor kept clear for a farmer's workstation (19 pieces, 8 wires) |
 | Furnished Farming Module 3 | Farming Module (`farmingmodule03`) | 300 | 3166 | 3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, garden bags, crates, a trash can, flyers, a wet floor sign, an instruction sign, posters, wall wires, an empty medium steel cabinet, and floor kept clear for a farmer's workstation (23 pieces, 8 wires) |
 | Furnished Farming Module 4 | Farming Module (`farmingmodule04`) | 300 | 3264 | 3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, garden bags, a box cart, crates, a bench, flyers, a trash can, an instruction sign, a poster, an empty medium steel cabinet, and floor kept clear for a farmer's workstation (21 pieces, 8 wires) |
@@ -57,10 +57,10 @@ number: "Furnished Crew Module 3" is built from crew module 03.
 
 The furnished price is the bare module's price plus, for every added piece the
 DLC catalogues sell, its catalogue cost and its resource cost at vanilla base
-prices. The signs, flyers and painting the catalogues sell (the store signs,
-the wet floor sign, the clown sign, the crew flyers and the bathhouse
-painting) are priced like the furniture. Pieces the catalogues do not
-sell (posters, the instruction sign, the advertisement, neon and painted
+prices. Signs, flyers, paintings and posters the catalogues sell (such as the
+store, shipyard and hiring signs, plaques, HR flyers and the clown and circus
+posters) are priced like the furniture. Pieces the catalogues do not sell
+(such as the cafeteria and garden posters, instruction signs, neon and painted
 letters, seed shelves, crates, desks and large tables) add nothing. Build time,
 resources, research and category are the bare module's.
 
@@ -85,7 +85,7 @@ bar (beer, worth 60 each, and rum) are left out too.
 ### Cabinets
 
 Every storage cabinet in a furnished module is built **empty**, with auto-fill
-off and with no tags beyond the ones every cabinet of its kind has.
+off and without the extra tags that mark vanilla cabinets for loot.
 
 ### Floor kept clear for workstations and machines
 
@@ -141,11 +141,11 @@ detector stand on that floor and belong to the bare module, so the
 workstation covers them. Whether the pump can still be selected for repairs
 behind the workstation has not been checked in game yet (see `TESTING.md`).
 
-### Crew Module 3: lounge
+### Crew modules: leisure room
 
-The upper right room of Crew Module 3 has two small couches and a small
-dining table, so it counts as a leisure room for outpost happiness (two
-chairs and a table in one room).
+Each crew module has one room with two seats and a table, so it counts as a
+leisure room for outpost happiness. In Crew Module 3 it is the upper right
+room, with two small couches and a small dining table.
 
 ## Removing the mod
 
@@ -164,6 +164,7 @@ or later:
 
 ```sh
 python tools/build_modules.py --game "<Barotrauma install folder>"
+python tools/module_table.py --game "<Barotrauma install folder>"
 python tests/verify_modules.py --game "<Barotrauma install folder>"
 ```
 
@@ -184,7 +185,7 @@ file per module; the generator, the tests and the README table pick up every
 table in that folder, so adding a module touches no shared file.
 
 - `tools/draft_layout.py --game <folder> --bare <path> --source <path>
-  [--dx N --dy N] --key <key> --prefab <id> --out <file>` drafts a table from
+  [--dx N --dy N] --key <key> --prefab <id> --out <file> [--force]` drafts a table from
   the bare module's vanilla twin: every allowed piece the bare module lacks,
   with a guessed mount, and a comment listing what it left out and why. It
   prints the twin's catalogue workstations, for a `reserved` area. The draft

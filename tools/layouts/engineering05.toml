@@ -78,7 +78,7 @@ sources = { src = "Content/Map/Outposts/Engineering_G3.sub" }
 
 pieces = [
   # upper rooms
-  { source = "src", id = 107, dx = 4, dy = 0, mount = "floor", empty = true },  # mediumsteelcabinet, off hardpoint 98
+  { source = "src", id = 107, dx = 13, dy = 0, mount = "floor", empty = true },  # mediumsteelcabinet, off hardpoint 98
   { source = "src", id = 286, dx = 0, dy = 0, mount = "wall" },  # decowire15
   { source = "src", id = 288, dx = 0, dy = 0, mount = "floor" },  # decowire9
   { source = "src", id = 318, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
@@ -97,7 +97,7 @@ pieces = [
   { source = "src", id = 267, x = 790, bottom = -121, mount = "floor" },  # metal_box4, off stairs 146
   # machine floor (lower rooms)
   { source = "src", id = 264, x = -812, bottom = -377, mount = "floor" },  # opdeco_box1, off stairs 147
-  { source = "src", id = 262, x = 446, bottom = -378, mount = "floor" },  # opdeco_box2, off the bare pump 292
+  { source = "src", id = 262, x = 453, bottom = -378, mount = "floor" },  # opdeco_box2, off the bare pump 292
   { source = "src", id = 266, x = 458, bottom = -314, mount = "floor" },  # opdeco_box3, on the crate
   { source = "src", id = 329, x = 560, bottom = -377, mount = "floor" },  # trolley02, off hardpoint 95, under the stairs
   { source = "src", id = 284, dx = 0, dy = 17, mount = "wall" },  # finadeco10, out of the floor

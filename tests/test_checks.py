@@ -621,6 +621,8 @@ def test_backdrop_must_fit_inside_one_room() -> None:
         ("steelcabinet", "Item", True),
         ("growlight", "Item", True),
         ("op_huskposter1", "Item", False),
+        ("cableholderhorizontalwrecked", "Structure", False),
+        ("opbg_jail", "Structure", False),
     ],
 )
 def test_allow_list(ident: str, kind: str, allowed: bool) -> None:
@@ -719,26 +721,37 @@ def test_only_wall_wiring_may_cover_a_hardpoint(ident: str, expected: list[str])
 
 
 @pytest.mark.parametrize(
-    ("mount", "bottom", "covered"),
-    [("floor", 60, True), ("wall", 60, False), ("floor", 216, False)],
+    ("point", "mount", "x", "bottom", "covered"),
+    [
+        ("devicehardpoint", "floor", 230, 60, True),
+        ("devicehardpoint", "wall", 230, 60, False),
+        ("devicehardpoint", "floor", 230, 215, True),
+        ("devicehardpoint", "floor", 230, 216, False),
+        ("reactorhardpoint", "floor", 230, 191, True),
+        ("reactorhardpoint", "floor", 230, 192, False),
+        # the machine reaches 8 past the mounting point's sides at 200 and 392
+        ("devicehardpoint", "floor", 153, 60, True),
+        ("devicehardpoint", "floor", 152, 60, False),
+        ("devicehardpoint", "floor", 399, 60, True),
+        ("devicehardpoint", "floor", 400, 60, False),
+    ],
 )
 def test_furniture_may_not_stand_in_a_machines_space(
-    mount: str, bottom: int, covered: bool
+    point: str, mount: str, x: int, bottom: int, covered: bool
 ) -> None:
-    # beside the 32 high mounting point's top, but below the top of a 200 high machine
-    ctx = world.context(_structure("opdeco_desk", f"230,{bottom + 20},40,20"))
+    ctx = world.context(_structure("opdeco_desk", f"{x},{bottom + 20},40,20"))
     ladder = next(e for e in ctx.bare.entities if e.ident == "ladder")
-    attrs = {"identifier": "devicehardpoint", "ID": "99", "rect": "200,48,192,32"}
+    attrs = {"identifier": point, "ID": "99", "rect": "200,48,192,32"}
     n = len(ctx.bare.entities)
-    point = replace(ladder, attrs=attrs)
+    hardpoint = replace(ladder, attrs=attrs)
     pieces = tuple(replace(p, mount=mount) for p in ctx.layout.pieces)
     ctx = replace(
         ctx,
         layout=replace(ctx.layout, pieces=pieces),
-        bare=replace(ctx.bare, entities=(*ctx.bare.entities, point)),
+        bare=replace(ctx.bare, entities=(*ctx.bare.entities, hardpoint)),
         furnished=replace(
             ctx.furnished,
-            entities=(*ctx.furnished.entities[:n], point, *ctx.furnished.entities[n:]),
+            entities=(*ctx.furnished.entities[:n], hardpoint, *ctx.furnished.entities[n:]),
         ),
     )
     hits = [e for e in bm.check_hardpoints(ctx) if e.startswith("opdeco_desk")]

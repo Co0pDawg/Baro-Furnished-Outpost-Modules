@@ -25,7 +25,6 @@
 #     opdeco_storagedoor [242, 243]
 #     rustitemdecal1 [198]
 #   op_medicalstoresign 180: other layer Coalition
-#   op_medicalstoresign 180: other layer Coalition
 #   opdeco_boxes1 194: on device hardpoint 203, and no free floor elsewhere
 key = "medical04"
 display_name = "Furnished Medical Module 4"

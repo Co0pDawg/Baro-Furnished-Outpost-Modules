@@ -87,6 +87,7 @@ for its kind.
 - [ ] The pieces named in its description are in place. None floats, sinks into the floor or leaves the walls.
 - [ ] Each door, hatch, staircase and ladder can be used, and nothing blocks it.
 - [ ] Every cabinet is **empty**, and still empty after you leave the outpost and come back.
+- [ ] Note whether any neon lights in it light up: they are copied without power wiring.
 - [ ] One chair or other catalogue piece can be picked up with its catalogue.
 
 ### Furnished Admin Modules 2, 3 and 4
@@ -104,6 +105,7 @@ for its kind.
 
 - [ ] Lie in each bunk bed and sit on each chair.
 - [ ] A storefront workstation fits on the clear floor.
+- [ ] With enough dwellers for happiness to matter, the happiness log counts the room with two seats and a table as a leisure room.
 
 ### Furnished Engineering Modules 1 to 6
 

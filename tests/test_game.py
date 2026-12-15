@@ -202,6 +202,18 @@ def test_basin_junction_box_cannot_be_picked_up(result: bm.BuildResult) -> None:
     ]
 
 
+def test_no_added_junction_box_can_be_picked_up(result: bm.BuildResult) -> None:
+    boxes = [(c, e) for c in result.contexts for e in c.added if e.ident == "junctionbox"]
+    assert {c.layout.key for c, _ in boxes} == {k for k in KEYS if k.startswith(("basin", "farm"))}
+    for ctx, jb in boxes:
+        assert jb.attrs["Tags"] == "light,junctionbox"
+        loose = jb.text.replace('"light,junctionbox"', '"light,junctionbox,detachable"', 1)
+        assert any(
+            f"junctionbox {jb.id} can be picked up" in e
+            for e in _failed(_edit_entity(ctx, jb, loose), "powered")
+        )
+
+
 def test_basin_locker_is_empty(result: bm.BuildResult) -> None:
     ctx = _ctx(result, "basin02")
     (locker,) = [e for e in ctx.added if e.ident in bm.EMPTY_LOCKERS]

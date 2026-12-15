@@ -166,6 +166,11 @@ def test_main_writes_the_draft(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     data = tomllib.loads(out.read_text(encoding="utf-8"))
     assert data["output"] == "Furnished_bare.sub"
     assert [p["id"] for p in data["pieces"]] == [20, 21, 24, 30]
+    out.write_text("tuned by hand", encoding="utf-8")
+    assert dl.main(args) == 1
+    assert out.read_text(encoding="utf-8") == "tuned by hand"
+    assert dl.main([*args, "--force"]) == 0
+    assert out.read_text(encoding="utf-8") != "tuned by hand"
 
 
 def test_main_refuses_a_path_outside_the_install(

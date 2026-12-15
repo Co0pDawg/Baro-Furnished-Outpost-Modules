@@ -92,7 +92,7 @@ pieces = [
   { source = "src", id = 225, dx = -96, dy = 0, mount = "wall" },  # neonlightwire1
   { source = "src", id = 197, dx = -96, dy = 0, mount = "wall" },  # decowire2
   { source = "src", id = 198, dx = -96, dy = 0, mount = "wall" },  # decowire3
-  { source = "src", id = 94, x = 380, bottom = -9, mount = "floor", empty = true },  # mediumsteelcabinet, from in front of the bare pump 207
+  { source = "src", id = 94, x = 384, bottom = -9, mount = "floor", empty = true },  # mediumsteelcabinet, from in front of the bare pump 207
   { source = "src", id = 211, x = 560, bottom = -9, mount = "floor" },  # opdeco_boxes1, off hardpoints 29 and 30
   { source = "src", id = 58, x = 568, bottom = 53, mount = "floor" },  # opdeco_boxes2, on the crates
   # lower rooms

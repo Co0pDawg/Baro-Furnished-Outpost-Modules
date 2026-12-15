@@ -615,7 +615,9 @@ def _install(root: Path) -> Path:
         "Content/ContentPackages/Vanilla.xml": (
             '<contentpackage name="Vanilla" gameversion="9.9">'
             '<Item file="Content/Items/items.xml" /><Item file="Content/Items/ladder.xml" />'
-            '<Structure file="Content/Map/structures.xml" /></contentpackage>'
+            '<Structure file="Content/Map/structures.xml" />'
+            '<ContainerTag file="Content/Tags.xml" /><Text file="Content/English.xml" />'
+            "</contentpackage>"
         ),
         "Content/Items/items.xml": (
             '<Items><Item identifier="JunctionBox" tags="junctionbox,light">'
@@ -627,7 +629,15 @@ def _install(root: Path) -> Path:
             '<Override><Item identifier="steel" tags="ore"><Price baseprice="16" /></Item>'
             "</Override></Items>"
         ),
-        "Content/Items/ladder.xml": '<Item identifier="ladder" tags="ladder" />',
+        "Content/Items/ladder.xml": (
+            '<Item identifier="ladder" tags="ladder">'
+            '<PreferredContainer primary="Locker, crewcab" secondary="wall" /></Item>'
+        ),
+        "Content/Tags.xml": '<ContainerTags><ContainerTag identifier="MedCab" /></ContainerTags>',
+        "Content/English.xml": (
+            '<infotexts language="English"><basinname>Basin</basinname>'
+            "<submarine.name.emptycrew>Crew</submarine.name.emptycrew></infotexts>"
+        ),
         "Content/Map/structures.xml": (
             '<Prefabs><wall identifier="floorwall" body="True" />'
             '<stairs identifier="stairs" stairdirection="Right" />'
@@ -684,6 +694,33 @@ def test_load_game_reads_items_structures_catalogue_and_modules(tmp_path: Path) 
     assert data.catalog_price("op_chair") == 50 + 2 * 16
     assert list(data.module_prefabs) == ["basinmodule"]
     assert data.game_version == "1.2.3.4"
+
+
+def _module(ident: str, extra: str) -> str:
+    return f'<PurchasableOutpostModule identifier="{ident}" {extra} />'
+
+
+def test_load_game_reads_container_tags_and_module_names(tmp_path: Path) -> None:
+    root = _install(tmp_path)
+    prefabs = root / bm.DLC_DIR / "Content/Map/Outposts/OutpostModulePrefabs.xml"
+    crew = root / bm.DLC_DIR / "crew.sub"
+    modules = [
+        _module("basin", 'name="BasinName" modulefile="%ModDir%/unread.sub"'),
+        _module("crew", 'modulefile="%ModDir%/crew.sub"'),
+        _module("npc", 'name="BasinName" Sold="false" modulefile="%ModDir%/unread.sub"'),
+        _module("vanilla", 'name="BasinName" modulefile="Content/unread.sub"'),
+        _module("nameless", 'name="missing" modulefile="%ModDir%/unread.sub"'),
+    ]
+    prefabs.write_text(f"<M>{''.join(modules)}</M>", encoding="utf-8")
+    packed = gzip.compress(b'<Submarine description="" name="EmptyCrew"></Submarine>')
+    crew.write_bytes(packed)
+    data = bm.load_game(root)
+    assert data.container_tags == {"locker", "crewcab", "wall", "medcab"}
+    assert data.module_names == {"basin": "Basin", "crew": "Crew"}
+    for broken in (b"not gzip", packed[:-9]):
+        crew.write_bytes(broken)
+        with pytest.raises(bm.BuildError, match="cannot read crew.sub"):
+            bm.load_game(root)
 
 
 def test_install_without_the_game_or_the_dlc_is_refused(tmp_path: Path) -> None:

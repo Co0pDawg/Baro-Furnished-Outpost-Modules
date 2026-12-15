@@ -53,9 +53,9 @@ sources = { src = "Content/Map/Outposts/MedicalModule_G1.sub" }
 
 pieces = [
   # lower middle room: the ward bed, off floor hatch 149
-  { source = "src", id = 76, x = 144, bottom = -249, mount = "floor" },  # opdeco_hospitalbed
-  { source = "src", id = 64, x = 140, bottom = -56, mount = "wall" },  # opdeco_medcurtain2, over the bed
-  { source = "src", id = 63, x = 180, bottom = -105, mount = "wall" },  # opdeco_surgicallights, over the bed
+  { source = "src", id = 76, x = 134, bottom = -249, mount = "floor" },  # opdeco_hospitalbed
+  { source = "src", id = 64, x = 130, bottom = -56, mount = "wall" },  # opdeco_medcurtain2, over the bed
+  { source = "src", id = 63, x = 170, bottom = -105, mount = "wall" },  # opdeco_surgicallights, over the bed
   { source = "src", id = 156, dx = 0, dy = 0, mount = "wall" },  # labelsiconmedical
   { source = "src", id = 261, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrflyers
   # upper middle room: the doctor's room

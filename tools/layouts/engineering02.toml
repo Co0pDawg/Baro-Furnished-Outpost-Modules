@@ -85,7 +85,7 @@ pieces = [
   # lower rooms
   { source = "src", id = 129, dx = 64, dy = 0, mount = "wall" },  # decowire1
   { source = "src", id = 132, dx = 64, dy = 0, mount = "wall" },  # decowire13
-  { source = "src", id = 133, x = -654, bottom = -233, mount = "floor" },  # opdeco_box1, off the bare pump 184
+  { source = "src", id = 133, x = -662, bottom = -233, mount = "floor" },  # opdeco_box1, off the bare pump 184
   { source = "src", id = 134, dx = 64, dy = 0, mount = "floor" },  # decowire6
   { source = "src", id = 153, dx = 64, dy = 0, mount = "floor" },  # cableholdervertical
   { source = "src", id = 42, x = 489, bottom = -233, mount = "floor", empty = true },  # mediumsteelcabinet, stood outside the module
