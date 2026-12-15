@@ -1,0 +1,67 @@
+# Placement table: furnished research module 02.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/ResearchModule_02.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyResearch_02, then tuned.  Portal floor: the twin's
+# portal rig (shovels, cabling and a tank that an event blows up) is on the hidden event
+# layers portaldevice and portaldevicedestroyed, so none of it is taken; a plain
+# containment tank from the vanilla Research_R1 stands there instead.
+# The empty middle room gets two containment tanks from the
+# vanilla Research_R1.
+# Left out:
+#   not allowed:
+#     alienbarrel [336, 337]; alienpillar1 [330, 331, 334, 335]; andcomponent [184];
+#     anomalysmall [290]; artifactholder [302, 304, 321, 322, 333]; banditprop7 [315];
+#     bunk [52]; crackedwall1 [39]; crackedwall3 [40, 62]; ff_x_wall [119, 141];
+#     graffiti4 [72]; gravitysphere [329, 332]; inwalllcaph2 [9, 23, 24, 31, 32, 77];
+#     labelsarroverticala [69]; lightfluorescentl02 [64, 146];
+#     lightfluorescentl02wrecked [147]; lighthalogenmm02 [107, 216]; medbaywall1 [35];
+#     opbg_tunnel3 [207]; opdeco_construction_sign [306, 307, 323, 324];
+#     psychosisartifact_noeffect [303, 305]; ruindecal1 [148]; ruindecal2 [320];
+#     ruindecal3 [61, 149]; ruindecal4 [60, 150]; smallverticalback [57, 58];
+#     switch [125, 280]; textdisplay [120, 158]; windowframecorner [298, 299, 316, 317]
+#   junctionbox 20, 276: wired
+#   labelsiconmedical 68: blocks door 192, and the HR sign 74 hangs on its spot
+#   op_researchtable 209: a copy of the bare research table 204, 5 pixels away
+#   op_researchcontainmenttank3 308, decowire4 309, decowire11 310, 311, decowire3 312,
+#     decowire5 313, decowire7 314, shovel 318, 319, opdeco_tongs 325, 326, 327, 328:
+#     the destroyed portal layer
+key = "research02"
+display_name = "Furnished Research Module 2"
+description = "The research module with three containment tanks, storage shelves, a wall of empty sample compartments, two chairs at the research table, a desk with a workbench lamp and a curtain already in place. Furniture sold in the catalogues can be picked up again."
+summary = "three containment tanks, four storage shelves, eight empty medical compartments, two chairs, a desk, a workbench lamp, a curtain and an HR sign"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyResearch_02.sub"
+bare_prefab = "researchmodule02"
+output = "Furnished_Research_02.sub"
+
+sources = { src = "Content/Map/Outposts/ResearchModule_02.sub", r1 = "Content/Map/Outposts/Research_R1.sub" }
+
+pieces = [
+  # top room, portal floor
+  { key = "portal_tank", source = "r1", id = 98, x = -416, bottom = 144, mount = "floor" },  # op_researchcontainmenttank3
+  # top room, shelves
+  { source = "src", id = 187, dx = 0, dy = 0, mount = "wall" },  # opdeco_storageseedshelf
+  { source = "src", id = 188, dx = 0, dy = 0, mount = "wall" },  # opdeco_storageseedshelf
+  { source = "src", id = 109, dx = 0, dy = 0, mount = "wall" },  # opdeco_storageseedshelf
+  { source = "src", id = 110, dx = 0, dy = 0, mount = "wall" },  # opdeco_storageseedshelf
+  # middle left room (research table)
+  { source = "src", id = 249, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 250, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  # middle room
+  { key = "lab_tank_large", source = "r1", id = 90, x = -200, bottom = -112, mount = "floor" },  # op_researchcontainmenttank1
+  { key = "lab_tank_small", source = "r1", id = 98, x = 40, bottom = -112, mount = "floor" },  # op_researchcontainmenttank3
+  # middle right room
+  { source = "src", id = 74, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrsign
+  # lower left room
+  { source = "src", id = 41, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 43, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 44, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 45, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 46, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 47, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 48, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  { source = "src", id = 49, dx = 0, dy = 0, mount = "wall", empty = true },  # opdeco_medcompartment1
+  # lower room
+  { source = "src", id = 42, dx = 0, dy = 0, mount = "wall" },  # opdeco_medcurtain
+  { source = "src", id = 56, dx = 0, dy = -22, mount = "floor" },  # opdeco_officedesk3, set on the floor
+  { source = "src", id = 53, dx = 0, dy = -62, mount = "wall" },  # op_workbenchlamp, on the desk
+  { source = "src", id = 65, dx = 0, dy = 0, mount = "wall" },  # cableholdervertical
+]

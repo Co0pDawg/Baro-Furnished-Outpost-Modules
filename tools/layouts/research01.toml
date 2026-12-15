@@ -1,0 +1,51 @@
+# Placement table: furnished research module 01.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Research_R1.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyResearch_01, then tuned.  Portal floor: the twin's
+# portal rig (shovels, cabling and a tank that an event blows up) is on the hidden event
+# layers portaldevice and portaldevicedestroyed, so none of it is taken; a plain
+# containment tank from the vanilla Research_R1 stands there instead.
+# Ladder shaft: the boxes move 11 right, off ladder 59.  The
+# empty lower right room gets a second containment tank like the one upstairs.
+# Left out:
+#   not allowed:
+#     alienbarrel [274, 275]; alienpillar1 [268, 269, 271, 272]; anomalysmall [228];
+#     artifactholder [240, 242, 259, 260, 273]; banditprop4 [208]; banditprop5 [207];
+#     banditprop7 [253]; gravitysphere [267, 270]; monsterscums10 [218];
+#     monsterscums11 [215]; monsterscums14 [217]; monsterscums20 [219];
+#     monsterscums21 [216]; opbg_tunnel3 [31]; opdeco_construction_sign [244, 245, 261, 262];
+#     opdeco_door [32]; psychosisartifact_noeffect [241, 243]; ruindecal2 [258];
+#     statusmonitor [100]; waterdetector [156]; windowframecorner [236, 237, 254, 255]
+#   op_researchcontainmenttank3 246, decowire4 247, decowire11 248, 249, decowire3 250,
+#     decowire5 251, decowire7 252, shovel 256, 257, opdeco_tongs 263, 264, 265, 266:
+#     the destroyed portal layer
+key = "research01"
+display_name = "Furnished Research Module 1"
+description = "The research module with four containment tanks, a chair at the research table, boxes, a wet floor sign and an instruction sign already in place. Furniture sold in the catalogues can be picked up again."
+summary = "four containment tanks, a chair, boxes, a wet floor sign and an instruction sign"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyResearch_01.sub"
+bare_prefab = "researchmodule01"
+output = "Furnished_Research_01.sub"
+
+sources = { src = "Content/Map/Outposts/Research_R1.sub" }
+
+pieces = [
+  # upper left room
+  { source = "src", id = 90, dx = 0, dy = 0, mount = "floor" },  # op_researchcontainmenttank1
+  { source = "src", id = 98, dx = 0, dy = 0, mount = "floor" },  # op_researchcontainmenttank3
+  { source = "src", id = 128, dx = 0, dy = 0, mount = "wall" },  # decowire4
+  { source = "src", id = 133, dx = 0, dy = 0, mount = "wall" },  # decowire3
+  { source = "src", id = 134, dx = 0, dy = 0, mount = "wall" },  # decowire2
+  # upper middle room (research table)
+  { source = "src", id = 126, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair2
+  # lower room, portal floor
+  { key = "portal_tank", source = "src", id = 98, x = -672, bottom = -232, mount = "floor" },  # op_researchcontainmenttank3
+  # lower room, middle
+  { source = "src", id = 94, dx = 0, dy = 0, mount = "floor" },  # decowire6
+  { source = "src", id = 135, dx = 0, dy = 0, mount = "floor" },  # op_wetsign
+  { source = "src", id = 57, dx = 0, dy = 0, mount = "wall" },  # opdeco_instructionsign
+  # ladder shaft
+  { source = "src", id = 130, dx = 11, dy = 0, mount = "floor" },  # opdeco_box3, off ladder 59
+  { source = "src", id = 131, dx = 11, dy = 0, mount = "floor" },  # opdeco_box5, on the box
+  # lower right room
+  { key = "side_tank", source = "src", id = 90, x = 640, bottom = -232, mount = "floor" },  # op_researchcontainmenttank1
+]

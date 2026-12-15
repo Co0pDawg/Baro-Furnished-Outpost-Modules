@@ -1,0 +1,101 @@
+# Placement table: furnished engineering module 02.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/EngineeringModule_02.sub
+# (dx 64, dy 0), whose rooms line up with the bare EmptyEngineering_02 but run 176
+# further right in the lower room, then tuned: the device hardpoints (28, 43, 62) and
+# the reactor hardpoint stay clear; the crate 133 moves off the bare pump 184 into the
+# lower left room; the medium steel cabinet, which falls outside the module, moves
+# into the lower right corner beside the mechanic's workstation floor; a desk from
+# another vanilla module goes under the junction boxes upstairs, with the chair 223
+# that stood outside the hulls beside it.  The lower room has room for one workstation only, so the
+# electrician's workstation floor is kept on the upper floor, left of the ladder.
+# Catalogue workstations in the source (the bare module has neither):
+#   mechanicsworkstation 221 at "285,-64,208,168": reserved 5 left, so the cabinet
+#     fits before wall 41
+#   electriciansworkstation 222 at "499,-65,208,168", past the bare lower room:
+#     reserved on the upper floor at "-150,192,208,168"
+# Left out:
+#   not allowed:
+#     deconstructor [61]
+#     divingsuit [214]
+#     divingsuitlocker [68]
+#     electriciansworkstation [222]
+#     emergencylight [90, 94]
+#     extinguisher [140]
+#     extinguisherbracket [139]
+#     fabricator [60]
+#     ff_x_wall [33, 40, 43]
+#     ff_y_wall [41, 157]
+#     inwalllcaph2 [50, 51, 52]
+#     largehorizontalback [88, 89]
+#     largeverticalback [192]
+#     lighthalogenmm01 [120, 121]
+#     mechanicsworkstation [221]
+#     memorycomponent [70]
+#     motiondetector [46]
+#     op_sepbody [210]
+#     op_sepdebris1 [154]
+#     op_sepposter2 [159]
+#     opdeco_construction_sign [160]
+#     orcomponent [45]
+#     outpostexteriordecal1 [208]
+#     outpostoxygenerator [67]
+#     outpostreactor [28]
+#     outpostwallhorizontal1 [161]
+#     outpostwallvertical1 [207]
+#     outpostwallvertical3 [191]
+#     outpostwallvertical4 [202]
+#     oxygentank [211, 212, 213, 215]
+#     oxygentankshelf2 [69]
+#     relaycomponent [216]
+#     rustwalldecal2 [127, 136, 228]
+#     smallhorizontalback [124]
+#     smallpump [72]
+#     thoriumfuelrod [220]
+#     ventpipea2 [138]
+#     waterdetector [71]
+#     windoweddoorwbuttons [44]
+#   cableholderhorizontal 81: blocks ladder 2
+#   cableholderhorizontal 82, opbg_generic6 86, opbg_services2 87: outside the module bounds
+#   junctionbox 83, 84, 85: wired
+#   opdeco_box3 225, opdeco_box5 226, decowire11 227: block door 45, and the floor
+#     beside it belongs to device hardpoint 43
+#   opdeco_chair2 224: on the mechanic's workstation floor, and hatch 16 leaves no room beside it
+key = "engineering02"
+display_name = "Furnished Engineering Module 2"
+description = "The engineering module dressed as a workshop: a trolley, crates, a desk, a chair, a medium steel cabinet (empty) and wall wiring already in place, with the machine floor and the mechanic's and electrician's workstation spots kept clear. Furniture sold in the catalogues can be picked up again."
+summary = "a trolley, crates, a desk, a chair, an empty medium steel cabinet and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyEngineering_02.sub"
+bare_prefab = "engineeringmodule02"
+output = "Furnished_Engineering_02.sub"
+
+sources = { src = "Content/Map/Outposts/EngineeringModule_02.sub", adminc = "Content/Map/Outposts/AdminModule_01_Colony.sub" }
+
+pieces = [
+  # upper floor, left: a pile of crates on and by the trolley
+  { source = "src", id = 123, dx = 64, dy = 0, mount = "floor" },  # trolley02
+  { source = "src", id = 125, dx = 64, dy = 0, mount = "floor" },  # opdeco_box2
+  { source = "src", id = 126, dx = 64, dy = 0, mount = "floor" },  # opdeco_boxes2
+  { source = "src", id = 128, dx = 64, dy = -48, mount = "wall" },  # decowire3, out of the ceiling
+  { source = "src", id = 130, dx = 64, dy = 0, mount = "floor" },  # decowire15, on the trolley
+  { source = "src", id = 131, dx = 64, dy = 0, mount = "floor" },  # decowire9
+  # upper floor, middle: a desk under the junction boxes, and a chair
+  { key = "desk", source = "adminc", id = 285, x = -330, bottom = 24, mount = "floor" },  # opdeco_desk
+  { source = "src", id = 223, x = -232, bottom = 24, mount = "floor" },  # opdeco_chair2, stood outside the hulls
+  { source = "src", id = 135, dx = 64, dy = 0, mount = "wall" },  # decowire15
+  # lower rooms
+  { source = "src", id = 129, dx = 64, dy = 0, mount = "wall" },  # decowire1
+  { source = "src", id = 132, dx = 64, dy = 0, mount = "wall" },  # decowire13
+  { source = "src", id = 133, x = -662, bottom = -233, mount = "floor" },  # opdeco_box1, off the bare pump 184
+  { source = "src", id = 134, dx = 64, dy = 0, mount = "floor" },  # decowire6
+  { source = "src", id = 153, dx = 64, dy = 0, mount = "floor" },  # cableholdervertical
+  { source = "src", id = 42, x = 489, bottom = -233, mount = "floor", empty = true },  # mediumsteelcabinet, stood outside the module
+]
+
+# The vanilla twin's mechanic's (221) and electrician's (222) workstations; build them
+# with the catalogue.
+reserved = [
+  { label = "mechanic's workstation", rect = "280,-64,208,168", ignore = [
+    { id = 115, reason = "wall light above the workstation" },
+  ] },
+  { label = "electrician's workstation", rect = "-150,192,208,168" },
+]

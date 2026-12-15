@@ -1,0 +1,89 @@
+# Placement table: furnished admin module 03.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Admin_G5.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyAdmin_03, then tuned.  Lower room: the screens,
+# monitor and neon wires above the HR workstation move 75 left and 20 up over the
+# visitor chair, and the small shelves, notice board and plaque 1 or 2 right, off the
+# HR workstation floor; the small dining table 73 moves 9 down onto the floor by the
+# chair.  Manager's office: the bare desk stands 47 right of the vanilla one, so the
+# medium shelf moves to the floor by door 95, the secure cabinet to the floor left of
+# the desk with the trophy on it, and the office shelf onto the wall above the desk.
+# Catalogue workstations in the source (the bare module has the manager's, at x 433):
+#   hrworkstation 107: reserved rect "372,-65,80,168"
+#   outpostmanagerworkstation 260: reserved rect "386,192,208,168"
+# Left out:
+#   not allowed:
+#     decocolumn2 [145]
+#     decopanel4 [240]
+#     ff_wall_b [126, 241]
+#     graffiti5 [180]
+#     hrworkstation [107]
+#     inwalllcaph2 [243]
+#     label [238]
+#     labelsarroverticalb [116, 117]
+#     labelsarrowhorizontala [114, 115]
+#     largehorizontalback [40]
+#     op_huskposter1 [131]
+#     op_sepbody [181]
+#     op_sepgraffiti [175]
+#     opdeco_hrwindow4 [224, 225, 229, 230, 239]
+#     opdeco_ladder [130]
+#     opdeco_medbaydoor [228]
+#     opdeco_propagandaposter5 [65]
+#     outpostmanagerworkstation [260]
+#     piratedecal3 [129]
+#     rustwalldecal2 [42]
+#     sshellagromita [226, 227]
+#     textdisplay [27, 33]
+#     vent [153]
+#   op_metalchair 70, op_janitorcart 179, op_wetsign 182, opdeco_hrelectricpanel 264:
+#     other layer Separatists
+#   opbg_generic2 127: blocks door 49
+#   opbg_generic2 128: blocks door 155
+#   opbg_barracks2 125: behind the HR workstation floor
+#   opdeco_officeshelf1 278, 279 and opdeco_boxes2 281 (Coalition layer): stood where
+#     the bare desk is, or on hatch 201
+#   opdeco_officechair 259: a second chair at the bare desk, whose own chair 198 stands there
+#   finadeco07 250, 251: copies of finadeco07 249, 2 and 4 pixels away
+key = "admin03"
+display_name = "Furnished Admin Module 3"
+description = "The admin module with shelves, an empty secure cabinet, a trophy, a visitor chair and table, screens and a monitor, a notice board, flyers, a hiring sign, a plaque and a poster already in place, and floor kept clear for an HR workstation. Furniture sold in the catalogues can be picked up again."
+summary = "shelves, an empty secure steel cabinet, a trophy, a chair and a small table, screens, a monitor, a notice board, HR flyers, a hiring sign, a plaque and a poster, and floor kept clear for an HR workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyAdmin_03.sub"
+bare_prefab = "adminmodule03"
+output = "Furnished_Admin_03.sub"
+
+sources = { src = "Content/Map/Outposts/Admin_G5.sub" }
+
+pieces = [
+  # lower room, HR corner
+  { source = "src", id = 35, dx = 0, dy = 0, mount = "wall" },  # opdeco_medcurtain2
+  { source = "src", id = 71, dx = 1, dy = 0, mount = "floor" },  # opdeco_shelfsmall, off the HR workstation
+  { source = "src", id = 149, dx = 1, dy = 0, mount = "floor" },  # opdeco_shelfsmall
+  { source = "src", id = 119, dx = 2, dy = 0, mount = "wall" },  # opdeco_hrelectricpanel, off the HR workstation
+  { source = "src", id = 101, dx = 2, dy = 0, mount = "wall" },  # op_plaque.png, on the notice board
+  { source = "src", id = 98, dx = -75, dy = 20, mount = "wall" },  # opdeco_monitor01, off the HR workstation
+  { source = "src", id = 161, dx = -75, dy = 20, mount = "wall" },  # opdeco_screen01
+  { source = "src", id = 162, dx = -75, dy = 20, mount = "wall" },  # opdeco_screen03
+  { source = "src", id = 132, dx = -75, dy = 20, mount = "wall" },  # neonlightwire2
+  { source = "src", id = 142, dx = -75, dy = 20, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 99, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "src", id = 73, dx = 0, dy = -9, mount = "floor" },  # opdeco_diningtablesmall, onto the floor
+  # lower room, middle
+  { source = "src", id = 124, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrflyers
+  { source = "src", id = 247, dx = 0, dy = 0, mount = "wall" },  # op_hiringsign.png
+  { source = "src", id = 246, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 248, dx = 0, dy = 0, mount = "wall" },  # finadeco02
+  { source = "src", id = 249, dx = 0, dy = 0, mount = "wall" },  # finadeco07
+  # upper middle room
+  { source = "src", id = 144, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_cafeteriaposter1
+  # upper right room (manager's office)
+  { key = "office_shelf_medium", source = "src", id = 282, x = 152, bottom = 24, mount = "floor" },  # opdeco_shelfmedium
+  { key = "office_cabinet", source = "src", id = 283, x = 370, bottom = 24, mount = "floor", empty = true },  # securesteelcabinet
+  { key = "office_trophy", source = "src", id = 280, x = 380, bottom = 104, mount = "floor", drop_layer = true },  # op_trophy2, on the cabinet
+  { key = "office_wall_shelf", source = "src", id = 277, x = 375, bottom = 150, mount = "wall", drop_layer = true },  # opdeco_officeshelf2, above the desk
+]
+
+# The vanilla twin's HR workstation (107) stands here; build one with the catalogue.
+reserved = [
+  { label = "HR workstation", rect = "372,-65,80,168" },
+]

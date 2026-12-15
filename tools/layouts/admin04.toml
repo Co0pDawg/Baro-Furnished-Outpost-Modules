@@ -1,0 +1,81 @@
+# Placement table: furnished admin module 04.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Admin_G6.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyAdmin_04 except the upper right room, then tuned.
+# Manager's office: the bare desk stands 108 right of the vanilla one, so the second
+# office chair and the office desk that stood there are left out, and the secure
+# cabinet and painting go to the free wall left of the desk.  Lower room: the medium
+# shelf moves 2 left and the poster 45 left, off the HR workstation floor; the
+# calendar moves from the painted door onto the notice board.  Upper right room, whose
+# vanilla pieces fall outside the bare hulls: a waiting corner with the metal chair
+# from the manager's office, two posters and the janitor cart (Coalition layer).
+# Catalogue workstations in the source (the bare module has the manager's, at x -596):
+#   outpostmanagerworkstation 108: reserved rect "-704,143,208,168"
+#   hrworkstation 112: reserved rect "-545,-113,80,168"
+# Left out:
+#   not allowed:
+#     crackedwall3 [277]; decobarrier1 [92]; ff_x_wall [86, 94, 96]; ff_y_wall [270];
+#     hrworkstation [112]; inwalllcaph1 [89, 90]; inwalllcaph2 [103]; label [232];
+#     lamp [237]; largehorizontalback [179, 226]; largeplatform [91];
+#     lightfluorescentl02 [220]; memorycomponent [191]; motiondetector [133];
+#     op_rippedposter [276]; op_sepposter1 [279]; op_sepposter3 [280];
+#     op_vendingmachine1 [165]; opdeco_door [231]; opdeco_hrwindow3 [142];
+#     opdeco_hrwindow4 [113, 114]; opdeco_propagandaposter1 [241]; orcomponent [132];
+#     outpostexteriordecal1 [58]; outpostmanagerworkstation [108];
+#     outpostwallvertical1 [56, 57]; relaycomponent [64]; rustitemdecal2 [278];
+#     rustwalldecal2 [233, 264, 265, 275]; smallhorizontalback [259]; smallpump [193];
+#     stairsleft2 [93]; textdisplay [116, 268, 269]; vent [281]; waterdetector [192];
+#     windoweddoorwbuttons [131]; windowgframehorizontal [170, 171, 174, 175];
+#     windowgframevertical [172, 173]; windowglass [144, 145]
+#   junctionbox 202: wired
+#   trolley01 258: other layer Separatists
+#   cableholderhorizontal 139: blocks ladder 88
+#   opdeco_medcurtain 166: a curtain rail for the HR workstation, which is not there
+#   opbg_generic2 227: backdrop wider than one room
+#   op_wetsign 229: off the floor, outside the bare hulls
+#   labelsletterc 234, labelsletterw 235, decowire9 261: outside the hulls
+#   decowire11 260: blocks door 107
+#   opbg_barracks1 283: blocks door 157
+#   opbg_manageroffice3 141: behind the HR workstation floor
+#   opbg_manageroffice3 143: a patch on the bare painted door 93
+#   opdeco_officechair 107: a second chair at the bare desk, whose own chair 89 stands there
+#   opdeco_officedesk1 286: stood inside the bare manager's workstation
+#   opdeco_shelfmedium 167: stacked 25 pixels above the shelf 168
+key = "admin04"
+display_name = "Furnished Admin Module 4"
+description = "The admin module with screens and a monitor wall, an empty secure cabinet, a shelf, a painting, a notice board with a calendar, a hiring sign, posters, a metal chair, a janitor cart and a trash can already in place, and floor kept clear for an HR workstation. Furniture sold in the catalogues can be picked up again."
+summary = "screens and a monitor, an empty secure steel cabinet, a medium shelf, a painting, a notice board and calendar, a hiring sign, three posters, a metal chair, a janitor cart and a trash can, and floor kept clear for an HR workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyAdmin_04.sub"
+bare_prefab = "adminmodule04"
+output = "Furnished_Admin_04.sub"
+
+sources = { src = "Content/Map/Outposts/Admin_G6.sub" }
+
+pieces = [
+  # upper left room (manager's office)
+  { source = "src", id = 109, dx = 0, dy = 0, mount = "wall" },  # opdeco_monitor01
+  { source = "src", id = 224, dx = 0, dy = 0, mount = "wall" },  # opdeco_screen02
+  { source = "src", id = 223, dx = 0, dy = 0, mount = "wall" },  # opdeco_screen01
+  { source = "src", id = 225, dx = 0, dy = 0, mount = "wall" },  # opdeco_screen04
+  { source = "src", id = 222, dx = 0, dy = 0, mount = "wall" },  # opdeco_screen03
+  { source = "src", id = 221, dx = 0, dy = 0, mount = "wall" },  # decowire3
+  { key = "office_cabinet", source = "src", id = 85, x = -690, bottom = -24, mount = "floor", empty = true },  # securesteelcabinet, left of the desk
+  { key = "office_painting", source = "src", id = 285, x = -702, bottom = 66, mount = "wall", drop_layer = true },  # op_painting1, above the cabinet
+  # lower room (HR corner)
+  { source = "src", id = 168, dx = -2, dy = 0, mount = "floor" },  # opdeco_shelfmedium, off the HR workstation
+  { source = "src", id = 169, dx = -45, dy = 0, mount = "wall" },  # op_clownposter2, clear of the shelf
+  { source = "src", id = 118, dx = 0, dy = 0, mount = "wall" },  # op_hiringsign.png
+  { source = "src", id = 219, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrelectricpanel (notice board)
+  { key = "calendar", source = "src", id = 176, x = -200, bottom = -190, mount = "wall" },  # opdeco_hrcalendar, on the notice board
+  # upper right room
+  { key = "waiting_chair", source = "src", id = 284, x = 220, bottom = -24, mount = "floor" },  # op_metalchair
+  { key = "waiting_poster1", source = "src", id = 263, x = 180, bottom = 80, mount = "wall" },  # op_gardenposter1
+  { key = "waiting_poster2", source = "src", id = 262, x = 400, bottom = 40, mount = "wall" },  # op_clownposter1
+  { key = "janitor_cart", source = "src", id = 230, x = 620, bottom = -24, mount = "floor", drop_layer = true },  # op_janitorcart
+  { source = "src", id = 137, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+  { source = "src", id = 257, dx = 0, dy = 0, mount = "wall" },  # decowire13
+]
+
+# The vanilla twin's HR workstation (112) stands here; build one with the catalogue.
+reserved = [
+  { label = "HR workstation", rect = "-545,-113,80,168" },
+]

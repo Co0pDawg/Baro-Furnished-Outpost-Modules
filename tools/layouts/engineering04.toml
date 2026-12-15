@@ -1,0 +1,108 @@
+# Placement table: furnished engineering module 04.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Engineering_G2.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyEngineering_04, then tuned: the device
+# hardpoints (1, 3, 4) and the reactor hardpoint stay clear, so the crate 117 moves
+# left to the door and the metal box 133 under the high end of the stairs; the
+# engineer equipment, which crossed wall 14 and the upper left floor, hangs above
+# that floor with its crate 8 on top; the medium steel cabinet moves 6 right, out of
+# wall 14; the calendar 210, which hung behind that cabinet, moves above the desk; the
+# two chairs move off the workstation floors, one beside a desk from another vanilla
+# module; the crate 207 and the nuclear sign 211, which blocked doors 108 and 27, move
+# to the middle floor; the cable holder 182 is left out, as the bare holder 139 runs
+# in the same place.
+# Catalogue workstations in the source (the bare module has neither):
+#   mechanicsworkstation 328: reserved rect "-176,319,208,168"
+#   electriciansworkstation 329 at "40,318,208,168": over the bare floor hatch 108, so
+#     it is reserved on the middle floor at "248,64,208,168", in front of the bare
+#     junction boxes 251 and 252
+# Left out:
+#   not allowed:
+#     banditprop10 [226]
+#     coilgunloader [14]
+#     deconstructor [98]
+#     divingsuit [47]
+#     divingsuitlocker [46]
+#     electriciansworkstation [329]
+#     emergencylight [39]
+#     emergencysiren [323]
+#     extinguisher [136]
+#     extinguisherbracket [135]
+#     fabricator [97]
+#     frontpulley [227]
+#     graffiti1 [327]
+#     lightfluorescentl02 [168]
+#     lighthalogenmm01 [203]
+#     mechanicsworkstation [328]
+#     memorycomponent [99]
+#     op_sepbody [134]
+#     op_sepdebris1 [118, 120]
+#     op_sepdebris2 [11, 119, 194]
+#     op_sepposter3 [325]
+#     op_septent [10]
+#     opdeco_ladder [209]
+#     outpostoxygenerator [53]
+#     outpostreactor [112]
+#     oxygentank [48, 50, 51, 52]
+#     oxygentankshelf2 [49]
+#     relaycomponent [1]
+#     rustitemdecal16 [195]
+#     rustitemdecal2 [132]
+#     rustwalldecal2 [196, 198]
+#     smallpump [101]
+#     textdisplay [316]
+#     thoriumfuelrod [113]
+#     ventductb290deg [322]
+#     ventpipea6 [116]
+#     waterdetector [100]
+#   junctionbox 171, 172, 173: wired
+#   opdeco_box3 13, opdeco_box5 15, opdeco_boxes1 160: block stairs 24
+#   decowire3 187: blocks door 108
+#   neonlightwire1 317: blocks door 78
+#   cableholdervertical 182: the bare cable holder 139 runs in the same place
+key = "engineering04"
+display_name = "Furnished Engineering Module 4"
+description = "The engineering module dressed as a workshop: engineering equipment, crates, a metal box, a desk, two chairs, a medium steel cabinet (empty), shipyard, nuclear and instruction signs, a calendar and wall wiring already in place, with the machine floor and the mechanic's and electrician's workstation spots kept clear. Furniture sold in the catalogues can be picked up again."
+summary = "engineering equipment, crates, a metal box, a desk, two chairs, an empty medium steel cabinet, shipyard, nuclear and instruction signs, a calendar and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyEngineering_04.sub"
+bare_prefab = "engineeringmodule04"
+output = "Furnished_Engineering_04.sub"
+
+sources = { src = "Content/Map/Outposts/Engineering_G2.sub", adminc = "Content/Map/Outposts/AdminModule_01_Colony.sub" }
+
+pieces = [
+  # upper left room
+  { source = "src", id = 7, x = -680, bottom = 148, mount = "wall" },  # engineerequipment02, out of wall 14
+  { source = "src", id = 8, x = -635, bottom = 320, mount = "wall" },  # opdeco_box5, on top of the equipment
+  { source = "src", id = 9, dx = 0, dy = 0, mount = "floor" },  # opdeco_box4
+  { source = "src", id = 12, dx = 0, dy = 0, mount = "wall" },  # decowire3, over the crate
+  { source = "src", id = 183, dx = 0, dy = 0, mount = "floor" },  # cableholdervertical 2
+  # lower left, by the reactor hardpoint
+  { source = "src", id = 38, dx = 6, dy = 0, mount = "floor", empty = true },  # mediumsteelcabinet, out of wall 14
+  { source = "src", id = 189, dx = 0, dy = 0, mount = "wall" },  # decowire4
+  # machine floor
+  { source = "src", id = 117, x = -660, bottom = -362, mount = "floor" },  # opdeco_box1, off hardpoint 4
+  { source = "src", id = 133, x = -150, bottom = -361, mount = "floor" },  # metal_box4, off hardpoint 3, under the stairs
+  { source = "src", id = 161, dx = 0, dy = 0, mount = "wall" },  # opdeco_instructionsign
+  { source = "src", id = 184, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { source = "src", id = 185, dx = 0, dy = 0, mount = "wall" },  # decowire13
+  # middle floor
+  { source = "src", id = 201, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
+  { source = "src", id = 186, dx = 0, dy = 90, mount = "wall" },  # decowire2, above the workstation floor
+  { source = "src", id = 211, x = -150, bottom = 33, mount = "wall" },  # opdeco_nuclearsign, off door 27
+  { source = "src", id = 207, x = 520, bottom = -105, mount = "floor" },  # opdeco_box3, off door 108
+  # upper floor: a desk beside the mechanic's workstation floor
+  { source = "src", id = 206, x = 48, bottom = 152, mount = "floor" },  # opdeco_chair2, off the workstation floor
+  { key = "desk", source = "adminc", id = 285, x = 200, bottom = 152, mount = "floor" },  # opdeco_desk
+  { source = "src", id = 210, x = 205, bottom = 262, mount = "wall" },  # opdeco_hrcalendar, from behind the cabinet
+  { source = "src", id = 208, x = 364, bottom = 152, mount = "floor" },  # opdeco_chair2, off the workstation floor
+]
+
+# The vanilla twin's mechanic's (328) and electrician's (329) workstations; build them
+# with the catalogue.
+reserved = [
+  { label = "mechanic's workstation", rect = "-176,319,208,168" },
+  { label = "electrician's workstation", rect = "248,64,208,168", ignore = [
+    { id = 251, reason = "junction box on the wall behind the workstation" },
+    { id = 252, reason = "junction box on the wall behind the workstation" },
+  ] },
+]

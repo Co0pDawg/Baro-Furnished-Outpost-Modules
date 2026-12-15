@@ -5,10 +5,11 @@ usage: verify_modules.py --game <Barotrauma install folder> [--mod <mod folder>]
 The rebuild must match the committed files (the ``.sub`` files by their
 decompressed content, since gzip output differs between zlib builds, and the
 rest byte for byte).  ``check_filelist`` must pass on the committed
-``filelist.xml``, and every module check in ``build_modules.CHECKS`` (root,
-bare_kept, ids, detachable, allowed, floor, clearance, posters, wires,
-hallway_pins, prefab) must pass on the committed files.  Exits 1 on any
-failure.
+``filelist.xml``, the README module table must equal the one
+``tools/module_table.py`` writes, and every module check in
+``build_modules.CHECKS`` (root, names, solid, bare_kept, ids, detachable,
+allowed, floor, clearance, hardpoints, posters, wires, powered, hallway_pins,
+prefab) must pass on the committed files.  Exits 1 on any failure.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import build_modules as bm  # noqa: E402
+import module_table  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -44,8 +46,11 @@ def same_content(rel: Path, on_disk: bytes, built: bytes) -> bool:
         return False
 
 
-def verify(game_dir: Path, mod_dir: Path) -> list[str]:
-    """Return every difference and check failure between the install and the mod folder."""
+def verify(game_dir: Path, mod_dir: Path, readme: Path = module_table.README) -> list[str]:
+    """Return every difference and check failure between the install and the mod folder.
+
+    ``readme`` is the README whose module table must be up to date.
+    """
     layouts = bm.load_layouts()
     game = bm.load_game(game_dir)
     errors: list[str] = []
@@ -67,6 +72,8 @@ def verify(game_dir: Path, mod_dir: Path) -> list[str]:
             f"filelist: {e}"
             for e in bm.check_filelist(filelist.read_text("utf-8"), layouts, game.game_version)
         ]
+    if module_table.stale(readme, result.modules, game):
+        errors.append(f"{readme.name} module table is stale: run tools/module_table.py")
     if errors:
         return errors
     prefab_root = ET.fromstring((mod_dir / bm.PREFAB_OUTPUT).read_text("utf-8"))

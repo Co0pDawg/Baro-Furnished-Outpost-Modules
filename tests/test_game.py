@@ -60,7 +60,8 @@ def _edit_entity(ctx: bm.ModuleContext, entity: bm.Entity, new: str) -> bm.Modul
     return _with_text(ctx, text[: entity.start] + new + text[entity.end :])
 
 
-KEYS = ["basin02", "bathhouse", "crew03", "nightclub"]
+# Every placement table gets the generic tests, so a new table needs no edit here.
+KEYS = [lay.key for lay in bm.load_layouts()]
 
 
 def test_build_twice_is_identical_and_matches_the_mod_folder(
@@ -74,6 +75,15 @@ def test_build_twice_is_identical_and_matches_the_mod_folder(
 
 def test_verifier_passes_on_the_mod_folder(game_dir: Path) -> None:
     assert verify_modules.verify(game_dir, bm.MOD_DIR) == []
+
+
+def test_verifier_fails_on_a_stale_readme_table(game_dir: Path, tmp_path: Path) -> None:
+    readme = tmp_path / "README.md"
+    text = (bm.REPO_ROOT / "README.md").read_text("utf-8")
+    readme.write_text(text.replace(" | 500 | ", " | 501 | ", 1), "utf-8")
+    assert verify_modules.verify(game_dir, bm.MOD_DIR, readme) == [
+        "README.md module table is stale: run tools/module_table.py"
+    ]
 
 
 def test_verifier_fails_on_an_edited_mod_folder(game_dir: Path, tmp_path: Path) -> None:
@@ -109,7 +119,9 @@ def test_mutant_drop_bare_entity(result: bm.BuildResult, key: str) -> None:
 @pytest.mark.parametrize("key", KEYS)
 def test_mutant_without_detachable(result: bm.BuildResult, key: str) -> None:
     ctx = _ctx(result, key)
-    piece = next(e for e in ctx.added if bm.DETACHABLE in e.attrs.get("Tags", ""))
+    piece = next((e for e in ctx.added if bm.DETACHABLE in e.attrs.get("Tags", "")), None)
+    if piece is None:
+        pytest.skip(f"{key} adds no catalogue item")
     tags = piece.attrs["Tags"]
     plain = ",".join(t for t in tags.split(",") if t != bm.DETACHABLE)
     mutant = _edit_entity(ctx, piece, piece.text.replace(f'Tags="{tags}"', f'Tags="{plain}"', 1))
@@ -190,6 +202,18 @@ def test_basin_junction_box_cannot_be_picked_up(result: bm.BuildResult) -> None:
     ]
 
 
+def test_no_added_junction_box_can_be_picked_up(result: bm.BuildResult) -> None:
+    boxes = [(c, e) for c in result.contexts for e in c.added if e.ident == "junctionbox"]
+    assert {c.layout.key for c, _ in boxes} == {k for k in KEYS if k.startswith(("basin", "farm"))}
+    for ctx, jb in boxes:
+        assert jb.attrs["Tags"] == "light,junctionbox"
+        loose = jb.text.replace('"light,junctionbox"', '"light,junctionbox,detachable"', 1)
+        assert any(
+            f"junctionbox {jb.id} can be picked up" in e
+            for e in _failed(_edit_entity(ctx, jb, loose), "powered")
+        )
+
+
 def test_basin_locker_is_empty(result: bm.BuildResult) -> None:
     ctx = _ctx(result, "basin02")
     (locker,) = [e for e in ctx.added if e.ident in bm.EMPTY_LOCKERS]
@@ -197,11 +221,30 @@ def test_basin_locker_is_empty(result: bm.BuildResult) -> None:
     assert 'AutoFill="False"' in locker.text
 
 
-@pytest.mark.parametrize("key", ["nightclub", "crew03", "basin02", "bathhouse"])
+@pytest.mark.parametrize("key", KEYS)
 def test_no_added_container_spawns_loot(result: bm.BuildResult, key: str) -> None:
-    for e in _ctx(result, key).added:
+    ctx = _ctx(result, key)
+    for e in ctx.added:
         assert 'AutoFill="True"' not in e.text
-        assert bm.LOOT_TAG not in e.attrs.get("Tags", "").split(",")
+        tags = {t.strip().lower() for t in e.attrs.get("Tags", "").split(",")}
+        assert bm.LOOT_TAG not in tags
+        if "<ItemContainer " in e.text:
+            assert not tags & ctx.game.loot_tags(e.ident), e.ident
+
+
+@pytest.mark.parametrize("key", KEYS)
+def test_real_module_is_named_after_its_bare_module(result: bm.BuildResult, key: str) -> None:
+    ctx = _ctx(result, key)
+    assert ctx.layout.display_name.startswith("Furnished ")
+    assert ctx.layout.display_name == bm.expected_display_name(ctx.layout.bare_prefab, ctx.game)
+
+
+def test_game_reads_container_tags_and_module_names(result: bm.BuildResult) -> None:
+    game = result.contexts[0].game
+    assert {"outpostsupplycab", "medcab", "crewcab", "outpoststoragecab"} <= game.container_tags
+    assert game.module_names["crewmodule03"] == "Crew Module"
+    assert game.module_names["farmingmodule02"] == "Farming Module"
+    assert game.module_names["nightclubmodule"] == "Nightclub Module"
 
 
 def test_mutant_locker_with_contents(result: bm.BuildResult) -> None:

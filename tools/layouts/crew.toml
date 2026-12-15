@@ -13,8 +13,9 @@
 # crates 162 and 164 (no free floor that does not hide a bare pump), the
 # fake ladder and the roll-up door decoration.
 key = "crew03"
-display_name = "Furnished Crew Module"
+display_name = "Furnished Crew Module 3"
 description = "The crew module with bunk beds, a lounge, a bench, a crate, posters and signs already in place. Furniture sold in the catalogues can be picked up again."
+summary = "4 bunk beds, a bench, a crate, posters, signs, flyers, a trash can, and a lounge with two couches and a table"
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyCrew_03.sub"
 bare_prefab = "crewmodule03"
 output = "Furnished_Crew.sub"

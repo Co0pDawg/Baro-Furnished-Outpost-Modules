@@ -1,0 +1,100 @@
+# Placement table: furnished engineering module 01.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/EngineeringModule_01.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyEngineering_01, then tuned: the
+# device hardpoints (123, 115, 108) and the reactor hardpoint stay clear for the
+# machines swapped onto them; the crates in the lower left move 32 left, off hardpoint
+# 123; the two chairs move off the workstation floors; the sub blueprint, which
+# hung over the mechanic's workstation floor, hangs beside it, clear of the ceiling; the crates that stood on the deconstructor
+# and on the oxygen generator's hardpoint stack in the lower right corner instead; a
+# desk and a tool rack from other vanilla modules fill the empty middle right room.
+# Catalogue workstations in the source (the bare module has neither):
+#   mechanicsworkstation 325 at "273,-198,208,168": reserved 27 right, off the bare pump 268
+#   electriciansworkstation 326 at "353,335,208,168": reserved 9 left, so the cabinet
+#     beside it stays out of wall 112
+# Left out:
+#   not allowed:
+#     crackedwall4 [293]
+#     deconstructor [145]
+#     divingsuit [174]
+#     divingsuitlocker [173]
+#     electriciansworkstation [326]
+#     emergencylight [242]
+#     emergencysiren [266, 267]
+#     extinguisher [165]
+#     extinguisherbracket [164]
+#     fabricator [144]
+#     graffiti5 [302]
+#     mechanicsworkstation [325]
+#     memorycomponent [222]
+#     op_sepdebris1 [294]
+#     op_sepdebris2 [295]
+#     op_sepposter2 [298]
+#     op_sepposter3 [300]
+#     opdeco_ladder [253]
+#     outpostoxygenerator [116]
+#     outpostreactor [66]
+#     oxygentank [170, 171, 172, 175]
+#     oxygentankshelf2 [169]
+#     relaycomponent [268, 273]
+#     rustitemdecal2 [301]
+#     smallpump [224]
+#     textdisplay [70]
+#     thoriumfuelrod [322]
+#     ventductb290deg [262]
+#     ventlargepipebenda1 [200, 201, 209, 210]
+#     ventpipea2 [153, 199, 203, 207]
+#     ventpipea290deg [202, 208]
+#     waterdetector [223]
+#   junctionbox 136, 137, 140: wired
+#   opdeco_subblueprint1 246: other layer Coalition
+#   cableholderhorizontal 244: blocks ladder 82
+#   opdeco_box3 296: stood on the fabricator; no free floor beside the other crates
+#   opdeco_boxes2 299: on the oxygen generator's device hardpoint 108
+#   op_workbenchlamp 250: hung over the electrician's workstation floor, and no free
+#     wall below a ceiling is left beside a bench
+key = "engineering01"
+display_name = "Furnished Engineering Module 1"
+description = "The engineering module dressed as a workshop: crates, a desk, a tool rack, a medium steel cabinet (empty), two chairs, a sub blueprint, signs and wall wiring already in place, with the machine floor and the mechanic's and electrician's workstation spots kept clear. Furniture sold in the catalogues can be picked up again."
+summary = "crates, a desk, a tool rack, an empty medium steel cabinet, two chairs, a sub blueprint, signs and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyEngineering_01.sub"
+bare_prefab = "engineeringmodule01"
+output = "Furnished_Engineering_01.sub"
+
+sources = { src = "Content/Map/Outposts/EngineeringModule_01.sub", adminc = "Content/Map/Outposts/AdminModule_01_Colony.sub", dockc = "Content/Map/Outposts/DockingModule_01_Colony.sub" }
+
+pieces = [
+  # machine floor (lower room)
+  { source = "src", id = 108, dx = -42, dy = 0, mount = "floor" },  # opdeco_box2, off hardpoint 123
+  { source = "src", id = 109, dx = -32, dy = 0, mount = "floor" },  # opdeco_box1, off hardpoint 123
+  { source = "src", id = 124, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes2
+  { source = "src", id = 297, x = 512, bottom = -393, mount = "floor", drop_layer = true },  # opdeco_boxes1, off hardpoint 115 into the lower right corner
+  { source = "src", id = 193, x = 527, bottom = -331, mount = "floor" },  # opdeco_box3, on the crates
+  { source = "src", id = 292, x = 520, bottom = -275, mount = "floor" },  # opdeco_boxes2, stood on the deconstructor
+  { source = "src", id = 254, x = 140, bottom = -393, mount = "floor" },  # opdeco_chair1, off the mechanic's workstation floor
+  { source = "src", id = 198, x = 162, bottom = -262, mount = "wall" },  # opdeco_subblueprint3, left of the workstation floor
+  { source = "src", id = 247, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign2.png
+  { source = "src", id = 248, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1
+  { source = "src", id = 249, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 252, dx = 0, dy = 0, mount = "wall" },  # decowire13
+  { source = "src", id = 257, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { source = "src", id = 281, dx = 0, dy = 0, mount = "wall" },  # decowire15
+  # middle right room: a desk and a tool rack, clear of hardpoint 108
+  { key = "desk", source = "adminc", id = 285, x = 340, bottom = -89, mount = "floor" },  # opdeco_desk
+  { key = "toolrack", source = "dockc", id = 547, x = 357, bottom = 24, mount = "wall" },  # opdeco_toolrack2, above the desk
+  { source = "src", id = 197, dx = 0, dy = 0, mount = "wall" },  # opdeco_instructionsign
+  # upper rooms
+  { source = "src", id = 71, dx = 0, dy = 0, mount = "wall" },  # opdeco_nuclearsign
+  { source = "src", id = 245, dx = 0, dy = 0, mount = "wall" },  # decowire14
+  { source = "src", id = 255, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { source = "src", id = 152, dx = -7, dy = 0, mount = "floor", empty = true },  # mediumsteelcabinet, out of wall 112
+  { source = "src", id = 154, x = 268, bottom = 168, mount = "floor" },  # opdeco_chair2, off the electrician's workstation floor
+]
+
+# The vanilla twin's mechanic's (325) and electrician's (326) workstations stand here;
+# build them with the catalogue.
+reserved = [
+  { label = "mechanic's workstation", rect = "300,-198,208,168", ignore = [
+    { id = 220, reason = "wall light above the workstation" },
+  ] },
+  { label = "electrician's workstation", rect = "344,335,208,168" },
+]

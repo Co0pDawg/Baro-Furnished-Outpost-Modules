@@ -1,0 +1,67 @@
+# Placement table: furnished crew module 04.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/CrewModule_G3.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyCrew_04, then tuned.  Bunk room: the bunk 79, which
+# stood 1 pixel into the duct block 195 under the floor, moves up onto the floor, so the
+# room keeps all four bunks with its cabinet and boxes; the posters and the painting go
+# on the wall above the bunks, and the calendar and instruction sign, which hung on the
+# cabinet and on a poster, go to the free wall by door 104.  Shop room: the computer
+# and chair stood on the storefront workstation floor and move left of the column, the
+# light box moves to the left wall, and the HR flyers, which hung behind a bunk, go on
+# the wall above the stairs.  Lower room: a small dining table and two chairs from the
+# vanilla CrewModule_01 stand in front of the roll-up shop window, so the room counts as
+# a leisure room.
+# Catalogue workstations in the source (keep their floor clear):
+#   storefrontworkstation 197: reserved rect "32,63,80,168"
+# Left out:
+#   not allowed:
+#     banditprop19 [2]; banditprop6 [184]; crackedwall3 [292]; divingsuit [133];
+#     divingsuitlocker [132]; emergencylight [46]; extinguisher [71];
+#     extinguisherbracket [70]; ff_wall_bp [198]; graffiti5 [264];
+#     labelsarrowhorizontala [302]; op_sepdebris2 [69, 296]; op_vendingmachine1 [298];
+#     op_vendingmachine2 [64]; opdeco_ladder [255]; opdeco_propagandaposter3 [66];
+#     oxygentank [129, 130, 131, 134]; oxygentankshelf2 [128]; piratedecal3 [67];
+#     rustitemdecal2 [293]; rustwalldecal2 [263]; storefrontworkstation [197]
+#   opdeco_trashcan 1: other layer Separatists
+key = "crew04"
+display_name = "Furnished Crew Module 4"
+description = "The crew module with 4 bunk beds, an empty steel cabinet, boxes, a computer and chair, a small dining table with two chairs, posters, a painting, flyers, a light box, signs and a trash can already in place, and floor kept clear for a storefront workstation. Furniture sold in the catalogues can be picked up again."
+summary = "4 bunk beds, an empty medium steel cabinet, boxes, a computer and chair, a small dining table with two chairs, posters, a painting, HR flyers, a light box, a calendar, signs, a plaque and a trash can, and floor kept clear for a storefront workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyCrew_04.sub"
+bare_prefab = "crewmodule04"
+output = "Furnished_Crew_04.sub"
+
+sources = { src = "Content/Map/Outposts/CrewModule_G3.sub", crew1 = "Content/Map/Outposts/CrewModule_01.sub" }
+
+pieces = [
+  # upper left room (bunks)
+  { source = "src", id = 115, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "src", id = 116, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "src", id = 185, dx = 0, dy = 0, mount = "floor", empty = true },  # mediumsteelcabinet
+  { source = "src", id = 79, dx = 0, dy = 1, mount = "floor" },  # opdeco_bunkbeds, up off duct block 195
+  { source = "src", id = 127, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "src", id = 258, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes1
+  { source = "src", id = 261, dx = 0, dy = 22, mount = "wall" },  # op_gardenposter1, above the bunk
+  { key = "bunk_painting", source = "src", id = 256, x = -515, bottom = 286, mount = "wall" },  # op_inkpainting, above the bunk
+  { key = "bunk_poster", source = "src", id = 262, x = -150, bottom = 285, mount = "wall" },  # op_cafeteriaposter2, above the bunk
+  { key = "bunk_calendar", source = "src", id = 257, x = 190, bottom = 250, mount = "wall" },  # opdeco_hrcalendar, off the cabinet
+  { key = "bunk_sign", source = "src", id = 260, x = 180, bottom = 310, mount = "wall" },  # opdeco_instructionsign, off the poster
+  # middle left room (shop)
+  { key = "shop_computer", source = "src", id = 193, x = -160, bottom = -104, mount = "floor" },  # opdeco_computer, off the storefront workstation
+  { key = "shop_chair", source = "src", id = 45, x = -92, bottom = -106, mount = "floor" },  # opdeco_chair1, off the storefront workstation
+  { key = "shop_lightbox", source = "src", id = 246, x = -500, bottom = -40, mount = "wall" },  # op_lightbox2
+  { key = "shop_flyers", source = "src", id = 183, x = -420, bottom = -10, mount = "wall" },  # opdeco_hrflyers, from behind a bunk
+  # lower room
+  { key = "cafe_chair_left", source = "crew1", id = 136, x = -110, bottom = -362, mount = "floor" },  # opdeco_chair1
+  { key = "cafe_table", source = "crew1", id = 134, x = -30, bottom = -360, mount = "floor" },  # opdeco_diningtablesmall
+  { key = "cafe_chair_right", source = "crew1", id = 135, x = 50, bottom = -362, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 244, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { source = "src", id = 63, dx = 0, dy = 0, mount = "floor", drop_layer = true },  # opdeco_trashcan
+  { source = "src", id = 301, dx = 0, dy = 0, mount = "wall" },  # op_plaque.png
+]
+
+# The vanilla twin's storefront workstation (197) stands here; build one with the catalogue.
+reserved = [
+  { label = "storefront workstation", rect = "32,63,80,168", ignore = [
+    { id = 173, reason = "wall light on the column, 3 pixels into the corner, as in the vanilla twin" },
+  ] },
+]

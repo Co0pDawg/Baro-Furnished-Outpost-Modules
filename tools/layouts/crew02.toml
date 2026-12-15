@@ -1,0 +1,67 @@
+# Placement table: furnished crew module 02.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/CrewModule_02.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyCrew_02, then tuned.  Bunk rooms: the bunks 72 and
+# 62, which stood 1 to 3 pixels into the duct blocks 156 and 194 under the floor, move
+# up onto the floor, so both bunk rooms keep their two bunks and a dorm cabinet.  Lower
+# left room: the store sign and its neon wire move 20 left, off door 114, and the
+# calendar 40 left beside them; one of the two overlapping finadeco10 is left out; a
+# small dining table from the vanilla CrewModule_01 stands by the left wall, so with the
+# two cafeteria chairs the room counts as a leisure room (the long table is a structure
+# without the table tag).
+# Catalogue workstations in the source (keep their floor clear):
+#   storefrontworkstation 280: reserved rect "381,-83,80,168"
+# Left out:
+#   not allowed:
+#     banditprop24 [223]; banditprop6 [222]; crackedwall2 [218]; divingsuit [165];
+#     divingsuitlocker [164]; extinguisher [134]; extinguisherbracket [63]; label [158];
+#     lighthalogenmm01 [214]; op_hologramdisplay3 [217]; op_propaposter [228];
+#     op_sepdebris2 [180]; op_sepposter2 [227]; op_sepposter3 [220, 276];
+#     op_vendingmachine1 [141]; op_vendingmachine2 [140]; oxygentank [161, 162, 163, 166];
+#     oxygentankshelf2 [160]; piratedecal3 [221]; rustitemdecal2 [219, 224];
+#     statusmonitor [184]; storefrontworkstation [280]; textdisplay [279]
+#   finadeco10 176: overlaps the finadeco10 175, 48 pixels away
+key = "crew02"
+display_name = "Furnished Crew Module 2"
+description = "The crew module with 4 bunk beds, two empty dorm cabinets, boxes, a long table with two chairs and a small dining table, a wall shelf, a store sign, posters, calendars and signs already in place, and floor kept clear for a storefront workstation. Furniture sold in the catalogues can be picked up again."
+summary = "4 bunk beds, two empty dorm cabinets, boxes, a long table with two cafeteria chairs, a small dining table, a wall shelf, a store sign, posters, calendars and signs, and floor kept clear for a storefront workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyCrew_02.sub"
+bare_prefab = "crewmodule02"
+output = "Furnished_Crew_02.sub"
+
+sources = { src = "Content/Map/Outposts/CrewModule_02.sub", crew1 = "Content/Map/Outposts/CrewModule_01.sub" }
+
+pieces = [
+  # upper left room (bunks)
+  { source = "src", id = 73, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunks1
+  { source = "src", id = 95, dx = 0, dy = 0, mount = "floor", empty = true },  # opdeco_cabinetsdorm
+  { source = "src", id = 72, dx = 0, dy = 3, mount = "floor" },  # opdeco_bunks1, up off duct block 156
+  # upper right room (bunks)
+  { source = "src", id = 159, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunkbeds
+  { source = "src", id = 61, dx = 0, dy = 0, mount = "floor", empty = true },  # opdeco_cabinetsdorm
+  { source = "src", id = 62, dx = 0, dy = 1, mount = "floor" },  # opdeco_bunkbeds, up off duct block 194
+  { source = "src", id = 168, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes2
+  { source = "src", id = 167, dx = 0, dy = 0, mount = "floor" },  # opdeco_box3
+  { source = "src", id = 138, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrcalendar
+  { source = "src", id = 216, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 52, dx = 0, dy = 0, mount = "wall" },  # op_clownposter2
+  { source = "src", id = 53, dx = 0, dy = 0, mount = "wall" },  # op_circusposter.png
+  # lower left room (dining)
+  { source = "src", id = 170, dx = 0, dy = 0, mount = "floor" },  # opdeco_largetable2
+  { source = "src", id = 171, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "src", id = 172, dx = 0, dy = 0, mount = "floor" },  # op_cafeteriachair
+  { source = "src", id = 175, dx = 0, dy = 0, mount = "wall" },  # finadeco10
+  { source = "src", id = 179, dx = 0, dy = 0, mount = "floor" },  # shop_decoration15, on the table
+  { source = "src", id = 178, dx = 0, dy = 0, mount = "wall" },  # opdeco_shelfsmall
+  { source = "src", id = 169, dx = -20, dy = 0, mount = "wall" },  # op_storesign1.png, off door 114
+  { source = "src", id = 186, dx = -20, dy = 0, mount = "wall" },  # neonlightwire1, with the sign
+  { source = "src", id = 188, dx = -40, dy = 0, mount = "wall" },  # opdeco_hrcalendar, beside the sign
+  { key = "side_table", source = "crew1", id = 134, x = -700, bottom = -248, mount = "floor" },  # opdeco_diningtablesmall
+  # lower right room (shop)
+  { source = "src", id = 157, dx = 0, dy = 0, mount = "wall" },  # op_directionsign.png
+  { source = "src", id = 226, dx = 0, dy = 0, mount = "wall" },  # opdeco_instructionsign
+]
+
+# The vanilla twin's storefront workstation (280) stands here; build one with the catalogue.
+reserved = [
+  { label = "storefront workstation", rect = "381,-83,80,168" },
+]

@@ -95,7 +95,7 @@ PLANTER = CRLF.join(
 )
 
 BARE_PREFAB = (
-    '<PurchasableOutpostModule identifier="testmodule" name="" category="test" price="500"'
+    '<PurchasableOutpostModule identifier="testmodule" name="" category="farming" price="500"'
     ' timestepstobuild="2" modulefile="Content/Map/Test.sub">'
     '<ResourceCost item="steel" amount="2" /></PurchasableOutpostModule>'
 )
@@ -150,6 +150,8 @@ def game() -> bm.GameData:
         catalog={c.identifier: c for c in catalog},
         module_prefabs={"testmodule": ET.fromstring(BARE_PREFAB)},
         game_version="1.0.0.0",
+        container_tags=frozenset({"outpostsupplycab", "medcab", "container"}),
+        module_names={"testmodule": "Test Module"},
     )
 
 
@@ -161,7 +163,7 @@ def layout_data() -> dict[str, object]:
     """Return the placement table, as ``tomllib`` would load it."""
     return {
         "key": "test",
-        "display_name": "Furnished Test",
+        "display_name": "Furnished Test Module",
         "description": "A test module.",
         "bare_file": "bare.sub",
         "bare_prefab": "TestModule",

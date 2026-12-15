@@ -8,14 +8,17 @@ step that builds or removes something, so the real campaign stays safe.
 
 - [ ] Back up the save folder, and work on a copy of the campaign save.
 - [ ] Enable Home & Harbor and Furnished Outpost Modules in the content package list, with Furnished Outpost Modules **above** Home & Harbor, and start or load the copied campaign.
-- [ ] Open the outpost build menu. The four furnished modules are listed next to their bare versions, with their names and descriptions (not text tags such as `furnishedoutpostmodules.basin02.name`).
+- [ ] Open the outpost build menu. The 30 furnished modules are listed next to their bare versions, with their names and descriptions (not text tags such as `furnishedoutpostmodules.basin02.name`).
+- [ ] The menu scrolls through all the modules, and opening it causes no long freeze.
 - [ ] Each furnished module shows the price in the README table, and the same resources, research and build time as its bare version.
 - [ ] Build one bare and one furnished module of the same type in the outpost and let both finish. In the outpost build view, hover or select each placed module and note the name it shows. Both names must be sensible: the bare module must not show as "Furnished", and neither may show the other's price.
 
 ## Every module: save and reload
 
 A furnished module is saved under its bare module's name, so check that the
-game brings it back with its furniture. Do this for each of the four modules.
+game brings it back with its furniture. Do this for at least
+one module of each kind (admin, basin, bathhouse, crew, engineering, farming,
+medical, nightclub, research, shipyard).
 
 - [ ] Build the furnished module and wait until it is finished.
 - [ ] Save, quit to the main menu, and load the save again (mod still enabled).
@@ -31,7 +34,17 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] There are no free items: no drinks on the bar, no diving suits, oxygen tanks, extinguishers, weapons or filled lockers.
 - [ ] Pick up a chair with the decoration catalogue: it can be detached and put back.
 
-## Furnished Crew Module
+## Furnished Admin Module 1
+
+- [ ] In the build menu it is listed as "Furnished Admin Module 1", next to the bare "Admin Module".
+- [ ] Build it. The office shelf, screens and monitors, the bench, the metal chair, the secure steel cabinet, the HR signs, posters and painted backdrops are in place.
+- [ ] Open the secure steel cabinet: it is **empty**. Leave the outpost, come back, and check it is still empty.
+- [ ] The floor of the upper room left of the HR calendar is clear. Place an HR workstation there with the catalogue: it fits, and the hatch and ladder stay usable.
+- [ ] The bare manager's workstation and its office chair in the lower right room can still be used.
+- [ ] Each hatch, door and ladder can be used, and nothing blocks them; no piece floats or leaves the walls.
+- [ ] Pick up the metal chair with the decoration catalogue.
+
+## Furnished Crew Module 3
 
 - [ ] Build it. The four bunk beds, the bench, the crate, posters, signs, flyers and the trash can are in place, and the upper right room has two couches and a table with a plant on it.
 - [ ] Sit on both couches in the upper right room.
@@ -41,7 +54,7 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] Pick up a bunk bed with the device catalogue.
 - [ ] Try to pick up a poster or the crate: it cannot be picked up (the catalogues do not sell it).
 
-## Furnished Basin Module
+## Furnished Basin Module 2
 
 - [ ] Build it. The three hydroponic planters stand on the basin floor, with a junction box, a crate with a plant, the supplies cabinet, a garden planter, a seed shelf and a poster in the dry rooms.
 - [ ] With the outpost powered, each hydroponic planter is powered (its light comes on when a plant grows in it). Plant a seed in each to check.
@@ -65,6 +78,63 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] Climb every staircase and pass every door and hatch: nothing stands in the way.
 - [ ] No piece floats or leaves the walls.
 - [ ] Pick up a cafe chair with the decoration catalogue.
+
+## Every other module
+
+For each module below, build it and check all of these, then the extra steps
+for its kind.
+
+- [ ] The pieces named in its description are in place. None floats, sinks into the floor or leaves the walls.
+- [ ] Each door, hatch, staircase and ladder can be used, and nothing blocks it.
+- [ ] Every cabinet is **empty**, and still empty after you leave the outpost and come back.
+- [ ] Note whether any neon lights in it light up: they are copied without power wiring.
+- [ ] One chair or other catalogue piece can be picked up with its catalogue.
+
+### Furnished Admin Modules 2, 3 and 4
+
+- [ ] An HR workstation fits on the clear floor, and the doors and ladders stay usable.
+
+### Furnished Basin Module 1
+
+- [ ] The three hydroponic planters are powered: plant a seed in each to check.
+- [ ] Build another module next to it at each door and hatch in turn: the neighbour gets power, and the debug console shows no "Failed to connect junction boxes" warning.
+- [ ] The added junction box cannot be picked up with the device catalogue.
+- [ ] A farmer's workstation fits on the clear floor.
+
+### Furnished Crew Modules 1, 2 and 4
+
+- [ ] Lie in each bunk bed and sit on each chair.
+- [ ] A storefront workstation fits on the clear floor.
+- [ ] With enough dwellers for happiness to matter, the happiness log counts the room with two seats and a table as a leisure room.
+
+### Furnished Engineering Modules 1 to 6
+
+- [ ] A mechanic's and an electrician's workstation both fit on the clear floor.
+- [ ] Module 3: the electrician's workstation goes partly under the stairs. Check it can be used and the stairs can be climbed.
+- [ ] Module 4: the electrician's workstation goes in front of two junction boxes. Note whether the boxes can still be opened and repaired.
+- [ ] Mount a device on each mounting point, and a reactor on the reactor point: no furniture is in the way.
+
+### Furnished Farming Modules 1 to 4
+
+- [ ] With the outpost powered, all three grow lights are on, and a seed grows in each planter.
+- [ ] Build another module next to it at each door and hatch in turn: the neighbour gets power, and the debug console shows no "Failed to connect junction boxes" warning.
+- [ ] The two added junction boxes cannot be picked up with the device catalogue.
+- [ ] A farmer's workstation fits on the clear floor.
+
+### Furnished Medical Modules 1 to 4
+
+- [ ] The hospital bed can be used.
+- [ ] Mount a device on the mounting point: no furniture is in the way.
+- [ ] Module 3: the bed stands partly in front of a painted door. Note whether it looks wrong.
+
+### Furnished Research Modules 1 and 2
+
+- [ ] The containment tanks stand on the floor.
+- [ ] Module 2: the eight medical compartments open and are empty.
+
+### Furnished Shipyard Modules 1 and 2
+
+- [ ] The shipyard still works as in the bare module.
 
 ## Removing the mod
 

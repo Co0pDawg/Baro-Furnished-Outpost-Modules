@@ -1,0 +1,47 @@
+# Placement table: furnished shipyard module 01.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/ShipyardModule_01.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyShipyard_01, then tuned: the two small tables, which
+# hung 11 above the floor, move down onto it and 6 right, off the bare merchant
+# workstation, with their chair; the Typhon blueprint hangs on the wall.  The bare
+# module has both shipyard workstations, so no floor is reserved.
+# Left out:
+#   not allowed:
+#     shuttlebattery [62]
+#     submarinemerchantworkstation [225]
+#     submarineupgraderworkstation [221]
+#     terminal [227]
+#   engineerequipment02 59: outside the hulls, and the floor below is taken by boxes
+#   decowire9 232: a copy of the bare decowire9 62, 1 pixel away
+#   opdeco_hrcalendar 230: hung on the face of the large shelf; no free wall nearby
+key = "shipyard01"
+display_name = "Furnished Shipyard Module 1"
+description = "The shipyard module with crates and boxes, a large shelf, two small tables and two chairs, submarine blueprints, shipyard signs with neon lights and a trash can already in place. Furniture sold in the catalogues can be picked up again."
+summary = "crates and boxes, a large shelf, two small tables, two chairs, two submarine blueprints, two shipyard signs with neon lights and a trash can"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyShipyard_01.sub"
+bare_prefab = "shipyardmodule01"
+output = "Furnished_Shipyard_01.sub"
+
+sources = { src = "Content/Map/Outposts/ShipyardModule_01.sub" }
+
+pieces = [
+  { source = "src", id = 38, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign2.png
+  { source = "src", id = 60, dx = 0, dy = 0, mount = "floor" },  # opdeco_box3
+  { source = "src", id = 63, dx = 0, dy = 0, mount = "wall" },  # decowire13
+  { source = "src", id = 68, dx = 0, dy = 0, mount = "floor" },  # metal_box4
+  { source = "src", id = 71, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+  { source = "src", id = 73, dx = 0, dy = 0, mount = "wall" },  # blueprint_typhon
+  { source = "src", id = 74, dx = 0, dy = 0, mount = "floor" },  # opdeco_box5
+  { source = "src", id = 75, dx = 0, dy = 0, mount = "wall" },  # blueprint_orca
+  { source = "src", id = 77, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
+  { source = "src", id = 78, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1
+  { source = "src", id = 79, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 127, dx = 0, dy = 0, mount = "floor" },  # opdeco_box1
+  { source = "src", id = 128, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes1
+  { source = "src", id = 222, dx = 0, dy = 0, mount = "floor" },  # opdeco_shelflarge
+  { source = "src", id = 223, dx = 6, dy = -11, mount = "floor" },  # opdeco_smalltable, onto the floor
+  { source = "src", id = 224, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes2
+  { source = "src", id = 226, dx = 6, dy = -11, mount = "floor" },  # opdeco_smalltable, onto the floor, off the merchant workstation
+  { source = "src", id = 228, dx = 0, dy = 0, mount = "wall" },  # decowire2
+  { source = "src", id = 229, dx = 6, dy = 0, mount = "floor" },  # opdeco_chair1, with the tables
+  { source = "src", id = 231, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+]

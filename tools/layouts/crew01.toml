@@ -1,0 +1,85 @@
+# Placement table: furnished crew module 01.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/CrewModule_01.sub (dx 0, dy 0),
+# whose hulls match the bare EmptyCrew_01, then tuned.  Bunk rooms: the stairs take the
+# middle of both right rooms, so the lower right bunk 102 moves 20 left, off door 218;
+# the bunk 105, too tall for the floor under the top of the stairs, gives way to a lower
+# bunk bed from the vanilla CrewModule_02 by door 21, with the dorm cabinet 122 beside
+# it under the stairs; the dorm cabinet 121 goes to the upper landing.  The bunk 101
+# has no free floor in the upper right room and is left out.
+# Shop room: the shop backdrop and desk stood on the storefront workstation floor; the
+# desk moves right as a counter, with the shop decoration on it, and the hanging
+# decoration moves 14 left.  Dining room: the posters, which overlapped as a collage,
+# are spread along the wall above the table and chairs (two chair-tag chairs and a
+# table-tag table, so the room counts as a leisure room).
+# Catalogue workstations in the source (keep their floor clear):
+#   storefrontworkstation 262: reserved rect "-662,228,80,168"
+# Left out:
+#   not allowed:
+#     banditprop24 [5]; divingsuit [21]; divingsuitlocker [20]; extinguisher [139];
+#     extinguisherbracket [138]; ff_x_wall [55]; ff_y_wall [76]; inwalllcaph2 [52];
+#     label [86, 165, 266, 267]; memorycomponent [116, 140]; op_huskphoto2 [147];
+#     op_huskposter3 [183]; op_sepdebris2 [9, 10, 11]; op_sepposter1 [7];
+#     op_sepposter3 [8]; op_vendingmachine2 [83]; opdeco_door [84, 137];
+#     outpostwallvertical3 [214]; oxygentank [17, 18, 19, 22]; oxygentankshelf2 [16];
+#     rustitemdecal2 [6]; rustwalldecal2 [85]; rustwalldecal4 [167]; smallpump [118, 142];
+#     storefrontworkstation [262]; vent [149]; ventlargepipebenda1 [153, 155];
+#     ventpipea2 [151, 154]; ventpipea290deg [152]; waterdetector [117, 141]
+#   opbg_shop3 92: blocks door 83
+#   opdeco_bunks1 101: over the stairs 58, and no free floor in the upper right room
+#   opdeco_bunks1 105: over the stairs 58, and too tall for the floor left of them,
+#     where it would hide the light switch 145; a lower bunk bed stands there instead
+#   decowire9 1: behind the bunk bed by door 21
+#   opdeco_chair1 103: blocks door 218, and no free floor beside the bunks
+#   cableholderhorizontal 124: blocks door 21
+#   op_clothesrack 166: blocks stairs 58, and no free floor beside the dorm cabinet
+#   opbgshopa1 168: backdrop wider than one room
+#   opbg_shop4 91: behind the storefront workstation floor
+#   labelsletterc 87, labelsletterw 88: copies of the bare labels 70 and 71, 32 pixels away
+key = "crew01"
+display_name = "Furnished Crew Module 1"
+description = "The crew module with 3 bunk beds, two empty dorm cabinets, a dining table with two chairs, a shop counter and chair, posters, signs and boxes already in place, and floor kept clear for a storefront workstation. Furniture sold in the catalogues can be picked up again."
+summary = "3 bunk beds, two empty dorm cabinets, boxes, a dining table with two chairs, a shop desk and office chair, posters, signs and a plaque, and floor kept clear for a storefront workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyCrew_01.sub"
+bare_prefab = "crewmodule01"
+output = "Furnished_Crew_01.sub"
+
+sources = { src = "Content/Map/Outposts/CrewModule_01.sub", crew2 = "Content/Map/Outposts/CrewModule_02.sub" }
+
+pieces = [
+  # upper left room (shop)
+  { source = "src", id = 94, dx = 0, dy = 0, mount = "wall" },  # opdeco_screen01
+  { source = "src", id = 95, dx = -14, dy = 0, mount = "wall" },  # finadeco10, off the storefront workstation
+  { source = "src", id = 97, dx = 0, dy = 0, mount = "floor" },  # opdeco_officechair
+  { key = "shop_desk", source = "src", id = 96, x = -500, bottom = 40, mount = "floor" },  # opdeco_desk, as a counter
+  { key = "shop_deco", source = "src", id = 2, x = -470, bottom = 136, mount = "floor" },  # shop_decoration16, on the desk
+  # lower left room (dining)
+  { source = "src", id = 134, dx = 0, dy = 0, mount = "floor" },  # opdeco_diningtablesmall
+  { source = "src", id = 135, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 136, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 160, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { key = "dining_poster1", source = "src", id = 158, x = -640, bottom = -125, mount = "wall" },  # op_gardenposter1
+  { key = "dining_poster2", source = "src", id = 146, x = -560, bottom = -130, mount = "wall" },  # op_cafeteriaposter2
+  { key = "dining_poster3", source = "src", id = 145, x = -460, bottom = -125, mount = "wall" },  # op_cafeteriaposter1
+  { key = "dining_sign", source = "src", id = 159, x = -415, bottom = -110, mount = "wall" },  # opdeco_instructionsign
+  # lower right room (bunks)
+  { key = "lower_bunk_left", source = "crew2", id = 159, x = 20, bottom = -248, mount = "floor" },  # opdeco_bunkbeds, below switch 145
+  { key = "lower_cabinet", source = "src", id = 122, x = 215, bottom = -249, mount = "floor", empty = true },  # opdeco_cabinetsdorm, under the top of the stairs
+  { source = "src", id = 102, dx = -20, dy = 0, mount = "floor" },  # opdeco_bunks1, off door 218
+  { source = "src", id = 182, dx = 90, dy = 0, mount = "wall" },  # op_clownposter2, off the dorm cabinet
+  # upper right room (bunks)
+  { source = "src", id = 90, dx = 0, dy = 0, mount = "floor" },  # opdeco_bunks1
+  { source = "src", id = 184, dx = 0, dy = 0, mount = "floor" },  # opdeco_boxes2, on the bunk
+  { source = "src", id = 185, dx = 0, dy = 0, mount = "floor" },  # opdeco_box5
+  { key = "upper_cabinet", source = "src", id = 121, x = 100, bottom = 7, mount = "floor", empty = true },  # opdeco_cabinetsdorm, on the landing
+  { source = "src", id = 164, dx = 0, dy = 0, mount = "wall" },  # op_plaque.png
+]
+
+# The vanilla twin's storefront workstation (262) stands here; build one with the catalogue.
+reserved = [
+  { label = "storefront workstation", rect = "-662,228,80,168", ignore = [
+    { id = 75, reason = "rust decal on the wall behind the workstation, as in the vanilla twin" },
+    { id = 210, reason = "ceiling light above the workstation, as in the vanilla twin" },
+    { id = 213, reason = "wall stripe behind the workstation, as in the vanilla twin" },
+    { id = 214, reason = "wall stripe behind the workstation, as in the vanilla twin" },
+  ] },
+]

@@ -1,0 +1,113 @@
+# Placement table: furnished engineering module 05.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Engineering_G3.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyEngineering_05 except that the twin
+# has a room above the middle right room, then tuned: the device hardpoints (95, 97,
+# 98) and the reactor hardpoint stay clear, so the crate 262 (in front of the bare
+# pump 292) and the trolley move under the high end of the right stairs, with the
+# crate 266, which hung on the wall, on top; the cabinet moves 4 right, off
+# hardpoint 98; the crates 264, 337 and 263 and the metal box 267, which blocked the
+# stairs or a door, move to free floor in the lower left and middle rooms; the
+# workbench lamp, which was outside the hulls, hangs above the electrician's
+# workstation floor; the instruction sign moves 12 right, off that floor.
+# Catalogue workstations in the source (the bare module has neither):
+#   mechanicsworkstation 360 at "-448,335,208,168": the bare module has device
+#     hardpoint 98 there, so it is reserved on the upper floor at "96,335,208,168"
+#   electriciansworkstation 363 at "512,335,208,168": in the twin's extra room, so it
+#     is reserved in the middle left room at "-630,47,208,168"
+# Left out:
+#   not allowed:
+#     banditprop1 [359]
+#     banditprop24 [94]
+#     banditprop4 [99]
+#     crackedwall3 [321]
+#     deconstructor [207]
+#     divingsuit [110]
+#     divingsuitlocker [239]
+#     electriciansworkstation [363]
+#     emergencylight [246]
+#     emergencysiren [277]
+#     extinguisher [245]
+#     extinguisherbracket [244]
+#     fabricator [208]
+#     ff_x_wall [129, 131]
+#     ff_y_wall [116, 361]
+#     inwalllcaph2 [155, 362]
+#     inwalllcaph3 [156]
+#     largehorizontalback [259, 260]
+#     lightfluorescentm02 [293]
+#     mechanicsworkstation [360]
+#     memorycomponent [197, 202]
+#     op_huskposter1 [323]
+#     op_huskposter3 [324]
+#     op_sepdebris2 [96, 97]
+#     op_sepposter3 [100]
+#     opdeco_construction_sign [101]
+#     opdeco_ladder [357]
+#     outpostexteriordecal3 [90]
+#     outpostoxygenerator [209]
+#     outpostreactor [157]
+#     outpostwallvertical4 [59]
+#     outpostwallvertical5 [61]
+#     oxygentank [130, 241, 242, 243]
+#     oxygentankshelf2 [240]
+#     piratedecal3 [98]
+#     relaycomponent [338]
+#     rustitemdecal2 [95, 322]
+#     rustwalldecal2 [327, 328, 331]
+#     shuttleenginewrecked [261]
+#     smallhorizontalback [330]
+#     smallpump [199, 204]
+#     thoriumfuelrod [319]
+#     vent [258]
+#     waterdetector [198, 203]
+#   junctionbox 235: wired
+#   metal_box3 102: other layer Separatists
+#   cableholderhorizontal 232: blocks ladder 109
+#   opbg_services2 250: backdrop wider than one room
+#   decowire3 285: on the mechanic's workstation floor, and the wall beside it holds
+#     junction boxes
+key = "engineering05"
+display_name = "Furnished Engineering Module 5"
+description = "The engineering module dressed as a workshop: crates, a metal box, a trolley, a computer, a medium steel cabinet (empty), a workbench lamp, shipyard and instruction signs, flyers, a poster and wall wiring already in place, with the machine floor and the mechanic's and electrician's workstation spots kept clear. Furniture sold in the catalogues can be picked up again."
+summary = "crates, a metal box, a trolley, a computer, an empty medium steel cabinet, a workbench lamp, shipyard and instruction signs, flyers, a poster and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyEngineering_05.sub"
+bare_prefab = "engineeringmodule05"
+output = "Furnished_Engineering_05.sub"
+
+sources = { src = "Content/Map/Outposts/Engineering_G3.sub" }
+
+pieces = [
+  # upper rooms
+  { source = "src", id = 107, dx = 13, dy = 0, mount = "floor", empty = true },  # mediumsteelcabinet, off hardpoint 98
+  { source = "src", id = 286, dx = 0, dy = 0, mount = "wall" },  # decowire15
+  { source = "src", id = 288, dx = 0, dy = 0, mount = "floor" },  # decowire9
+  { source = "src", id = 318, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
+  { source = "src", id = 269, dx = 0, dy = 0, mount = "wall" },  # decowire4
+  # middle rooms
+  { source = "src", id = 272, dx = 0, dy = 0, mount = "floor" },  # opdeco_computer
+  { source = "src", id = 271, dx = 0, dy = 0, mount = "floor" },  # decowire9
+  { source = "src", id = 333, dx = 0, dy = 0, mount = "wall" },  # decowire3
+  { source = "src", id = 325, dx = 0, dy = 0, mount = "wall" },  # op_cafeteriaposter2
+  { source = "src", id = 326, dx = 12, dy = 0, mount = "wall" },  # opdeco_instructionsign, off the workstation floor
+  { source = "src", id = 364, x = -530, bottom = 48, mount = "wall" },  # op_workbenchlamp, was outside the hulls
+  { source = "src", id = 337, x = -900, bottom = -121, mount = "floor" },  # opdeco_box2, off door 196
+  { source = "src", id = 263, x = -905, bottom = -57, mount = "floor" },  # opdeco_boxes1, off stairs 147, on the crate
+  { source = "src", id = 287, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { source = "src", id = 320, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # opdeco_hrflyers
+  { source = "src", id = 267, x = 790, bottom = -121, mount = "floor" },  # metal_box4, off stairs 146
+  # machine floor (lower rooms)
+  { source = "src", id = 264, x = -812, bottom = -377, mount = "floor" },  # opdeco_box1, off stairs 147
+  { source = "src", id = 262, x = 453, bottom = -378, mount = "floor" },  # opdeco_box2, off the bare pump 292
+  { source = "src", id = 266, x = 458, bottom = -314, mount = "floor" },  # opdeco_box3, on the crate
+  { source = "src", id = 329, x = 560, bottom = -377, mount = "floor" },  # trolley02, off hardpoint 95, under the stairs
+  { source = "src", id = 284, dx = 0, dy = 17, mount = "wall" },  # finadeco10, out of the floor
+  { source = "src", id = 334, dx = 0, dy = 0, mount = "wall" },  # decowire2
+  { source = "src", id = 335, dx = 0, dy = 0, mount = "floor" },  # decowire6
+]
+
+# The vanilla twin's mechanic's (360) and electrician's (363) workstations; build them
+# with the catalogue.
+reserved = [
+  { label = "mechanic's workstation", rect = "96,335,208,168" },
+  { label = "electrician's workstation", rect = "-630,47,208,168" },
+]

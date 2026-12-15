@@ -148,6 +148,28 @@ def test_layered_piece_needs_drop_layer() -> None:
     assert "Layer" not in planter.attrs
 
 
+def _planter_layout(data: dict[str, object]) -> None:
+    pieces = data["pieces"]
+    assert isinstance(pieces, list)
+    piece = {"key": "gp", "source": "src", "id": 15, "mount": "floor", "drop_layer": True}
+    pieces.append({**piece, "x": 600, "bottom": 16})
+
+
+def test_piece_on_an_event_layer_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(world, "SOURCE", world.SOURCE.replace('"Coalition"', '"portaldevice"'))
+    with pytest.raises(bm.BuildError, match="event layer portaldevice"):
+        world.build(world.layout(_planter_layout))
+
+
+def test_tags_the_prefab_lacks_are_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
+    old = 'ID="15" rect="0,40,40,40" Tags=""'
+    assert world.SOURCE.count(old) == 1
+    new = old.replace('Tags=""', 'Tags="light,portaldevice"')
+    monkeypatch.setattr(world, "SOURCE", world.SOURCE.replace(old, new))
+    planter = bm.parse_sub(world.build(world.layout(_planter_layout)).text).by_id()[12]
+    assert planter.attrs["Tags"] == "light,detachable"
+
+
 def test_wire_to_unlisted_bare_entity_is_refused() -> None:
     def no_exceptions(data: dict[str, object]) -> None:
         data["exceptions"] = []
@@ -234,7 +256,7 @@ def test_prefab_entry_copies_the_bare_entry() -> None:
         "identifier": "furnished_testmodule",
         "name": "furnishedoutpostmodules.test.name",
         "description": "furnishedoutpostmodules.test.description",
-        "category": "test",
+        "category": "farming",
         "timestepstobuild": "2",
         "modulefile": "%ModDir%/Map/Furnished_Test.sub",
         "price": str(world.PRICE),
@@ -262,7 +284,7 @@ def test_sub_files_compare_decompressed() -> None:
 def test_texts_name_the_module() -> None:
     root = ET.fromstring(bm.text_xml([world.layout()]))
     assert {c.tag: c.text for c in root} == {
-        "furnishedoutpostmodules.test.name": "Furnished Test",
+        "furnishedoutpostmodules.test.name": "Furnished Test Module",
         "furnishedoutpostmodules.test.description": "A test module.",
     }
 
@@ -338,13 +360,13 @@ def test_fixed_piece_gets_no_detachable_and_keeps_its_price() -> None:
 
     source = world.SOURCE.replace(
         'identifier="op_cafeteriachair" ID="10" rect="0,60,40,60" Tags=""',
-        'identifier="op_cafeteriachair" ID="10" rect="0,60,40,60" Tags="seat,Detachable"',
+        'identifier="op_cafeteriachair" ID="10" rect="0,60,40,60" Tags="light,Detachable"',
     )
     fixed = bm.furnish(world.layout(fixed_chair), world.BARE, {"src": source}, world.game())
-    assert bm.parse_sub(fixed.text).by_id()[8].attrs["Tags"] == "seat"
+    assert bm.parse_sub(fixed.text).by_id()[8].attrs["Tags"] == "light"
     assert fixed.price == world.PRICE
     loose = bm.furnish(world.layout(), world.BARE, {"src": source}, world.game())
-    assert bm.parse_sub(loose.text).by_id()[8].attrs["Tags"] == "seat,Detachable"
+    assert bm.parse_sub(loose.text).by_id()[8].attrs["Tags"] == "light,Detachable"
 
 
 def test_loot_tag_in_other_case_is_stripped() -> None:
@@ -593,7 +615,9 @@ def _install(root: Path) -> Path:
         "Content/ContentPackages/Vanilla.xml": (
             '<contentpackage name="Vanilla" gameversion="9.9">'
             '<Item file="Content/Items/items.xml" /><Item file="Content/Items/ladder.xml" />'
-            '<Structure file="Content/Map/structures.xml" /></contentpackage>'
+            '<Structure file="Content/Map/structures.xml" />'
+            '<ContainerTag file="Content/Tags.xml" /><Text file="Content/English.xml" />'
+            "</contentpackage>"
         ),
         "Content/Items/items.xml": (
             '<Items><Item identifier="JunctionBox" tags="junctionbox,light">'
@@ -605,7 +629,15 @@ def _install(root: Path) -> Path:
             '<Override><Item identifier="steel" tags="ore"><Price baseprice="16" /></Item>'
             "</Override></Items>"
         ),
-        "Content/Items/ladder.xml": '<Item identifier="ladder" tags="ladder" />',
+        "Content/Items/ladder.xml": (
+            '<Item identifier="ladder" tags="ladder">'
+            '<PreferredContainer primary="Locker, crewcab" secondary="wall" /></Item>'
+        ),
+        "Content/Tags.xml": '<ContainerTags><ContainerTag identifier="MedCab" /></ContainerTags>',
+        "Content/English.xml": (
+            '<infotexts language="English"><basinname>Basin</basinname>'
+            "<submarine.name.emptycrew>Crew</submarine.name.emptycrew></infotexts>"
+        ),
         "Content/Map/structures.xml": (
             '<Prefabs><wall identifier="floorwall" body="True" />'
             '<stairs identifier="stairs" stairdirection="Right" />'
@@ -664,6 +696,33 @@ def test_load_game_reads_items_structures_catalogue_and_modules(tmp_path: Path) 
     assert data.game_version == "1.2.3.4"
 
 
+def _module(ident: str, extra: str) -> str:
+    return f'<PurchasableOutpostModule identifier="{ident}" {extra} />'
+
+
+def test_load_game_reads_container_tags_and_module_names(tmp_path: Path) -> None:
+    root = _install(tmp_path)
+    prefabs = root / bm.DLC_DIR / "Content/Map/Outposts/OutpostModulePrefabs.xml"
+    crew = root / bm.DLC_DIR / "crew.sub"
+    modules = [
+        _module("basin", 'name="BasinName" modulefile="%ModDir%/unread.sub"'),
+        _module("crew", 'modulefile="%ModDir%/crew.sub"'),
+        _module("npc", 'name="BasinName" Sold="false" modulefile="%ModDir%/unread.sub"'),
+        _module("vanilla", 'name="BasinName" modulefile="Content/unread.sub"'),
+        _module("nameless", 'name="missing" modulefile="%ModDir%/unread.sub"'),
+    ]
+    prefabs.write_text(f"<M>{''.join(modules)}</M>", encoding="utf-8")
+    packed = gzip.compress(b'<Submarine description="" name="EmptyCrew"></Submarine>')
+    crew.write_bytes(packed)
+    data = bm.load_game(root)
+    assert data.container_tags == {"locker", "crewcab", "wall", "medcab"}
+    assert data.module_names == {"basin": "Basin", "crew": "Crew"}
+    for broken in (b"not gzip", packed[:-9]):
+        crew.write_bytes(broken)
+        with pytest.raises(bm.BuildError, match="cannot read crew.sub"):
+            bm.load_game(root)
+
+
 def test_install_without_the_game_or_the_dlc_is_refused(tmp_path: Path) -> None:
     with pytest.raises(bm.BuildError, match="is not a Barotrauma install"):
         bm.load_game(tmp_path)
@@ -713,3 +772,48 @@ def test_couch_counts_as_a_chair_by_its_prefab_tags() -> None:
 @pytest.mark.parametrize("attrs", [' IsWetRoom="True"', ' AvoidStaying="true"'])
 def test_wet_and_avoided_rooms_do_not_count(attrs: str) -> None:
     assert bm.furnished_hulls(_room(attrs), _couch_game(), ["chair", "chair", "table"]) == []
+
+
+def test_container_loses_every_saved_container_tag_its_prefab_lacks() -> None:
+    source = world.SOURCE.replace('Tags="container,outpostsupplycab"', 'Tags="container,medcab"')
+    built = bm.furnish(world.layout(), world.BARE, {"src": source}, world.game())
+    # "container" is a container tag too, but the cabinet's prefab carries it
+    assert bm.parse_sub(built.text).by_id()[9].attrs["Tags"] == "container,detachable"
+
+
+def test_container_not_sold_in_a_catalogue_loses_its_loot_tags() -> None:
+    data = world.game()
+    catalog = {k: v for k, v in data.catalog.items() if k != "suppliescabinet"}
+    built = bm.furnish(
+        world.layout(), world.BARE, {"src": world.SOURCE}, replace(data, catalog=catalog)
+    )
+    assert bm.parse_sub(built.text).by_id()[9].attrs["Tags"] == "container"
+
+
+def test_emptied_planter_loses_its_water_and_fertilizer() -> None:
+    dirty = world.PLANTER.replace(
+        'CurrentWater="0" Fertilizer="0"', 'CurrentWater="80" Fertilizer="5.5"'
+    )
+    clean = world.layout(lambda d: d["templates"].update(hydroponicplanter=dirty))  # type: ignore[attr-defined]
+    planter = bm.parse_sub(world.build(clean).text).by_id()[11]
+    assert '<Planter CurrentWater="80" Fertilizer="5.5" />' in planter.text
+
+    def emptied(d: dict[str, object]) -> None:
+        d["templates"] = {"hydroponicplanter": dirty}
+        pieces = d["pieces"]
+        assert isinstance(pieces, list)
+        pieces[3]["empty"] = True
+
+    planter = bm.parse_sub(world.build(world.layout(emptied)).text).by_id()[11]
+    assert '<Planter CurrentWater="0" Fertilizer="0" />' in planter.text
+
+
+def test_build_refuses_tables_that_clash(tmp_path: Path) -> None:
+    _write_game(tmp_path)
+    with pytest.raises(bm.BuildError, match="2 tables share the key 'test'"):
+        bm.build(tmp_path, [world.layout(), world.layout()], world.game())
+
+
+def test_summary_is_read_from_the_table() -> None:
+    assert world.layout(lambda d: d.update(summary="chairs")).summary == "chairs"
+    assert world.layout().summary == ""

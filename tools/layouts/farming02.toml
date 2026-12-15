@@ -1,0 +1,174 @@
+# Placement table: furnished farming module 02.
+# Twin: vanilla FarmingModule_02, same walls at dx 0, dy 0.  The planters move
+# off the ends of stairs 21 and 46 and the grow lights move with them, beside
+# or below the bare fluorescent lights at the twin's spots.
+#
+# Grow lights: in the twin they hang on an always-on relay (no set_state link)
+# and nothing drives their toggle or set_state, so they shine whenever they
+# have power.  Relays are components, which the tables may not add, and the
+# bare relay is switched by the room's light switch, so here every grow light
+# and planter takes a power wire straight from an added fixed junction box.
+#
+# Power: bare box 78 is linked to no door and full (5 of 5).  Bare light wire
+# 198 (box 78 to light 262) moves its box end to jb1 and the trunk from box 78
+# takes its pin.  jb1: trunk, wire 198, chain to jb2, right planter and light
+# (5 of 5); jb2: chain, left and middle planters and lights (5 of 5).
+# Door-linked boxes 77 and 191 keep their bare pin counts.
+#
+# Left out: boxes 174 (blocks floor duct 71 and the reserved floor), plaque
+# 228 (blank without its label), the Separatists-layer planter 288, loot and
+# the grim pieces.
+key = "farming02"
+display_name = "Furnished Farming Module 2"
+description = "The farming module with powered planters and grow lights, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the two junction boxes, which power the planters and grow lights."
+summary = "3 powered grow lights over 2 small and 1 large planter, 2 junction boxes for them, garden planters, a produce box, garden bags, crates, a trash can, posters, an empty steel cabinet, and floor kept clear for a farmer's workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyFarming_02.sub"
+bare_prefab = "farmingmodule02"
+output = "Furnished_Farming02.sub"
+
+sources = { farm2 = "Content/Map/Outposts/FarmingModule_02.sub" }
+
+pieces = [
+  # upper middle room (floor at y 56); the workstation floor is reserved
+  { key = "cabinet", source = "farm2", id = 82, x = 230, bottom = 54, mount = "floor", empty = true },  # steelcabinet, right of the reserved floor
+  { source = "farm2", id = 148, dx = -3, dy = 0, mount = "floor" },  # op_gardenproducebox, clear of the reserved floor
+  { source = "farm2", id = 203, dx = 0, dy = 12, mount = "wall" },  # op_gardenposter1, above the produce box
+
+  { source = "farm2", id = 204, x = -75, bottom = 185, mount = "wall" },  # op_cafeteriaposter1
+  # lower middle room (planting floor at y -201)
+  { key = "jb1", template = "junctionbox", x = 336, bottom = -82, mount = "wall", fixed = true },  # right of window 91
+  { key = "jb2", template = "junctionbox", x = -155, bottom = -82, mount = "wall", fixed = true },  # left of window 85
+  { key = "planter_l", template = "smallplanter", x = -8, bottom = -201, mount = "floor" },  # off the top of stairs 21
+  { key = "light_l", template = "growlight", x = -20, bottom = -52, mount = "wall" },  # right of bare light 90
+  { key = "planter_m", template = "largeplanter", x = 66, bottom = -205, mount = "floor" },
+  { key = "light_m", template = "growlight", x = 85, bottom = -66, mount = "wall" },  # below bare light 86
+
+  { key = "planter_r", template = "smallplanter", x = 190, bottom = -201, mount = "floor" },  # off the foot of stairs 46
+  { key = "light_r", template = "growlight", x = 177, bottom = -52, mount = "wall" },  # left of bare light 262
+  { source = "farm2", id = 98, x = 345, bottom = -130, mount = "wall" },  # op_gardenplanter3, below jb1 and clear of switch 260
+  { source = "farm2", id = 99, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_gardenplanter3
+  { source = "farm2", id = 165, x = -52, bottom = -313, mount = "floor" },  # opdeco_boxes2
+  { source = "farm2", id = 164, x = 52, bottom = -314, mount = "floor" },  # opdeco_box3
+  # right shaft
+  { source = "farm2", id = 151, dx = 50, dy = 0, mount = "floor" },  # opdeco_trashcan, out of gap 96
+
+  # lower left room, below the high end of stairs 25
+  { source = "farm2", id = 209, x = -606, bottom = -200, mount = "floor" },  # op_gardenbags1
+  # upper left room, past the top of stairs 25
+  { source = "farm2", id = 206, x = -440, bottom = 56, mount = "floor" },  # op_gardenbags2
+
+]
+
+wires = [
+  { key = "trunk", template = 199, from = { entity = 78, connection = "power" }, to = { piece = "jb1", connection = "power" }, nodes = [[472, 160], [472, 240], [410, 240], [410, 0], [364, 0]] },
+  { key = "chain", template = 199, from = { piece = "jb1", connection = "power" }, to = { piece = "jb2", connection = "power" }, nodes = [[344, -4], [344, 0], [-128, 0], [-128, -4]] },
+  { key = "w_planter_r", template = 199, from = { piece = "jb1", connection = "power" }, to = { piece = "planter_r", connection = "power" }, nodes = [[360, -70], [360, -110], [216, -110], [216, -170]] },
+  { key = "w_light_r", template = 199, from = { piece = "jb1", connection = "power" }, to = { piece = "light_r", connection = "power" }, nodes = [[368, -20], [368, -44], [250, -44]] },
+  { key = "w_planter_l", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "planter_l", connection = "power" }, nodes = [[-140, -70], [-140, -110], [18, -110], [18, -170]] },
+  { key = "w_light_l", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "light_l", connection = "power" }, nodes = [[-132, -20], [-132, -44], [-10, -44]] },
+  { key = "w_planter_m", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "planter_m", connection = "power" }, nodes = [[-124, -70], [-124, -116], [126, -116], [126, -160]] },
+  { key = "w_light_m", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "light_m", connection = "power" }, nodes = [[-116, -20], [-116, -58], [100, -58]] },
+]
+
+# Bare wire 198 (box 78 to light 262) moves its box end to jb1, so the trunk
+# takes its pin on box 78.
+reroutes = [
+  { wire = 198, from = { entity = 78, connection = "power" }, to = { piece = "jb1", connection = "power" }, nodes = [[352, -10], [352, -30], [296, -30]] },
+]
+
+exceptions = [
+  { id = 78, reason = "bare junction box fed by box 77: wire 198 moves to jb1 and the trunk to jb1 takes its pin, so it stays at 5 of 5" },
+  { id = 198, reason = "bare light wire: its box end moves from junction box 78 to jb1, and its route is redrawn" },
+]
+
+reserved = [
+  { label = "farmer's workstation", rect = "22,225,208,168" },
+]
+
+[templates]
+# A junction box copied from bare basin 02 box 7 with its wire links removed.
+junctionbox = '''
+<Item name="" identifier="junctionbox" ID="0" markedfordeconstruction="false" rect="0,88,55,88" NonInteractable="False" NonPlayerTeamInteractable="False" AllowSwapping="True" Rotation="0" Scale="0.5" SpriteColor="255,255,255,255" InventoryIconColor="255,255,255,255" ContainerColor="255,255,255,255" HasBeenInstantiatedOnce="True" InvulnerableToDamage="False" Tags="light,junctionbox" DisplaySideBySideWhenLinked="False" DisallowedUpgrades="" SpriteDepth="0.8" HiddenInGame="False" conditionpercentage="100">
+    <PowerTransfer CanBeOverloaded="True" OverloadVoltage="2" FireProbability="0.15" IsActive="True" MinVoltage="0" PowerConsumption="0" Voltage="1" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgInteractSelect" />
+    <LightComponent Range="10" CastShadows="False" DrawBehindSubs="False" IsOn="True" Flicker="0" FlickerSpeed="1" PulseFrequency="0" PulseAmount="0" BlinkFrequency="0" LightColor="255,255,255,0" IsActive="True" MinVoltage="0.5" PowerConsumption="1" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="False" Msg="" />
+    <LightComponent Range="10" CastShadows="False" DrawBehindSubs="False" IsOn="False" Flicker="0" FlickerSpeed="1" PulseFrequency="0" PulseAmount="0" BlinkFrequency="1.5" LightColor="255,255,255,0" MinVoltage="0.5" PowerConsumption="1" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="False" Msg="" />
+    <ConnectionPanel Locked="False" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="-7,9" AllowInGameEditing="True" Msg="ItemMsgRewireScrewdriver">
+      <requireditem items="screwdriver" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" />
+      <output name="power" />
+      <output name="signal_0" />
+      <output name="signal_1" />
+      <output name="signal_2" />
+      <output name="signal_3" />
+      <output name="condition_out" />
+      <output name="power_value_out" />
+      <output name="load_value_out" />
+    </ConnectionPanel>
+    <Repairable DeteriorationSpeed="0.1" MinDeteriorationDelay="120" MaxDeteriorationDelay="720" MinDeteriorationCondition="0" RepairThreshold="80" MaxStressDeteriorationMultiplier="1" StressDeteriorationThreshold="0.5" StressDeteriorationIncreaseSpeed="0.1" StressDeteriorationDecreaseSpeed="0.1" FixDurationLowSkill="25" FixDurationHighSkill="5" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgRepairScrewdriver">
+      <requireditem items="screwdriver" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" />
+    </Repairable>
+  </Item>
+'''
+
+# Grow light and planters copied from the vanilla FarmingModule_01 (grow
+# light 108, small planter 117, large planter 260) with their wire links
+# removed and the saved state reset: no seed, no water, no fertilizer, no
+# salinity and AutoFill off; every other attribute is as the twin saved it.
+# The grow light keeps the twin's saved PowerConsumption of 5 (its
+# prefab says 500) and IsOn True, with nothing on toggle or set_state.
+growlight = '''
+<Item name="" identifier="growlight" ID="0" markedfordeconstruction="false" rect="419,314,80,16" NonInteractable="False" NonPlayerTeamInteractable="False" AllowSwapping="True" Rotation="0" ImpactTolerance="0" ImpactDamage="0" ImpactDamageProbability="1" Scale="0.5" SpriteColor="255,255,255,255" InventoryIconColor="255,255,255,255" ContainerColor="255,255,255,255" OffsetOnSelectedMultiplier="1" HasBeenInstantiatedOnce="True" InvulnerableToDamage="False" Tags="light,smallitem" DisplaySideBySideWhenLinked="False" DisallowedUpgrades="" SpriteDepth="0.8" HiddenInGame="False" conditionpercentage="100">
+    <LightComponent Range="200" CastShadows="True" DrawBehindSubs="False" IsOn="True" Flicker="0" FlickerSpeed="1" PulseFrequency="0" PulseAmount="0" BlinkFrequency="0" LightColor="255,50,217,125" PlantLight="100" IsActive="True" MinVoltage="0.5" PowerConsumption="5" Voltage="1" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="False" Msg="" />
+    <Holdable Attached="True" DisallowAttachingOverTags="" DisallowAttachingOverSize="0,0" HoldPos="0,0" AimPos="85,-9.999999" HoldAngle="0" AimAngle="0" EquipRotationDegrees="90" EquipRotationDuration="0.15" SwingAmount="0,0" SwingSpeed="0" SwingWhenHolding="False" SwingWhenAiming="False" SwingWhenUsing="False" DisableHeadRotation="False" SpriteDepthWhenDropped="0.55" MsgWhenDropped="ItemMsgPickupSelect" CanBeUnheld="True" PickingTime="5" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgDetachWrench">
+      <requireditem items="deattachtool,wrench" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" excludedidentifiers="multitool" />
+    </Holdable>
+    <ConnectionPanel Locked="False" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgRewireScrewdriver">
+      <requireditem items="screwdriver" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" />
+      <input name="power" />
+      <input name="toggle" />
+      <input name="set_state" />
+    </ConnectionPanel>
+  </Item>
+'''
+
+smallplanter = '''
+<Item name="" identifier="smallplanter" ID="0" markedfordeconstruction="false" rect="429,210,53,53" NonInteractable="False" NonPlayerTeamInteractable="False" AllowSwapping="True" Rotation="0" ImpactTolerance="0" ImpactDamage="0" ImpactDamageProbability="1" Scale="0.5" SpriteColor="255,255,255,255" InventoryIconColor="255,255,255,255" ContainerColor="255,255,255,255" OffsetOnSelectedMultiplier="1" HasBeenInstantiatedOnce="True" InvulnerableToDamage="False" Tags="light,planter,dontsellitems,mediumitem" DisplaySideBySideWhenLinked="False" DisallowedUpgrades="" SpriteDepth="0.65" HiddenInGame="False" conditionpercentage="100">
+    <Holdable Attached="True" DisallowAttachingOverTags="container,planter" DisallowAttachingOverSize="95,120" HoldPos="50,-59.999996" AimPos="0,0" HoldAngle="0" AimAngle="0" EquipRotationDegrees="90" EquipRotationDuration="0.15" SwingAmount="0,0" SwingSpeed="0" SwingWhenHolding="False" SwingWhenAiming="False" SwingWhenUsing="False" DisableHeadRotation="False" SpriteDepthWhenDropped="0.55" MsgWhenDropped="ItemMsgPickupSelect" CanBeUnheld="True" PickingTime="5" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgDetachWrench">
+      <requireditem items="deattachtool,wrench" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" excludedidentifiers="multitool" />
+    </Holdable>
+    <ItemContainer ContainableRestrictions="" AutoFill="False" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="" contained="" ExtraStackSize="0" />
+    <LightComponent Range="10" CastShadows="False" DrawBehindSubs="False" IsOn="True" Flicker="0" FlickerSpeed="1" PulseFrequency="0" PulseAmount="0" BlinkFrequency="0" LightColor="255,255,255,0" IsActive="True" MinVoltage="0" PowerConsumption="0" Voltage="1" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="False" Msg="" />
+    <Powered MinVoltage="0.5" PowerConsumption="10" IsActive="True" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="" />
+    <Planter CurrentWater="0" Fertilizer="0" PickingTime="5" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgInspectPlant" />
+    <ConnectionPanel Locked="False" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgRewireScrewdriver">
+      <requireditem items="screwdriver" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" />
+      <input name="power" />
+      <output name="water_%" />
+      <output name="fertilizer_%" />
+      <output name="salinity" />
+      <output name="light" />
+      <output name="health_%" />
+    </ConnectionPanel>
+  </Item>
+'''
+
+largeplanter = '''
+<Item name="" identifier="largeplanter" ID="0" markedfordeconstruction="false" rect="-71,-22,120,80" NonInteractable="False" NonPlayerTeamInteractable="False" AllowSwapping="True" Rotation="0" ImpactTolerance="0" ImpactDamage="0" ImpactDamageProbability="1" Scale="0.5" SpriteColor="255,255,255,255" InventoryIconColor="255,255,255,255" ContainerColor="255,255,255,255" OffsetOnSelectedMultiplier="1" HasBeenInstantiatedOnce="True" InvulnerableToDamage="False" Tags="light,planter,dontsellitems,mediumitem,largeplanter" DisplaySideBySideWhenLinked="False" DisallowedUpgrades="" SpriteDepth="0.65" HiddenInGame="False" conditionpercentage="100">
+    <Holdable Attached="True" DisallowAttachingOverTags="container,planter" DisallowAttachingOverSize="0,0" HoldPos="0,-79.99999" AimPos="0,0" HoldAngle="0" AimAngle="0" EquipRotationDegrees="90" EquipRotationDuration="0.15" SwingAmount="0,0" SwingSpeed="0" SwingWhenHolding="False" SwingWhenAiming="False" SwingWhenUsing="False" DisableHeadRotation="False" SpriteDepthWhenDropped="0.55" MsgWhenDropped="ItemMsgPickupSelect" CanBeUnheld="True" PickingTime="5" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgDetachWrench">
+      <requireditem items="deattachtool,wrench" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" excludedidentifiers="multitool" />
+    </Holdable>
+    <ItemContainer ContainableRestrictions="" AutoFill="False" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="" contained="" ExtraStackSize="0" />
+    <LightComponent Range="10" CastShadows="False" DrawBehindSubs="False" IsOn="False" Flicker="0" FlickerSpeed="1" PulseFrequency="0" PulseAmount="0" BlinkFrequency="0" LightColor="255,255,255,0" MinVoltage="0" PowerConsumption="0" Voltage="1" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="False" Msg="" />
+    <Powered MinVoltage="0.5" PowerConsumption="10" IsActive="True" VulnerableToEMP="True" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="" />
+    <Planter CurrentWater="0" Fertilizer="0" PickingTime="5" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgInspectPlant" />
+    <ConnectionPanel Locked="False" PickingTime="0" CanBePicked="False" LockGuiFramePosition="False" GuiFrameOffset="0,0" AllowInGameEditing="True" Msg="ItemMsgRewireScrewdriver">
+      <requireditem items="screwdriver" type="Equipped" characterinventoryslottype="None" optional="false" ignoreineditor="false" excludebroken="true" requireempty="false" excludefullcondition="false" targetslot="-1" allowvariants="true" rotation="0" setactive="false" />
+      <input name="power" />
+      <output name="water_%" />
+      <output name="fertilizer_%" />
+      <output name="salinity" />
+      <output name="light" />
+      <output name="health_%" />
+    </ConnectionPanel>
+  </Item>
+'''
+
