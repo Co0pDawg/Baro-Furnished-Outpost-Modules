@@ -49,8 +49,8 @@ number: "Furnished Crew Module 3" is built from crew module 03.
 | Furnished Medical Module 3 | Medical Module (`medicalmodule03`) | 400 | 1322 | a hospital bed with curtain and surgical lights, an empty medical cabinet, a waiting bench, a shop with a store shelf, counter and sign, medium shelves, a towel rack, a trash can, an ER sign, flyers, a calendar and a plaque (23 pieces) |
 | Furnished Medical Module 4 | Medical Module (`medicalmodule04`) | 400 | 1186 | a hospital bed with curtain, surgical lights and X-ray screen, a chair, an empty medical cabinet, crates, shop letters and a medical store sign, an ER sign, a garden poster, neon lights and wall wiring (25 pieces) |
 | Furnished Nightclub Module | Nightclub Module (`nightclubmodule`) | 1000 | 1574 | stage, bar, seating and neon signs from the vanilla nightclub (82 pieces) |
-| Furnished Research Module 1 | Research Module (`researchmodule01`) | 600 | 878 | four containment tanks, two crane shovels and cabling, a chair, boxes, a wet floor sign and an instruction sign (21 pieces) |
-| Furnished Research Module 2 | Research Module (`researchmodule02`) | 600 | 1350 | three containment tanks, two crane shovels and cabling, four storage shelves, eight empty medical compartments, two chairs, a desk, a workbench lamp, a curtain and an HR sign (30 pieces) |
+| Furnished Research Module 1 | Research Module (`researchmodule01`) | 600 | 878 | four containment tanks, a chair, boxes, a wet floor sign and an instruction sign (13 pieces) |
+| Furnished Research Module 2 | Research Module (`researchmodule02`) | 600 | 1350 | three containment tanks, four storage shelves, eight empty medical compartments, two chairs, a desk, a workbench lamp, a curtain and an HR sign (22 pieces) |
 | Furnished Shipyard Module 1 | Shipyard Module (`shipyardmodule01`) | 1000 | 1214 | crates and boxes, a large shelf, two small tables, two chairs, two submarine blueprints, two shipyard signs with neon lights and a trash can (20 pieces) |
 | Furnished Shipyard Module 2 | Shipyard Module (`shipyardmodule02`) | 1000 | 1214 | crates and boxes, engineering equipment, a computer, a medium shelf, a tool rack, two chairs, two workbench lamps, two shipyard signs with neon lights and a trash can (18 pieces) |
 <!-- module-table:end -->
@@ -85,8 +85,7 @@ bar (beer, worth 60 each, and rum) are left out too.
 ### Cabinets
 
 Every storage cabinet in a furnished module is built **empty**, with auto-fill
-off and without the tags vanilla items look for when they spawn in outpost
-cabinets.
+off and with no tags beyond the ones every cabinet of its kind has.
 
 ### Floor kept clear for workstations and machines
 
@@ -102,8 +101,8 @@ place it with the catalogue:
 | Farming 1 to 4, Basin 1 and 2 | a farmer's workstation |
 
 The engineering and medical modules have mounting points for a reactor and
-other large devices. Only flat wall wiring is drawn behind those; no furniture
-stands on them.
+other large machines. No furniture stands where a machine would; a sign or wall
+wiring may end up partly behind one.
 
 ### Farming modules: grow lights
 

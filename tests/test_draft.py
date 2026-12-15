@@ -190,3 +190,9 @@ def test_draft_keeps_one_layer_of_alternatives() -> None:
     # two Separatists chairs outnumber the one Coalition planter
     assert 40 in kept and 41 in kept and kept[40].drop_layer
     assert {x.source_id: x.reason for x in result.left_out}[30] == "other layer Coalition"
+
+
+def test_draft_leaves_out_event_layers() -> None:
+    source = SOURCE.replace('Layer="Coalition"', 'Layer="portaldevice"')
+    result = dl.draft(world.BARE, source, _game(), HEADER, "src.sub")
+    assert {x.source_id: x.reason for x in result.left_out}[30] == "event layer portaldevice"

@@ -127,7 +127,7 @@ for its kind.
 
 ### Furnished Research Modules 1 and 2
 
-- [ ] The containment tanks stand on the floor and the crane shovels hang from the ceiling.
+- [ ] The containment tanks stand on the floor.
 - [ ] Module 2: the eight medical compartments open and are empty.
 
 ### Furnished Shipyard Modules 1 and 2

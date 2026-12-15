@@ -148,6 +148,28 @@ def test_layered_piece_needs_drop_layer() -> None:
     assert "Layer" not in planter.attrs
 
 
+def _planter_layout(data: dict[str, object]) -> None:
+    pieces = data["pieces"]
+    assert isinstance(pieces, list)
+    piece = {"key": "gp", "source": "src", "id": 15, "mount": "floor", "drop_layer": True}
+    pieces.append({**piece, "x": 600, "bottom": 16})
+
+
+def test_piece_on_an_event_layer_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(world, "SOURCE", world.SOURCE.replace('"Coalition"', '"portaldevice"'))
+    with pytest.raises(bm.BuildError, match="event layer portaldevice"):
+        world.build(world.layout(_planter_layout))
+
+
+def test_tags_the_prefab_lacks_are_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
+    old = 'ID="15" rect="0,40,40,40" Tags=""'
+    assert world.SOURCE.count(old) == 1
+    new = old.replace('Tags=""', 'Tags="light,portaldevice"')
+    monkeypatch.setattr(world, "SOURCE", world.SOURCE.replace(old, new))
+    planter = bm.parse_sub(world.build(world.layout(_planter_layout)).text).by_id()[12]
+    assert planter.attrs["Tags"] == "light,detachable"
+
+
 def test_wire_to_unlisted_bare_entity_is_refused() -> None:
     def no_exceptions(data: dict[str, object]) -> None:
         data["exceptions"] = []
@@ -338,13 +360,13 @@ def test_fixed_piece_gets_no_detachable_and_keeps_its_price() -> None:
 
     source = world.SOURCE.replace(
         'identifier="op_cafeteriachair" ID="10" rect="0,60,40,60" Tags=""',
-        'identifier="op_cafeteriachair" ID="10" rect="0,60,40,60" Tags="seat,Detachable"',
+        'identifier="op_cafeteriachair" ID="10" rect="0,60,40,60" Tags="light,Detachable"',
     )
     fixed = bm.furnish(world.layout(fixed_chair), world.BARE, {"src": source}, world.game())
-    assert bm.parse_sub(fixed.text).by_id()[8].attrs["Tags"] == "seat"
+    assert bm.parse_sub(fixed.text).by_id()[8].attrs["Tags"] == "light"
     assert fixed.price == world.PRICE
     loose = bm.furnish(world.layout(), world.BARE, {"src": source}, world.game())
-    assert bm.parse_sub(loose.text).by_id()[8].attrs["Tags"] == "seat,Detachable"
+    assert bm.parse_sub(loose.text).by_id()[8].attrs["Tags"] == "light,Detachable"
 
 
 def test_loot_tag_in_other_case_is_stripped() -> None:

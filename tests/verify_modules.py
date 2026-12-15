@@ -8,8 +8,8 @@ rest byte for byte).  ``check_filelist`` must pass on the committed
 ``filelist.xml``, the README module table must equal the one
 ``tools/module_table.py`` writes, and every module check in
 ``build_modules.CHECKS`` (root, names, solid, bare_kept, ids, detachable,
-allowed, floor, clearance, posters, wires, hallway_pins, prefab) must pass on
-the committed files.  Exits 1 on any failure.
+allowed, floor, clearance, hardpoints, posters, wires, powered, hallway_pins,
+prefab) must pass on the committed files.  Exits 1 on any failure.
 """
 
 from __future__ import annotations

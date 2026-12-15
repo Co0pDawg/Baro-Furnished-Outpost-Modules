@@ -7,7 +7,7 @@ usage: draft_layout.py --game <Barotrauma install folder> --bare <path> --source
 tables give them.  The draft keeps every piece of the source that the bare
 module does not already have at the same place (after moving by dx, dy) and
 that the allow-list allows, from one layer only (layers are alternatives,
-such as Coalition and Separatists versions of a spot).  It guesses each
+such as Coalition and Separatists versions of a spot; event layers are left out).  It guesses each
 piece's mount from whether it stands on something, sets ``empty`` on
 containers and ``drop_layer`` on layered pieces, and moves every piece that
 fails a placement check to a
@@ -216,9 +216,9 @@ def draft(
             left.append(LeftOut(e.id, e.ident, reason))
         else:
             allowed.append((e, moved))
-    # Layers are alternatives (Coalition or Separatists, an intact or a destroyed
-    # portal), and drop_layer shows a piece always: keep one layer, the one with
-    # the most allowed pieces, so two alternatives never show together.
+    # Layers are alternatives (Coalition or Separatists), and drop_layer shows a
+    # piece always: keep one layer, the one with the most allowed pieces, so two
+    # alternatives never show together.
     layers = Counter(layer_of(e) for e, _ in allowed if layer_of(e))
     chosen = min(layers.items(), key=lambda kv: (-kv[1], kv[0]))[0] if layers else ""
     candidates: list[tuple[bm.Entity, bm.Rect]] = []
@@ -270,6 +270,8 @@ def _first_reason(
         return f"inside item {inside[e.id]}"
     if _wired(e):
         return "wired"
+    if layer_of(e).strip().lower() not in bm.FACTION_LAYERS | {""}:
+        return f"event layer {layer_of(e)}"
     if e.kind == "Structure" and e.ident in game.solid_structures:
         return "physics body"
     if not (

@@ -249,6 +249,15 @@ PLANTING_STORAGE = "suppliescabinet"
 # tag from either list (GameData.container_tags, plus this one) unless its prefab
 # has that tag itself, and its AutoFill is off.
 LOOT_TAG = "outpostsupplycab"
+# The only saved tags an added item keeps beyond its prefab's own: any other may be
+# one that events act on, such as "portaldevice" (ChainingEvents.xml explodes it).
+KEPT_SAVED_TAGS = frozenset({"detachable", "light"})
+# Layers of a vanilla module that a spawned outpost shows by faction.  Every other
+# layer is event scenery that stays hidden until its event shows it.
+FACTION_LAYERS = frozenset({"coalition", "separatists"})
+# Height of the tallest machine each mounting point takes, at its scale of 0.5.
+# Machines stand on the point's floor, centred on it, and reach at most 10 past its sides.
+MACHINE_HEIGHTS = {"devicehardpoint": 200, "reactorhardpoint": 176}
 PLANTING_SUPPLIES = ("fertilizer",)
 PLANTING_SUPPLY_TAG = "seed"
 POWER_NAMES = frozenset({"power", "power_in", "power_out"})
@@ -1347,6 +1356,8 @@ def _piece_text(
     layers = [k for k in attrs if k.lower() == "layer"]
     if layers and not p.drop_layer:
         raise BuildError(f"{where}: piece is on layer {attrs[layers[0]]}; set drop_layer")
+    if layers and attrs[layers[0]].strip().lower() not in FACTION_LAYERS | {""}:
+        raise BuildError(f"{where}: piece is on event layer {attrs[layers[0]]}")
     for name in layers:
         head = re.sub(rf'\s{name}="[^"]*"', "", head, count=1)
     if p.dx is not None and p.dy is not None:
@@ -1367,6 +1378,8 @@ def _piece_text(
         drop = set(game.loot_tags(ident)) if container else {LOOT_TAG}
         if p.fixed:  # a fixed piece drops the tag, so no catalogue can pick it up
             drop.add(DETACHABLE)
+        if prefab is not None:
+            drop |= {t.strip().lower() for t in tags} - prefab.tags - KEPT_SAVED_TAGS
         kept = [t for t in tags if t.strip().lower() not in drop]
         if sellable and not p.fixed and DETACHABLE not in (t.strip().lower() for t in kept):
             kept.append(DETACHABLE)
@@ -1646,6 +1659,9 @@ def check_allowed(ctx: ModuleContext) -> list[str]:
         loot = ctx.game.loot_tags(ident) if container else frozenset({LOOT_TAG})
         for tag in sorted(saved_tags & loot):
             errors.append(f"{ident} {e.id} carries the loot tag {tag}")
+        if prefab is not None:
+            extra = saved_tags - prefab.tags - KEPT_SAVED_TAGS - loot - {""}
+            errors += [f"{ident} {e.id} carries the extra tag {tag}" for tag in sorted(extra)]
         r = e.rect
         if (
             BACKDROP_PATTERN.search(ident)
@@ -1829,16 +1845,27 @@ def check_clearance(ctx: ModuleContext) -> list[str]:
     return errors
 
 
+def _machine_rect(point: Entity) -> Rect | None:
+    """Return the space above a mounting point that its tallest machine takes."""
+    r = point.rect
+    if r is None or point.ident not in MACHINE_HEIGHTS:
+        return r
+    h = MACHINE_HEIGHTS[point.ident]
+    return Rect(r.x, r.bottom + h, r.w, h)
+
+
 def check_hardpoints(ctx: ModuleContext) -> list[str]:
-    """Nothing but wall wiring covers a mounting point for a reactor, device or turret."""
-    points = [e for e in ctx.bare.entities if e.ident.endswith("hardpoint") and e.rect]
-    return [
-        f"{e.ident} {e.id} covers {point.ident} {point.id}"
-        for e, mount in ctx.specs()
-        if mount != "wire" and e.rect and not e.ident.startswith(WALL_WIRING_PREFIXES)
-        for point in points
-        if point.rect and e.rect.overlaps(point.rect)
-    ]
+    """Nothing but wall wiring covers a mounting point, and no furniture stands in a machine."""
+    points = [e for e in ctx.bare.entities if e.ident.endswith("hardpoint")]
+    errors = []
+    for e, mount in ctx.specs():
+        if mount == "wire" or e.rect is None or e.ident.startswith(WALL_WIRING_PREFIXES):
+            continue
+        for point in points:
+            taken = _machine_rect(point) if mount == "floor" else point.rect
+            if taken is not None and e.rect.overlaps(taken):
+                errors.append(f"{e.ident} {e.id} covers {point.ident} {point.id}")
+    return errors
 
 
 def _door_linked(doc: SubDoc) -> list[Entity]:
@@ -1864,6 +1891,36 @@ def _pins(e: Entity) -> dict[str, int]:
         for c in e.element().iter()
         if c.tag in ("input", "output")
     }
+
+
+def check_powered(ctx: ModuleContext) -> list[str]:
+    """Each added planter and grow light gets power from the module's own grid.
+
+    Its power input is wired to a junction box that power wires join to a box
+    linked to a door or gap; a bare module without one counts all its own boxes.
+    """
+    joined: dict[int, set[int]] = {}
+    for e in ctx.furnished.entities:
+        if e.id is None or "<ConnectionPanel" not in e.text:
+            continue
+        for conn in e.element().iter():
+            if conn.tag in ("input", "output") and conn.get("name") in POWER_NAMES:
+                for link in conn.findall("link"):
+                    joined.setdefault(int(link.get("w", "0")), set()).add(e.id)
+    boxes = {e.id for e in ctx.furnished.entities if "junctionbox" in e.ident}
+    grid = {e.id for e in _door_linked(ctx.bare)}
+    grid = grid or {e.id for e in ctx.bare.entities if "junctionbox" in e.ident}
+    reached = {i for i in grid if i is not None}
+    grown = True
+    while grown:
+        new = {i for ids in joined.values() if ids & reached & boxes for i in ids} - reached
+        reached |= new
+        grown = bool(new)
+    return [
+        f"{e.ident} {e.id} gets no power from the module's junction boxes"
+        for e in ctx.added
+        if e.ident in FARMING_ONLY and e.id not in reached
+    ]
 
 
 def check_hallway_pins(ctx: ModuleContext) -> list[str]:
@@ -2111,6 +2168,7 @@ CHECKS: dict[str, Callable[[ModuleContext], list[str]]] = {
     "hardpoints": check_hardpoints,
     "posters": check_posters,
     "wires": check_wires,
+    "powered": check_powered,
     "hallway_pins": check_hallway_pins,
     "prefab": check_prefab,
 }

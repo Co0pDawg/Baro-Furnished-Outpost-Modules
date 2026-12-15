@@ -1,11 +1,10 @@
 # Placement table: furnished research module 01.
 # Drafted by tools/draft_layout.py from Content/Map/Outposts/Research_R1.sub (dx 0, dy 0),
-# whose hulls match the bare EmptyResearch_01, then tuned.  Portal floor: the twin holds
-# an intact (portaldevice) and a destroyed (portaldevicedestroyed) version of the portal
-# on hidden layers; the draft took the destroyed one, and this table takes the intact
-# one instead and nothing from the other: its containment tank, which stood on the
-# artifact holders (not allowed), moves 72 down onto the floor between the two crane
-# shovels and the cabling.  Ladder shaft: the boxes move 11 right, off ladder 59.  The
+# whose hulls match the bare EmptyResearch_01, then tuned.  Portal floor: the twin's
+# portal rig (shovels, cabling and a tank that an event blows up) is on the hidden event
+# layers portaldevice and portaldevicedestroyed, so none of it is taken; a plain
+# containment tank from the vanilla Research_R1 stands there instead.
+# Ladder shaft: the boxes move 11 right, off ladder 59.  The
 # empty lower right room gets a second containment tank like the one upstairs.
 # Left out:
 #   not allowed:
@@ -21,8 +20,8 @@
 #     the destroyed portal layer
 key = "research01"
 display_name = "Furnished Research Module 1"
-description = "The research module with four containment tanks, two crane shovels and cabling around the portal floor, a chair at the research table, boxes, a wet floor sign and an instruction sign already in place. Furniture sold in the catalogues can be picked up again."
-summary = "four containment tanks, two crane shovels and cabling, a chair, boxes, a wet floor sign and an instruction sign"
+description = "The research module with four containment tanks, a chair at the research table, boxes, a wet floor sign and an instruction sign already in place. Furniture sold in the catalogues can be picked up again."
+summary = "four containment tanks, a chair, boxes, a wet floor sign and an instruction sign"
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyResearch_01.sub"
 bare_prefab = "researchmodule01"
 output = "Furnished_Research_01.sub"
@@ -38,16 +37,8 @@ pieces = [
   { source = "src", id = 134, dx = 0, dy = 0, mount = "wall" },  # decowire2
   # upper middle room (research table)
   { source = "src", id = 126, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair2
-  # lower room, portal floor (intact layer)
-  { source = "src", id = 229, dx = 0, dy = -72, mount = "floor", drop_layer = true },  # op_researchcontainmenttank3, onto the floor
-  { source = "src", id = 238, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # shovel
-  { source = "src", id = 239, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # shovel
-  { source = "src", id = 230, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire4
-  { source = "src", id = 231, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire11
-  { source = "src", id = 232, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire11
-  { source = "src", id = 233, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire3
-  { source = "src", id = 234, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire5
-  { source = "src", id = 235, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire7
+  # lower room, portal floor
+  { key = "portal_tank", source = "src", id = 98, x = -672, bottom = -232, mount = "floor" },  # op_researchcontainmenttank3
   # lower room, middle
   { source = "src", id = 94, dx = 0, dy = 0, mount = "floor" },  # decowire6
   { source = "src", id = 135, dx = 0, dy = 0, mount = "floor" },  # op_wetsign

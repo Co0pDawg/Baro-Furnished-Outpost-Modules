@@ -716,3 +716,54 @@ def test_only_wall_wiring_may_cover_a_hardpoint(ident: str, expected: list[str])
         ),
     )
     assert bm.check_hardpoints(ctx) == expected
+
+
+@pytest.mark.parametrize(
+    ("mount", "bottom", "covered"),
+    [("floor", 60, True), ("wall", 60, False), ("floor", 216, False)],
+)
+def test_furniture_may_not_stand_in_a_machines_space(
+    mount: str, bottom: int, covered: bool
+) -> None:
+    # beside the 32 high mounting point's top, but below the top of a 200 high machine
+    ctx = world.context(_structure("opdeco_desk", f"230,{bottom + 20},40,20"))
+    ladder = next(e for e in ctx.bare.entities if e.ident == "ladder")
+    attrs = {"identifier": "devicehardpoint", "ID": "99", "rect": "200,48,192,32"}
+    n = len(ctx.bare.entities)
+    point = replace(ladder, attrs=attrs)
+    pieces = tuple(replace(p, mount=mount) for p in ctx.layout.pieces)
+    ctx = replace(
+        ctx,
+        layout=replace(ctx.layout, pieces=pieces),
+        bare=replace(ctx.bare, entities=(*ctx.bare.entities, point)),
+        furnished=replace(
+            ctx.furnished,
+            entities=(*ctx.furnished.entities[:n], point, *ctx.furnished.entities[n:]),
+        ),
+    )
+    hits = [e for e in bm.check_hardpoints(ctx) if e.startswith("opdeco_desk")]
+    assert bool(hits) is covered
+
+
+def test_unwired_planter_fails() -> None:
+    def drop_wire(data: dict[str, object]) -> None:
+        wires = data["wires"]
+        assert isinstance(wires, list)
+        data["wires"] = [w for w in wires if w["key"] != "w1"]
+
+    def drop_trunk(data: dict[str, object]) -> None:
+        wires = data["wires"]
+        assert isinstance(wires, list)
+        data["wires"] = [w for w in wires if w["key"] != "trunk"]
+
+    assert bm.check_powered(world.context(lay=world.power_layout(), bare=world.POWER_BARE)) == []
+    for change in (drop_wire, drop_trunk):
+        ctx = world.context(lay=world.power_layout(change), bare=world.POWER_BARE)
+        assert len(bm.check_powered(ctx)) == 1, change.__name__
+
+
+def test_tag_an_event_acts_on_fails() -> None:
+    text = _edit('Tags="container,detachable"', 'Tags="container,light,portaldevice,detachable"')
+    assert bm.check_allowed(world.context(text)) == [
+        "suppliescabinet 9 carries the extra tag portaldevice"
+    ]
