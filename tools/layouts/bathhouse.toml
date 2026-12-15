@@ -14,7 +14,7 @@
 # Separatist, bandit, husk, pirate, wired or not furniture.
 key = "bathhouse"
 display_name = "Furnished Bathhouse Module"
-description = "The bathhouse with a furnished cafe, dressing room, lounge and a sauna bucket and ladle already in place. Built furniture can be picked up with the decoration catalogue."
+description = "The bathhouse with a furnished cafe, dressing room, lounge and a sauna bucket and ladle already in place. Furniture sold in the catalogues can be picked up again."
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyBathhouseModule_01.sub"
 bare_prefab = "bathhousemodule"
 output = "Furnished_Bathhouse.sub"

@@ -10,6 +10,7 @@ step that builds or removes something, so the real campaign stays safe.
 - [ ] Enable Home & Harbor and Furnished Outpost Modules in the content package list, with Furnished Outpost Modules **above** Home & Harbor, and start or load the copied campaign.
 - [ ] Open the outpost build menu. The four furnished modules are listed next to their bare versions, with their names and descriptions (not text tags such as `furnishedoutpostmodules.basin02.name`).
 - [ ] Each furnished module shows the price in the README table, and the same resources, research and build time as its bare version.
+- [ ] Build one bare and one furnished module of the same type in the outpost and let both finish. In the outpost build view, hover or select each placed module and note the name it shows. Both names must be sensible: the bare module must not show as "Furnished", and neither may show the other's price.
 
 ## Every module: save and reload
 
@@ -24,6 +25,7 @@ game brings it back with its furniture. Do this for each of the four modules.
 ## Furnished Nightclub Module
 
 - [ ] Build it. After the build time it appears with the stage, bar, couches, chairs, planters and neon signs.
+- [ ] Note whether the neon signs light up: they are copied without power wiring.
 - [ ] Walk through it: the door, both staircases and the ladder can be used, and nothing stands in front of them.
 - [ ] No piece floats in the air or sinks into the floor, and no piece sticks out of the walls.
 - [ ] There are no free items: no drinks on the bar, no diving suits, oxygen tanks, extinguishers, weapons or filled lockers.
@@ -35,8 +37,9 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] Sit on both couches in the upper right room.
 - [ ] With enough dwellers for happiness to matter, check the outpost happiness log: the upper right room counts as a leisure room.
 - [ ] Lie in a bunk bed and sit on the bench.
-- [ ] The doors can be used and nothing blocks them; no piece floats or leaves the walls.
-- [ ] Pick up a bunk bed with the catalogue.
+- [ ] The doors can be used and nothing blocks them; no piece floats or leaves the walls. The flyers overlap the ladder; that is accepted.
+- [ ] Pick up a bunk bed with the device catalogue.
+- [ ] Try to pick up a poster or the crate: it cannot be picked up (the catalogues do not sell it).
 
 ## Furnished Basin Module
 
@@ -44,6 +47,7 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] With the outpost powered, each hydroponic planter is powered (its light comes on when a plant grows in it). Plant a seed in each to check.
 - [ ] Open the added junction box in the upper left room: its power output has 5 wires (from the module's own junction box, to the bilge pump and to the three planters).
 - [ ] Open the module's own junction box in the lower right room: its power output has 2 wires, as in the bare module.
+- [ ] Try to pick up the added junction box with the device catalogue: it cannot be picked up. A hydroponic planter can.
 - [ ] Build another module next to the basin at each of its doors and hatches in turn: the neighbour gets power, and the debug console shows no "Failed to connect junction boxes" warning.
 - [ ] The bilge pump in the upper left room still runs and drains water.
 - [ ] Open the supplies cabinet in the upper left room. It is **empty**.
@@ -60,7 +64,7 @@ game brings it back with its furniture. Do this for each of the four modules.
 - [ ] The neon BATH CAFE letters hang in order and read correctly. Note whether they light up: they are copied without power wiring.
 - [ ] Climb every staircase and pass every door and hatch: nothing stands in the way.
 - [ ] No piece floats or leaves the walls.
-- [ ] Pick up a cafe chair with the catalogue.
+- [ ] Pick up a cafe chair with the decoration catalogue.
 
 ## Removing the mod
 
@@ -68,8 +72,9 @@ Use a copy of a save in which one furnished module is finished and another is
 still under construction.
 
 - [ ] Save, quit to the main menu, and disable Furnished Outpost Modules (keep Home & Harbor).
-- [ ] Load the save. It loads without errors in the debug console.
+- [ ] Load the save. It loads. The debug console shows one error per unfinished furnished module, `Failed to place a pending outpost module. Could not find a module with the identifier "furnished_..."`, and no other errors.
 - [ ] The finished furnished module is still in the outpost, with its furniture.
-- [ ] The module that was under construction is gone (expected; the README warns about this).
+- [ ] The module that was under construction is gone, and its price and materials are not refunded (expected; the README warns about this).
+- [ ] Save, quit to the main menu, and load the save once more. Note whether the "Failed to place a pending outpost module" error appears again (it may now name an empty identifier) and whether it stops once the build time is over.
 - [ ] The bare modules can still be built from the build menu.
 - [ ] Enable the mod again and load the save: it still loads.

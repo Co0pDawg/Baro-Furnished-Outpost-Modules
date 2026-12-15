@@ -1,6 +1,8 @@
 """Tests against the installed game: the real build, the committed files, and real mutants.
 
 Set FOM_GAME to the Barotrauma install folder (with Home & Harbor) to run them.
+They skip only when FOM_GAME is unset; set to a folder without the game or the
+DLC, every test fails.
 """
 
 from __future__ import annotations
@@ -20,14 +22,19 @@ GAME_ENV = "FOM_GAME"
 _game_dir = os.environ.get(GAME_ENV, "")
 
 pytestmark = pytest.mark.skipif(
-    not _game_dir or not (Path(_game_dir) / bm.VANILLA_PACKAGE).is_file(),
+    not _game_dir,
     reason=f"game tests need {GAME_ENV} set to a Barotrauma install with Home & Harbor",
 )
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="module", autouse=True)
 def game_dir() -> Path:
-    return Path(_game_dir)
+    path = Path(_game_dir)
+    try:
+        bm.require_install(path)
+    except bm.BuildError as err:
+        pytest.fail(f"{GAME_ENV} is set but unusable: {err}")
+    return path
 
 
 @pytest.fixture(scope="module")
@@ -62,7 +69,7 @@ def test_build_twice_is_identical_and_matches_the_mod_folder(
     again = bm.build(game_dir, bm.load_layouts())
     assert again.files == result.files
     for rel, data in result.files.items():
-        assert (bm.MOD_DIR / rel).read_bytes() == data, rel
+        assert verify_modules.same_content(rel, (bm.MOD_DIR / rel).read_bytes(), data), rel
 
 
 def test_verifier_passes_on_the_mod_folder(game_dir: Path) -> None:
@@ -161,8 +168,26 @@ def test_basin_planters_are_wired_to_module_power(result: bm.BuildResult) -> Non
     assert all(
         re.search(r'<input name="power">\s*<link w="\d+" i="1" />', p.text) for p in planters
     )
-    added_boxes = [e for e in ctx.added if "junctionbox" in e.ident]
-    assert len(added_boxes) <= 1
+    (jb,) = [e for e in ctx.added if "junctionbox" in e.ident]
+    for planter in planters:
+        link = re.search(r'<input name="power">\s*<link w="(\d+)" i="1" />', planter.text)
+        assert link is not None
+        assert f'<link w="{link.group(1)}" i="0" />' in jb.text
+
+
+def test_basin_junction_box_cannot_be_picked_up(result: bm.BuildResult) -> None:
+    ctx = _ctx(result, "basin02")
+    (jb,) = [e for e in ctx.added if e.ident == "junctionbox"]
+    assert jb.attrs["Tags"] == "light,junctionbox"
+    assert [p.key for p in ctx.layout.pieces if p.fixed] == ["jb"]
+    mutant = _edit_entity(
+        ctx,
+        jb,
+        jb.text.replace('Tags="light,junctionbox"', 'Tags="light,junctionbox,detachable"', 1),
+    )
+    assert _failed(mutant, "detachable") == [
+        f"basin02: detachable: junctionbox {jb.id} is fixed but carries 'detachable'"
+    ]
 
 
 def test_basin_locker_is_empty(result: bm.BuildResult) -> None:
@@ -188,7 +213,8 @@ def test_mutant_locker_with_contents(result: bm.BuildResult) -> None:
 
 def test_filelist_registers_no_module(result: bm.BuildResult) -> None:
     text = (bm.MOD_DIR / bm.FILELIST).read_text("utf-8")
-    assert bm.check_filelist(text, [c.layout for c in result.contexts]) == []
+    game = result.contexts[0].game
+    assert bm.check_filelist(text, [c.layout for c in result.contexts], game.game_version) == []
     assert "<OutpostModule " not in text
 
 

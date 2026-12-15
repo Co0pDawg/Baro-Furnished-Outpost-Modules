@@ -139,16 +139,6 @@ def test_beer_bottle_fails() -> None:
     assert "beerbottle1 10 is not on the allow-list" in _failures(bm.check_allowed, text)
 
 
-def test_drink_worth_too_much_fails(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(bm, "DRINKS_ALLOWED", {"beerbottle1": 60})
-    data = world.game()
-    items = dict(data.items)
-    items["beerbottle1"] = bm.ItemPrefab("beerbottle1", frozenset(), 61, {}, frozenset(), False)
-    text = _edit('identifier="op_cafeteriaposter1"', 'identifier="beerbottle1"')
-    rich = replace(data, items=items)
-    assert "beerbottle1 is worth more than 60" in _failures(bm.check_allowed, text, data=rich)
-
-
 def test_floating_floor_piece_fails() -> None:
     text = _edit('rect="40,76,40,60"', 'rect="40,120,40,60"')
     assert any("does not stand on anything" in e for e in _failures(bm.check_floor, text))
@@ -294,11 +284,15 @@ def test_prefab_name_needs_text() -> None:
     no_text = bm.ModuleContext(
         ctx.layout, ctx.bare, ctx.furnished, ctx.game, ctx.prefab_root, ET.fromstring("<t />")
     )
-    assert len(bm.check_prefab(no_text)) == 2
+    assert bm.check_prefab(no_text) == [
+        "name tag furnishedoutpostmodules.test.name has no text",
+        "description tag furnishedoutpostmodules.test.description has no text",
+    ]
 
 
+VERSION = world.game().game_version
 FILELIST = (
-    '<contentpackage name="x">'
+    f'<contentpackage name="x" gameversion="{VERSION}">'
     '<Dependency identifier="homeandharbor" names="" ids="" SteamAppIds="3714450"'
     ' isoptional="False" order="Above" />'
     '<PurchasableOutpostModules file="%ModDir%/Map/FurnishedModulePrefabs.xml" />'
@@ -307,7 +301,13 @@ FILELIST = (
 
 
 def test_filelist_registers_only_prefabs_and_texts() -> None:
-    assert bm.check_filelist(FILELIST, [world.layout()]) == []
+    assert bm.check_filelist(FILELIST, [world.layout()], VERSION) == []
+
+
+def test_filelist_for_another_game_version_fails() -> None:
+    assert bm.check_filelist(FILELIST, [world.layout()], "1.0.0.1") == [
+        "filelist gameversion is '1.0.0.0', the install is '1.0.0.1'"
+    ]
 
 
 @pytest.mark.parametrize(
@@ -315,7 +315,7 @@ def test_filelist_registers_only_prefabs_and_texts() -> None:
     [("<Dependency ", "<Other "), ('"Above"', '"None"'), ('"False"', '"True"'), ("3714450", "1")],
 )
 def test_filelist_without_the_dlc_requirement_fails(old: str, new: str) -> None:
-    errors = bm.check_filelist(FILELIST.replace(old, new), [world.layout()])
+    errors = bm.check_filelist(FILELIST.replace(old, new), [world.layout()], VERSION)
     assert "filelist must require Home & Harbor and load above it" in errors
 
 
@@ -335,7 +335,16 @@ def test_filelist_registering_the_module_fails() -> None:
     text = FILELIST.replace(
         "<Text ", '<OutpostModule file="%ModDir%/Map/Furnished_Test.sub" /><Text '
     )
-    assert len(bm.check_filelist(text, [world.layout()])) == 2
+    entries = [
+        ("PurchasableOutpostModules", "%ModDir%/Map/FurnishedModulePrefabs.xml"),
+        ("OutpostModule", "%ModDir%/Map/Furnished_Test.sub"),
+        ("Text", "%ModDir%/Texts/English.xml"),
+    ]
+    expected = [entries[0], entries[2]]
+    assert bm.check_filelist(text, [world.layout()], VERSION) == [
+        f"filelist registers {entries}, expected {expected}",
+        "filelist names Furnished_Test.sub",
+    ]
 
 
 def test_ignored_bare_item_may_stand_on_reserved_floor() -> None:
@@ -433,3 +442,117 @@ def test_rerouted_wire_end_away_from_device_fails() -> None:
     route = 'nodes="735;40;480;40;480;150"'
     text = _power().furnished.text.replace(route, 'nodes="600;40;480;150"')
     assert any("wire 6 end (600,40)" in e for e in bm.check_wires(_power(text)))
+
+
+def _fixed_locker(data: dict[str, object]) -> None:
+    pieces = data["pieces"]
+    assert isinstance(pieces, list)
+    pieces[1]["fixed"] = True
+
+
+def test_fixed_piece_without_detachable_passes() -> None:
+    lay = world.layout(_fixed_locker)
+    ctx = world.context(lay=lay)
+    assert 'Tags="container"' in ctx.furnished.by_id()[9].text
+    assert bm.run_checks(ctx) == []
+
+
+def test_fixed_piece_with_detachable_fails() -> None:
+    lay = world.layout(_fixed_locker)
+    text = _edit('Tags="container"', 'Tags="container,Detachable"', world.build(lay).text)
+    assert bm.check_detachable(world.context(text, lay=lay)) == [
+        "suppliescabinet 9 is fixed but carries 'detachable'"
+    ]
+
+
+def test_loot_tag_in_other_case_fails() -> None:
+    text = _edit('Tags="container,detachable"', 'Tags="container,OutpostSupplyCab,detachable"')
+    assert "suppliescabinet 9 carries the loot tag outpostsupplycab" in _failures(
+        bm.check_allowed, text
+    )
+
+
+def test_missing_added_entity_changes_the_count() -> None:
+    poster = '\r\n  <Item identifier="op_cafeteriaposter1" ID="10" rect="200,170,40,50" Tags="" />'
+    failures = _failures(bm.check_bare_kept, _edit(poster, ""))
+    assert "entity count 11, expected 12" in failures
+
+
+@pytest.mark.parametrize(
+    ("entity", "old", "new"),
+    [
+        (1, 'waterheight="0"', 'waterheight="5"'),
+        (3, 'rect="760,200,16,184"', 'rect="740,200,16,184"'),
+        (7, 'rect="300,200,40,184"', 'rect="310,200,40,184"'),
+    ],
+)
+def test_exception_on_a_hull_door_or_ladder_fails(entity: int, old: str, new: str) -> None:
+    ctx = world.context(_edit(old, new))
+    listed = replace(ctx.layout, exceptions={**ctx.layout.exceptions, entity: "moved"})
+    failures = bm.check_bare_kept(replace(ctx, layout=listed))
+    assert f"exception {entity} is a hull, gap, door, stair or ladder" in failures
+
+
+def test_exception_gaining_a_link_to_a_bare_wire_fails() -> None:
+    text = _edit('<link w="12" i="0" />', '<link w="12" i="0" />\r\n        <link w="7" i="0" />')
+    failures = _failures(bm.check_bare_kept, text)
+    assert failures == ["exception 5 must only gain links to new wires"]
+
+
+def test_contained_id_missing_fails() -> None:
+    tail = ' />\r\n  </Item>\r\n  <Item identifier="op_c'
+    text = _edit('contained=""' + tail, 'contained="99"' + tail)
+    assert _failures(bm.check_ids, text) == ["suppliescabinet 9 contains missing IDs ['99']"]
+
+
+def test_floor_catalogue_item_mounted_on_the_wall_fails() -> None:
+    def chair_on_wall(data: dict[str, object]) -> None:
+        pieces = data["pieces"]
+        assert isinstance(pieces, list)
+        pieces[0]["mount"] = "wall"
+
+    failures = bm.check_floor(world.context(lay=world.layout(chair_on_wall)))
+    assert failures == ["op_cafeteriachair 8 attaches to the floor but is mounted wall"]
+
+
+def test_planter_with_saved_fertilizer_fails() -> None:
+    text = _edit('Fertilizer="0"', 'Fertilizer="5"')
+    assert _failures(bm.check_allowed, text) == ["hydroponicplanter 11 carries saved Fertilizer"]
+
+
+def test_planter_with_contents_fails() -> None:
+    text = _edit(
+        '<ItemContainer AutoFill="False" contained="" />\r\n    <Planter',
+        '<ItemContainer AutoFill="False" contained="10" />\r\n    <Planter',
+    )
+    failures = _failures(bm.check_allowed, text)
+    assert "hydroponicplanter 11 is not empty" in failures
+    assert "op_cafeteriaposter1 10 sits inside item 11" in failures
+
+
+def test_wire_without_a_route_fails() -> None:
+    text = _edit('nodes="116;160;116;100;200;100;200;60"', 'nodes="116;160"')
+    assert _failures(bm.check_wires, text) == ["wire 12 has no route"]
+
+
+def test_wire_to_an_unknown_connection_fails() -> None:
+    text = _edit('<input name="power">', '<input name="bogus">')
+    failures = _failures(bm.check_wires, text)
+    assert "hydroponicplanter 11 has no connection bogus" in failures
+    assert "wire 12 joins non-power connections ['bogus', 'power']" in failures
+
+
+def test_wire_to_a_signal_connection_fails() -> None:
+    spec = bm.ConnectionSpec("set_target_water", False, 5)
+    data = world.with_connection(world.game(), "hydroponicplanter", spec)
+    text = _edit('<input name="power">', '<input name="set_target_water">')
+    assert _failures(bm.check_wires, text, data=data) == [
+        "wire 12 joins non-power connections ['power', 'set_target_water']"
+    ]
+
+
+def test_wired_item_without_a_prefab_is_reported() -> None:
+    data = world.game()
+    items = {k: v for k, v in data.items.items() if k != "junctionbox"}
+    failures = bm.check_wires(world.context(data=replace(data, items=items)))
+    assert failures == ["junctionbox 5 has no connection power"]

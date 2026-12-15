@@ -24,12 +24,17 @@ the bottom up.
 
 The furnished price is the bare module's price plus, for every added piece the
 DLC catalogues sell, its catalogue cost and its resource cost at vanilla base
-prices. Pieces the catalogues do not sell (posters, signs, neon letters, seed
-shelves, crates) add nothing. Build time, resources, research and category are
-the bare module's.
+prices. The signs, flyers and painting the catalogues sell (the store signs,
+the wet floor sign, the clown sign, the crew flyers and the bathhouse
+painting) are priced like the furniture. Pieces the catalogues do not
+sell (posters, the instruction sign, the advertisement, neon and painted
+letters, seed shelves, crates, desks and large tables) add nothing. Build time,
+resources, research and category are the bare module's.
 
-Every added piece the catalogues sell can be picked up again with the
-catalogue, like furniture you build yourself.
+Every added piece the catalogues sell can be picked up again with the catalogue
+that sells it (the device or the decoration catalogue), like furniture you
+build yourself, except the basin's junction box. Pieces the catalogues do not
+sell cannot be picked up with a catalogue.
 
 ### What is left out
 
@@ -46,9 +51,9 @@ upper left room. It is fed from the module's own junction box, which also
 gives up its wire to the room's bilge pump to the new box, so the module's
 own box keeps the free connections the game uses to join neighbouring
 modules. The junction box is part of the price. It normally needs the power
-grid research to build; it comes with this module without it. Picking up the
-added junction box cuts the power to the planters and the bilge pump until
-you wire them again.
+grid research to build; it comes with this module without it. The added
+junction box cannot be picked up with the catalogue, because the planters and
+the bilge pump get their power from it.
 
 The basin has one supplies cabinet on the wall of its upper left room for
 seeds and fertilizer. It is sold in the catalogue, so its cost is in the
@@ -74,8 +79,10 @@ chairs and a table in one room).
 
 Finished furnished modules stay in your outpost after you remove the mod:
 each is saved under its bare module's name, which the DLC still knows.
-**Modules still under construction are lost** when the mod is removed, so
-finish building before you remove it.
+**Modules still under construction are lost** when the mod is removed, and
+the price and materials you paid for them are not refunded. Finish them, or
+cancel them in the build menu to get the price and materials back, before you
+remove the mod.
 
 ## Regenerating after a game or DLC update
 
@@ -88,9 +95,17 @@ python tools/build_modules.py --game "<Barotrauma install folder>"
 python tests/verify_modules.py --game "<Barotrauma install folder>"
 ```
 
-The generator checks everything before it writes anything, and building
+After an update, first set `gameversion` in `FurnishedOutpostModules/filelist.xml`
+and `BUILT_FOR` in `tests/test_generator.py` to the new DLC game version; the
+generator does not change them, and the verifier fails until they match.
+
+The generator checks every module before it writes anything, and building
 twice gives identical files. The verifier rebuilds from the install and
-checks the committed files byte for byte, then runs every rule on them.
+compares the committed files with the rebuild: the `.sub` files by their
+decompressed content (gzip output differs between zlib builds) and the other
+files byte for byte. It then checks `filelist.xml`, including that its
+`gameversion` is the installed DLC's, and runs every module check on the
+committed files.
 
 What goes in each module is in the placement tables in `tools/layouts/`.
 `tools/render_plan.py --game <folder> --out <folder>` draws a plan of each
@@ -106,8 +121,8 @@ ruff format --check tools tests
 mypy --strict tools tests
 ```
 
-Tests that need the game skip unless `FOM_GAME` points to a Barotrauma
-install with Home & Harbor.
+Tests that need the game skip when `FOM_GAME` is unset. When it is set to a
+folder that is not a Barotrauma install with Home & Harbor, they fail.
 
 ## Licence and game content
 

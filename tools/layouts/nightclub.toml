@@ -7,11 +7,12 @@
 # its holder (418), the beer bottles 396, 398, 400, 402 and 420 (worth 60 each,
 # so not free) with their invisible holders 417 and 419, and the right-hand
 # fence (8), which is longer than the
-# space between the top of stairs 1 and ladder 50, and the crates 127 and 129
-# and janitor cart 252, which would cover the bare junction boxes 61, 63 and 64.
+# space between the top of stairs 1 and ladder 50, the crates 127 and 129,
+# which at the default shift leave the hulls and stand on nothing, and the
+# janitor cart 252, which at the default shift blocks stairs 1 and door 74.
 key = "nightclub"
 display_name = "Furnished Nightclub Module"
-description = "The nightclub module with its stage, bar, seating and neon signs already in place. Built furniture can be picked up with the decoration catalogue."
+description = "The nightclub module with its stage, bar, seating and neon signs already in place. Furniture sold in the catalogues can be picked up again."
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyNightclubModule_01.sub"
 bare_prefab = "nightclubmodule"
 output = "Furnished_Nightclub.sub"

@@ -11,6 +11,7 @@
 # a trunk wire from box 5, the bare pump wire 184 (moved off box 5) and the
 # three planter wires: 5 of 5 pins on jb, and box 5 stays at 2 of 5.  The
 # junction box needs no powergrid research when it comes with the module.
+# jb is fixed (no detachable tag): picking it up would cut the bare pump off.
 #
 # Reserved floor for a farmer's workstation (208 x 168: 416 x 336 sprite at
 # scale 0.5) in the upper left room, x -366..-158 on the floor at y 22.  The
@@ -18,7 +19,7 @@
 # workstation covers them, which is accepted.  Everything else is kept clear.
 key = "basin02"
 display_name = "Furnished Basin Module"
-description = "The open-sea basin module with three powered hydroponic planters, garden decoration and an empty cabinet for planting supplies. Built furniture can be picked up with the catalogues."
+description = "The open-sea basin module with three powered hydroponic planters, garden decoration and an empty cabinet for planting supplies. Furniture sold in the catalogues can be picked up again, except the junction box, which powers the planters and the bilge pump."
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyBasin_02.sub"
 bare_prefab = "basinmodule02"
 output = "Furnished_Basin.sub"
@@ -30,7 +31,7 @@ pieces = [
   { source = "farm1c", id = 259, x = -2, bottom = 22, mount = "floor" },  # opdeco_box3
   { key = "planter_on_box3", source = "farm1", id = 79, x = -2, bottom = 76, mount = "floor" },  # op_gardenplanter on the crate
   { key = "locker", source = "crewg4", id = 119, x = 38, bottom = 90, mount = "wall", empty = true },  # suppliescabinet, empty; x 38 keeps 16 px clear of door 3
-  { key = "jb", template = "junctionbox", x = -50, bottom = 102, mount = "wall" },  # powers the pump and the planters
+  { key = "jb", template = "junctionbox", x = -50, bottom = 102, mount = "wall", fixed = true },  # powers the pump and the planters; fixed, so no catalogue picks it up
   # upper right room
   { source = "farm1", id = 289, x = 156, bottom = 23, mount = "floor" },  # op_gardenplanter2
   { key = "seedshelf_right", source = "farm1", id = 87, x = 190, bottom = 124, mount = "wall" },  # opdeco_storageseedshelf

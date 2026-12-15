@@ -6,8 +6,10 @@ For each placement table in ``tools/layouts`` the generator reads the bare DLC
 module (a gzip-compressed ``.sub``) and the vanilla modules the furniture is
 copied from, appends the furniture after the bare module's own entities, and
 writes the furnished ``.sub``, the purchasable-module prefab XML and the
-English texts.  Every check in this file runs before anything is written, and
-``tests/verify_modules.py`` runs the same checks on the files on disk.
+English texts.  Every module check (``CHECKS``) runs before anything is
+written.  The filelist check (``check_filelist``) runs only in
+``tests/verify_modules.py``, which also reruns the module checks on the files
+on disk.
 """
 
 from __future__ import annotations
@@ -44,12 +46,13 @@ TEXT_TAG = "furnishedoutpostmodules.{key}.{part}"
 DETACHABLE = "detachable"
 CRLF = "\r\n"
 
-# Rule F: the only identifiers the placement tables may add.  Anything else
-# fails the build, so new furniture is a deliberate edit here.
+# The only identifiers the placement tables may add (check "allowed").
+# Anything else fails the build, so new furniture is a deliberate edit here.
 ALLOWED_IDENTIFIERS = frozenset(
     {
         # furniture
         "op_cafeteriachair",
+        "opdeco_chair1",
         "op_cafeteriabench",
         "op_smallcouch",
         "opdeco_smalltable",
@@ -121,7 +124,6 @@ ALLOWED_IDENTIFIERS = frozenset(
         "junctionbox",
         # empty storage for planting supplies (basin only, checked empty)
         "suppliescabinet",
-        "opdeco_chair1",
     }
     | {f"labelscaptureitletter{c}" for c in "abcdefghijklmnopqrstuvwxyz"}
 )
@@ -132,18 +134,12 @@ DENIED_PATTERN = re.compile(
     r"|separatist|bandit|pirate|husk|body|corpse|skeleton|blood|noose"
     r"|weapon(?!holder)|gun|ammo"
 )
-# Drinks that may be added (on tables or in a bottle holder), with the most
-# each may be worth at its vanilla base price.  Nothing else may sit inside
-# an added item.  None today: the vanilla beer bottles are worth 60 each,
-# more than a catalogue chair, so they count as free goods.
-DRINKS_ALLOWED: dict[str, int] = {}
-# Containers sold as storage that must be built empty (rule F exception).
+# Containers sold as storage that must be built empty (check "allowed").
 EMPTY_LOCKERS = frozenset({"suppliescabinet"})
 # Saved tag that vanilla items name as their preferred container (loot spawn).
 LOOT_TAG = "outpostsupplycab"
 PLANTING_SUPPLIES = ("fertilizer",)
 PLANTING_SUPPLY_TAG = "seed"
-WIRE_IDENTIFIERS = frozenset({"redwire", "bluewire", "orangewire", "greenwire", "wire"})
 POWER_NAMES = frozenset({"power", "power_in", "power_out"})
 
 # Geometry rules (pixels, y up).
@@ -520,6 +516,9 @@ def _package_files(game: Path, package: Path, kinds: Iterable[str]) -> list[Path
 
 
 def _prefab_elements(root: ET.Element) -> Iterable[ET.Element]:
+    if root.tag.lower() == "item" and root.get("identifier") is not None:
+        yield root  # a file holding a single item, such as ladder.xml
+        return
     for child in root:
         if child.tag.lower() == "override":
             yield from _prefab_elements(child)
@@ -527,13 +526,18 @@ def _prefab_elements(root: ET.Element) -> Iterable[ET.Element]:
             yield child
 
 
+def require_install(game: Path) -> None:
+    """Raise BuildError unless ``game`` is a Barotrauma install with Home & Harbor."""
+    if not (game / VANILLA_PACKAGE).is_file():
+        raise BuildError(f"{game} is not a Barotrauma install (Vanilla.xml missing)")
+    if not (game / DLC_DIR / "filelist.xml").is_file():
+        raise BuildError(f"Home & Harbor is not installed in {game}")
+
+
 def load_game(game: Path) -> GameData:
     """Read the item, structure, catalogue and module prefabs from the install."""
-    if not (game / VANILLA_PACKAGE).is_file():
-        raise BuildError("not a Barotrauma install (Vanilla.xml missing)")
+    require_install(game)
     dlc_list = DLC_DIR / "filelist.xml"
-    if not (game / dlc_list).is_file():
-        raise BuildError("Home & Harbor is not installed")
     raw: dict[str, ET.Element] = {}
     for package in (VANILLA_PACKAGE, dlc_list):
         for path in _package_files(game, package, ["Item"]):
@@ -651,9 +655,9 @@ class PieceSpec:
     dy: int | None = None
     x: int | None = None
     bottom: int | None = None
-    depth: str | None = None
     empty: bool = False
     drop_layer: bool = False
+    fixed: bool = False  # never gets the detachable tag, so no catalogue can pick it up
 
 
 @dataclass(frozen=True)
@@ -745,8 +749,55 @@ def _opt_int(table: Mapping[str, object], key: str, where: str) -> int | None:
     return value
 
 
+def _opt_bool(table: Mapping[str, object], key: str, where: str) -> bool:
+    value = table.get(key, False)
+    if not isinstance(value, bool):
+        raise BuildError(f"{where}: '{key}' must be true or false")
+    return value
+
+
+# The keys each level of a placement table may use; any other key is a typo.
+LAYOUT_KEYS = frozenset(
+    {
+        "key",
+        "display_name",
+        "description",
+        "bare_file",
+        "bare_prefab",
+        "output",
+        "sources",
+        "templates",
+        "pieces",
+        "wires",
+        "reroutes",
+        "exceptions",
+        "reserved",
+    }
+)
+PIECE_KEYS = frozenset(
+    {"key", "source", "id", "template", "mount", "dx", "dy", "x", "bottom"}
+    | {"empty", "drop_layer", "fixed"}
+)
+WIRE_KEYS = frozenset({"key", "template", "from", "to", "nodes"})
+WIRE_END_KEYS = frozenset({"connection", "entity", "piece"})
+REROUTE_KEYS = frozenset({"wire", "from", "to", "nodes"})
+EXCEPTION_KEYS = frozenset({"id", "reason"})
+RESERVED_KEYS = frozenset({"label", "rect", "ignore"})
+
+
+def _known_keys(table: Mapping[str, object], allowed: frozenset[str], where: str) -> None:
+    unknown = sorted(set(table) - allowed)
+    if unknown:
+        raise BuildError(f"{where}: unknown keys {unknown}")
+
+
 def parse_layout(data: Mapping[str, object], where: str) -> Layout:
-    """Return the layout described by a placement table."""
+    """Return the layout described by a placement table.
+
+    Raises BuildError for a missing or mistyped value and for any key a table
+    level does not know.
+    """
+    _known_keys(data, LAYOUT_KEYS, where)
     pieces: list[PieceSpec] = []
     raw_pieces = data.get("pieces", [])
     if not isinstance(raw_pieces, list):
@@ -755,10 +806,10 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
         if not isinstance(p, dict):
             raise BuildError(f"{where}: piece {n} is not a table")
         pw = f"{where} piece {n}"
+        _known_keys(p, PIECE_KEYS, pw)
         mount = str(_req(p, "mount", str, pw))
         if mount not in ("floor", "wall"):
             raise BuildError(f"{pw}: mount must be floor or wall")
-        depth = p.get("depth")
         piece = PieceSpec(
             key=str(p.get("key", f"p{n}")),
             mount=mount,
@@ -769,9 +820,9 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
             dy=_opt_int(p, "dy", pw),
             x=_opt_int(p, "x", pw),
             bottom=_opt_int(p, "bottom", pw),
-            depth=None if depth is None else str(depth),
-            empty=bool(p.get("empty", False)),
-            drop_layer=bool(p.get("drop_layer", False)),
+            empty=_opt_bool(p, "empty", pw),
+            drop_layer=_opt_bool(p, "drop_layer", pw),
+            fixed=_opt_bool(p, "fixed", pw),
         )
         if (piece.source is None) == (piece.template is None):
             raise BuildError(f"{pw}: give exactly one of source or template")
@@ -788,6 +839,7 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
     wires: list[WireSpec] = []
     for n, w in enumerate(_list(data, "wires", where)):
         ww = f"{where} wire {n}"
+        _known_keys(w, WIRE_KEYS, ww)
         wires.append(
             WireSpec(
                 key=str(w.get("key", f"w{n}")),
@@ -800,6 +852,7 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
     reroutes: list[RerouteSpec] = []
     for n, r in enumerate(_list(data, "reroutes", where)):
         rw = f"{where} reroute {n}"
+        _known_keys(r, REROUTE_KEYS, rw)
         reroute = RerouteSpec(
             wire_id=int(str(_req(r, "wire", int, rw))),
             old=_wire_end(r.get("from"), rw),
@@ -812,18 +865,21 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
     exceptions: dict[int, str] = {}
     for n, x in enumerate(_list(data, "exceptions", where)):
         xw = f"{where} exception {n}"
+        _known_keys(x, EXCEPTION_KEYS, xw)
         exceptions[int(str(_req(x, "id", int, xw)))] = str(_req(x, "reason", str, xw))
-    reserved = tuple(
-        ReservedArea(
-            str(_req(r, "label", str, where)),
-            Rect.parse(str(_req(r, "rect", str, where))),
-            {
-                int(str(_req(i, "id", int, where))): str(_req(i, "reason", str, where))
-                for i in _list(r, "ignore", where)
-            },
+    reserved: list[ReservedArea] = []
+    for n, r in enumerate(_list(data, "reserved", where)):
+        aw = f"{where} reserved {n}"
+        _known_keys(r, RESERVED_KEYS, aw)
+        ignore: dict[int, str] = {}
+        for i in _list(r, "ignore", aw):
+            _known_keys(i, EXCEPTION_KEYS, f"{aw} ignore")
+            ignore[int(str(_req(i, "id", int, aw)))] = str(_req(i, "reason", str, aw))
+        reserved.append(
+            ReservedArea(
+                str(_req(r, "label", str, aw)), Rect.parse(str(_req(r, "rect", str, aw))), ignore
+            )
         )
-        for r in _list(data, "reserved", where)
-    )
     sources = data.get("sources", {})
     templates = data.get("templates", {})
     if not isinstance(sources, dict) or not isinstance(templates, dict):
@@ -840,7 +896,7 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
         pieces=tuple(pieces),
         wires=tuple(wires),
         exceptions=exceptions,
-        reserved=reserved,
+        reserved=tuple(reserved),
         reroutes=tuple(reroutes),
     )
 
@@ -848,7 +904,16 @@ def parse_layout(data: Mapping[str, object], where: str) -> Layout:
 def _nodes(table: Mapping[str, object], where: str) -> tuple[tuple[float, float], ...]:
     nodes = _req(table, "nodes", list, where)
     assert isinstance(nodes, list)
-    return tuple((float(a), float(b)) for a, b in nodes)
+    out: list[tuple[float, float]] = []
+    for n, node in enumerate(nodes):
+        if (
+            not isinstance(node, list)
+            or len(node) != 2
+            or not all(isinstance(v, int | float) and not isinstance(v, bool) for v in node)
+        ):
+            raise BuildError(f"{where}: node {n} must be [x, y], not {node!r}")
+        out.append((float(node[0]), float(node[1])))
+    return tuple(out)
 
 
 def _list(data: Mapping[str, object], key: str, where: str) -> list[Mapping[str, object]]:
@@ -861,6 +926,7 @@ def _list(data: Mapping[str, object], key: str, where: str) -> list[Mapping[str,
 def _wire_end(value: object, where: str) -> WireEnd:
     if not isinstance(value, dict):
         raise BuildError(f"{where}: wire ends must be tables")
+    _known_keys(value, WIRE_END_KEYS, f"{where} end")
     end = WireEnd(
         connection=str(_req(value, "connection", str, where)),
         entity=_opt_int(value, "entity", where),
@@ -892,7 +958,6 @@ class AddedEntity:
     """An entity the generator appended, with the table entry it came from."""
 
     key: str
-    mount: str
     entity_id: int
     is_wire: bool
 
@@ -912,33 +977,44 @@ def _crlf(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\n", CRLF).strip()
 
 
-def _add_link(text: str, connection: str, wire_id: int, end: int) -> str:
-    """Return item text with a wire link added to the named connection."""
+def _add_link(text: str, connection: str, wire_id: int, end: int, where: str) -> str:
+    """Return item text with a wire link added to the named connection.
+
+    ``where`` names the layout, wire and item for error messages.  Raises
+    BuildError when the connection is missing or its element is not closed.
+    """
     pattern = re.compile(
         rf'( *)<(input|output) name="{re.escape(connection)}"(\s*/>|>)(.*?)(?:</\2>)?(?=\r?\n)',
         re.S,
     )
     m = pattern.search(text)
     if m is None:
-        raise BuildError(f"connection {connection} not found")
+        raise BuildError(f"{where}: connection {connection} not found")
     indent, kind, close = m.group(1), m.group(2), m.group(3)
     link = f'{indent}  <link w="{wire_id}" i="{end}" />'
     if close.strip() == "/>":
         new = f'{indent}<{kind} name="{connection}">{CRLF}{link}{CRLF}{indent}</{kind}>'
         return text[: m.start()] + new + text[m.end() :]
-    close_at = text.index(f"</{kind}>", m.end(3))
-    line_start = text.rindex(CRLF, 0, close_at)
+    try:
+        close_at = text.index(f"</{kind}>", m.end(3))
+        line_start = text.rindex(CRLF, 0, close_at)
+    except ValueError as err:
+        raise BuildError(f"{where}: connection {connection} is not closed on its own line") from err
     return text[:line_start] + CRLF + link + text[line_start:]
 
 
-def _remove_link(text: str, connection: str, wire_id: int) -> tuple[str, int]:
-    """Return item text without one wire link on the named connection, and that link's end."""
+def _remove_link(text: str, connection: str, wire_id: int, where: str) -> tuple[str, int]:
+    """Return item text without one wire link on the named connection, and that link's end.
+
+    ``where`` names the layout, wire and item for error messages.  Raises
+    BuildError when the connection has no link to the wire.
+    """
     m = re.search(rf'<(input|output) name="{re.escape(connection)}">(.*?)</\1>', text, re.S)
     if m is None:
-        raise BuildError(f"connection {connection} has no links")
+        raise BuildError(f"{where}: connection {connection} has no links")
     link = re.search(rf'\r\n *<link w="{wire_id}" i="(\d)" />', m.group(2))
     if link is None:
-        raise BuildError(f"connection {connection} has no link to wire {wire_id}")
+        raise BuildError(f"{where}: connection {connection} has no link to wire {wire_id}")
     start, end = m.start(2) + link.start(), m.start(2) + link.end()
     return text[:start] + text[end:], int(link.group(1))
 
@@ -988,8 +1064,9 @@ def furnish(
         for end_no, end in enumerate((w.start, w.end)):
             if end.piece is not None:
                 if end.piece not in texts:
-                    raise BuildError(f"{layout.key}: wire {w.key} names unknown piece")
-                texts[end.piece] = _add_link(texts[end.piece], end.connection, wid, end_no)
+                    raise BuildError(f"{layout.key}: wire {w.key} names unknown piece {end.piece}")
+                where = f"{layout.key}: wire {w.key} at piece {end.piece}"
+                texts[end.piece] = _add_link(texts[end.piece], end.connection, wid, end_no, where)
             else:
                 assert end.entity is not None
                 if end.entity not in layout.exceptions:
@@ -1002,7 +1079,8 @@ def furnish(
                     if end.entity not in bare_by_id:
                         raise BuildError(f"{layout.key}: no bare entity {end.entity}")
                     current = bare_by_id[end.entity].text
-                bare_texts[end.entity] = _add_link(current, end.connection, wid, end_no)
+                where = f"{layout.key}: wire {w.key} at bare entity {end.entity}"
+                bare_texts[end.entity] = _add_link(current, end.connection, wid, end_no, where)
     for r in layout.reroutes:
         assert r.old.entity is not None and r.new.piece is not None
         where = f"{layout.key}: reroute of wire {r.wire_id}"
@@ -1015,8 +1093,16 @@ def furnish(
         if r.new.piece not in texts:
             raise BuildError(f"{where}: unknown piece {r.new.piece}")
         current = bare_texts.get(r.old.entity, bare_by_id[r.old.entity].text)
-        bare_texts[r.old.entity], end_no = _remove_link(current, r.old.connection, r.wire_id)
-        texts[r.new.piece] = _add_link(texts[r.new.piece], r.new.connection, r.wire_id, end_no)
+        bare_texts[r.old.entity], end_no = _remove_link(
+            current, r.old.connection, r.wire_id, f"{where} at bare entity {r.old.entity}"
+        )
+        texts[r.new.piece] = _add_link(
+            texts[r.new.piece],
+            r.new.connection,
+            r.wire_id,
+            end_no,
+            f"{where} at piece {r.new.piece}",
+        )
         bare_texts[r.wire_id] = _set_nodes(bare_texts.get(r.wire_id, wire.text), r.nodes, where)
     unused = set(layout.exceptions) - set(bare_texts)
     if unused:
@@ -1031,12 +1117,17 @@ def furnish(
             pos = e.end
     last = bare.entities[-1].end
     out.append(bare.text[pos:last])
-    for text in [texts[p.key] for p in layout.pieces] + wire_texts:
-        ET.fromstring(text)
+    keyed = [(f"piece {p.key}", texts[p.key]) for p in layout.pieces]
+    keyed += [(f"wire {w.key}", t) for w, t in zip(layout.wires, wire_texts, strict=True)]
+    for what, text in keyed:
+        try:
+            ET.fromstring(text)
+        except ET.ParseError as err:
+            raise BuildError(f"{layout.key}: {what} is not well-formed XML: {err}") from err
         out.append(CRLF + "  " + text)
     out.append(bare.text[last:])
-    added = tuple(AddedEntity(p.key, p.mount, piece_ids[p.key], False) for p in layout.pieces)
-    added += tuple(AddedEntity(w.key, "wire", wire_ids[w.key], True) for w in layout.wires)
+    added = tuple(AddedEntity(p.key, piece_ids[p.key], False) for p in layout.pieces)
+    added += tuple(AddedEntity(w.key, wire_ids[w.key], True) for w in layout.wires)
     built_text = "".join(out)
     price, lines = module_price(layout, parse_sub(built_text), game)
     return BuiltModule(layout, built_text, added, price, lines)
@@ -1081,15 +1172,15 @@ def _piece_text(
         rect = Rect(p.x, p.bottom + rect.h, rect.w, rect.h)
     head = set_attr(head, "ID", str(new_id))
     head = set_attr(head, "rect", rect.text())
-    if p.depth is not None:
-        head = set_attr(head, "SpriteDepth", p.depth)
     ident = attrs.get("identifier", "").lower()
-    if text.startswith("<Item ") and ident in game.catalog:
+    if text.startswith("<Item ") and (ident in game.catalog or p.fixed):
         tags = [t for t in attrs.get("Tags", "").split(",") if t]
         if "Tags" not in attrs:
             raise BuildError(f"{where}: item has no Tags attribute")
-        kept = [t for t in tags if t != LOOT_TAG]
-        if DETACHABLE not in kept:
+        # A fixed piece drops the tag, so no catalogue can pick it up.
+        drop = {LOOT_TAG, DETACHABLE} if p.fixed else {LOOT_TAG}
+        kept = [t for t in tags if t.strip().lower() not in drop]
+        if not p.fixed and DETACHABLE not in (t.strip().lower() for t in kept):
             kept.append(DETACHABLE)
         if kept != tags:
             head = set_attr(head, "Tags", ",".join(kept))
@@ -1122,11 +1213,11 @@ def _piece_text(
 def module_price(
     layout: Layout, doc: SubDoc, game: GameData
 ) -> tuple[int, tuple[tuple[str, int, int], ...]]:
-    """Return the furnished price and its lines ``(identifier, count, each)``."""
-    bare_entry = game.module_prefabs.get(layout.bare_prefab)
-    if bare_entry is None:
-        raise BuildError(f"no bare prefab {layout.bare_prefab}")
-    bare_price = int(bare_entry.get("price", "0"))
+    """Return the furnished price and its lines ``(identifier, count, each)``.
+
+    Raises BuildError when the bare prefab is missing or has no price.
+    """
+    bare_price = bare_module_price(layout, game)
     counts: Counter[str] = Counter()
     first_new = _first_new_index(layout, doc)
     for e in doc.entities[first_new:]:
@@ -1134,6 +1225,17 @@ def module_price(
             counts[e.ident] += 1
     lines = tuple((i, n, game.catalog_price(i)) for i, n in sorted(counts.items()))
     return bare_price + sum(n * each for _, n, each in lines), lines
+
+
+def bare_module_price(layout: Layout, game: GameData) -> int:
+    """Return the bare prefab's price, failing if the prefab or its price is missing."""
+    bare_entry = game.module_prefabs.get(layout.bare_prefab)
+    if bare_entry is None:
+        raise BuildError(f"no bare prefab {layout.bare_prefab}")
+    price = bare_entry.get("price")
+    if price is None or not re.fullmatch(r"\s*[0-9]+\s*", price):
+        raise BuildError(f"bare prefab {layout.bare_prefab} has no price")
+    return int(price)
 
 
 def _first_new_index(layout: Layout, doc: SubDoc) -> int:
@@ -1218,7 +1320,7 @@ class ModuleContext:
 
 
 def check_root(ctx: ModuleContext) -> list[str]:
-    """Rule B: the root tag, with the bare module's name, is unchanged."""
+    """The root tag, with the bare module's name, is unchanged."""
     if ctx.furnished.root_tag != ctx.bare.root_tag:
         return [f"root <Submarine> differs from the bare module ({ctx.furnished.name!r})"]
     if not ctx.bare.name:
@@ -1227,7 +1329,7 @@ def check_root(ctx: ModuleContext) -> list[str]:
 
 
 def check_bare_kept(ctx: ModuleContext) -> list[str]:
-    """Rule C: bare entities stay, in order, unchanged unless listed, and bounds hold."""
+    """Bare entities stay, in order, unchanged unless listed, and bounds hold."""
     errors: list[str] = []
     bare, furn = ctx.bare.entities, ctx.furnished.entities
     rerouted = {r.wire_id for r in ctx.layout.reroutes}
@@ -1270,7 +1372,7 @@ def check_bare_kept(ctx: ModuleContext) -> list[str]:
 
 
 def check_ids(ctx: ModuleContext) -> list[str]:
-    """Rule E: IDs are unique and every added ID is above the bare maximum."""
+    """IDs are unique and every added ID is above the bare maximum."""
     errors: list[str] = []
     ids = [e.id for e in ctx.furnished.entities if e.id is not None]
     dupes = sorted(i for i, n in Counter(ids).items() if n > 1)
@@ -1289,18 +1391,25 @@ def check_ids(ctx: ModuleContext) -> list[str]:
 
 
 def check_detachable(ctx: ModuleContext) -> list[str]:
-    """Rule E: every added catalogue item carries the detachable tag."""
+    """Every added catalogue item carries the detachable tag, and no fixed piece does."""
     errors = []
-    for e in ctx.added:
-        if e.kind == "Item" and e.ident in ctx.game.catalog:
-            tags = [t.lower() for t in e.attrs.get("Tags", "").split(",")]
-            if DETACHABLE not in tags:
-                errors.append(f"{e.ident} {e.id} is a catalogue item without '{DETACHABLE}'")
+    fixed = [p.fixed for p in ctx.layout.pieces] + [False] * len(ctx.layout.wires)
+    for e, is_fixed in zip(ctx.added, fixed, strict=False):
+        tags = [t.strip().lower() for t in e.attrs.get("Tags", "").split(",")]
+        if is_fixed and DETACHABLE in tags:
+            errors.append(f"{e.ident} {e.id} is fixed but carries '{DETACHABLE}'")
+        elif (
+            not is_fixed
+            and e.kind == "Item"
+            and e.ident in ctx.game.catalog
+            and DETACHABLE not in tags
+        ):
+            errors.append(f"{e.ident} {e.id} is a catalogue item without '{DETACHABLE}'")
     return errors
 
 
 def check_allowed(ctx: ModuleContext) -> list[str]:
-    """Rule F: only allow-listed, non-loot pieces, empty containers, clean planters."""
+    """Only allow-listed, non-loot pieces, empty containers, clean planters."""
     errors = []
     contained_ids: dict[int, int] = {}
     for e in ctx.added:
@@ -1309,21 +1418,15 @@ def check_allowed(ctx: ModuleContext) -> list[str]:
                 contained_ids[int(i)] = e.id or 0
     for e in ctx.added:
         ident = e.ident
-        allowed = ident in ALLOWED_IDENTIFIERS or ident in DRINKS_ALLOWED
-        if not allowed or DENIED_PATTERN.search(ident):
+        if ident not in ALLOWED_IDENTIFIERS or DENIED_PATTERN.search(ident):
             errors.append(f"{ident} {e.id} is not on the allow-list")
-        if ident in DRINKS_ALLOWED:
-            price = ctx.game.items.get(ident)
-            limit = DRINKS_ALLOWED[ident]
-            if price is None or price.base_price is None or price.base_price > limit:
-                errors.append(f"{ident} is worth more than {limit}")
-        if e.id in contained_ids and ident not in DRINKS_ALLOWED:
+        if e.id in contained_ids:  # nothing may sit inside an added item
             errors.append(f"{ident} {e.id} sits inside item {contained_ids[e.id]}")
         if ident in EMPTY_LOCKERS:
             errors += _locker_errors(ctx, e, contained_ids)
         if 'AutoFill="True"' in e.text:
             errors.append(f"{ident} {e.id} fills itself with loot")
-        if LOOT_TAG in e.attrs.get("Tags", "").split(","):
+        if LOOT_TAG in (t.strip().lower() for t in e.attrs.get("Tags", "").split(",")):
             errors.append(f"{ident} {e.id} carries the loot tag {LOOT_TAG}")
         if any(k.lower() == "layer" for k in e.attrs):
             errors.append(f"{ident} {e.id} belongs to a layer the module may hide")
@@ -1374,7 +1477,7 @@ def _supports(ctx: ModuleContext) -> list[Rect]:
 
 
 def check_floor(ctx: ModuleContext) -> list[str]:
-    """Rule H: each added floor piece stands on a floor or on another piece."""
+    """Each added floor piece stands on a floor or on another piece."""
     errors = []
     base = _supports(ctx)
     floor_pieces = [e.rect for e, mount in ctx.specs() if mount == "floor" and e.rect]
@@ -1464,7 +1567,7 @@ def blocked_by(b: Blocker, r: Rect, solid: bool) -> bool:
 
 
 def check_clearance(ctx: ModuleContext) -> list[str]:
-    """Rule H: no piece blocks a door, hatch, stairs or ladder, or leaves the hulls."""
+    """No piece blocks a door, hatch, stairs or ladder, or leaves the hulls."""
     errors = []
     hulls = [e.rect for e in ctx.furnished.entities if e.kind == "Hull" and e.rect]
     bl = blockers(ctx.furnished, ctx.game)
@@ -1520,7 +1623,7 @@ def _pins(e: Entity) -> dict[str, int]:
 
 
 def check_hallway_pins(ctx: ModuleContext) -> list[str]:
-    """Rule B: a box linked to a door or gap keeps the free pins the game wires hallways to."""
+    """A box linked to a door or gap keeps the free pins the game wires hallways to."""
     errors = []
     furnished = ctx.furnished.by_id()
     for box in _door_linked(ctx.bare):
@@ -1546,11 +1649,13 @@ def _room_of(r: Rect, hulls: Sequence[Entity]) -> int:
 
 
 def furnished_hulls(doc: SubDoc, game: GameData, required: Sequence[str]) -> list[int]:
-    """Return the hulls holding every required identifier or tag, as FurnishedHullResource counts.
+    """Return the hulls holding every required identifier or tag, like FurnishedHullResource.
 
     Wet rooms and hulls marked AvoidStaying do not count.  An item belongs to
     the hull its centre is in, and matches by identifier, by its saved tags or by
-    its prefab's tags (Item.HasTag).
+    its prefab's tags (Item.HasTag).  Only ``requireditems`` is modelled: the
+    game also skips airlocks (derived at run time, not saved), and its
+    ``excludeditems``, ``countitems`` and min/max counts are left out.
     """
     need = Counter(r.lower() for r in required)
     out = []
@@ -1583,7 +1688,7 @@ def furnished_hulls(doc: SubDoc, game: GameData, required: Sequence[str]) -> lis
 
 
 def check_posters(ctx: ModuleContext) -> list[str]:
-    """Rule G: no poster type more than twice, never two the same in a room."""
+    """No poster type more than twice, never two the same in a room."""
     errors = []
     hulls = [e for e in ctx.furnished.entities if e.kind == "Hull"]
     posters = [e for e in ctx.furnished.entities if "poster" in e.ident and e.rect]
@@ -1598,7 +1703,7 @@ def check_posters(ctx: ModuleContext) -> list[str]:
 
 
 def check_wires(ctx: ModuleContext) -> list[str]:
-    """Rule H: wire ends, pin limits and power direction."""
+    """Wire ends, pin limits and power direction."""
     errors: list[str] = []
     items = {e.id: e for e in ctx.furnished.entities if e.kind == "Item" and e.id}
     wires = {i for i, e in items.items() if e.is_wire()}
@@ -1640,7 +1745,8 @@ def check_wires(ctx: ModuleContext) -> list[str]:
             errors.append(f"wire {wire.id} joins non-power connections {sorted(names)}")
         outputs = [(e, o) for e, _, o, _ in found if o]
         inputs = [e for e, _, o, _ in found if not o]
-        boxes = [e for e, _ in outputs if "junctionbox" in ctx.game.items[e.ident].tags]
+        prefabs = [ctx.game.items.get(e.ident) for e, _ in outputs]
+        boxes = [p for p in prefabs if p is not None and "junctionbox" in p.tags]
         if not (len(outputs) == 1 and len(inputs) == 1) and len(boxes) < 2:
             errors.append(f"wire {wire.id} does not run from a power output to an input")
         nodes = re.search(r'nodes="([^"]*)"', wire.text)
@@ -1662,7 +1768,7 @@ def check_wires(ctx: ModuleContext) -> list[str]:
 
 
 def check_prefab(ctx: ModuleContext) -> list[str]:
-    """Rule D: the prefab entry copies the bare entry and has the right price."""
+    """The prefab entry copies the bare entry and has the right price."""
     lay = ctx.layout
     entries = [el for el in ctx.prefab_root if el.get("identifier") == lay.identifier]
     if len(entries) != 1:
@@ -1719,10 +1825,18 @@ def run_checks(ctx: ModuleContext) -> list[str]:
 DLC_DEPENDENCY = {"SteamAppIds": "3714450", "isoptional": "False", "order": "Above"}
 
 
-def check_filelist(text: str, layouts: Sequence[Layout]) -> list[str]:
-    """Rule B: the DLC is required, and only the prefab list and texts are registered."""
+def check_filelist(text: str, layouts: Sequence[Layout], game_version: str) -> list[str]:
+    """Return what is wrong with the mod's ``filelist.xml`` text.
+
+    The DLC must be required, only the prefab list and texts registered, and
+    ``gameversion`` must equal ``game_version``, the installed DLC's.
+    """
     errors = []
     root = ET.fromstring(text)
+    if root.get("gameversion") != game_version:
+        errors.append(
+            f"filelist gameversion is {root.get('gameversion')!r}, the install is {game_version!r}"
+        )
     dependency = next((c for c in root if c.tag == "Dependency"), None)
     if dependency is None or any(dependency.get(k) != v for k, v in DLC_DEPENDENCY.items()):
         errors.append("filelist must require Home & Harbor and load above it")
@@ -1788,7 +1902,7 @@ def build(game_dir: Path, layouts: Sequence[Layout], game: GameData | None = Non
 
 def describe(module: BuiltModule, game: GameData) -> list[str]:
     """Return report lines: piece count, price and its breakdown."""
-    bare_price = int(game.module_prefabs[module.layout.bare_prefab].get("price", "0"))
+    bare_price = bare_module_price(module.layout, game)
     pieces = sum(1 for a in module.added if not a.is_wire)
     lines = [
         f"{module.layout.key}: {pieces} pieces, {len(module.added) - pieces} wires, "

@@ -6,7 +6,7 @@
 # table with a planter, two posters) from the nightclub, bathhouse and farming
 # modules.  The small couch carries the chair tag and the dining table the
 # table tag; the vanilla opdeco_SmallTable is a structure and would not count.
-# Left out under rule F or because they are not furniture: the diving suit
+# Left out as free loot or because they are not furniture: the diving suit
 # locker, suit, oxygen tanks and shelf, extinguisher and bracket, storefront
 # workstation, vending machine, text display, wired lights, Separatist
 # graffiti, poster, debris and body, the bandit prop, the husk poster, the
@@ -14,7 +14,7 @@
 # fake ladder and the roll-up door decoration.
 key = "crew03"
 display_name = "Furnished Crew Module"
-description = "The crew module with bunk beds, a lounge, a bench, a crate, posters and signs already in place. Built furniture can be picked up with the decoration catalogue."
+description = "The crew module with bunk beds, a lounge, a bench, a crate, posters and signs already in place. Furniture sold in the catalogues can be picked up again."
 bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyCrew_03.sub"
 bare_prefab = "crewmodule03"
 output = "Furnished_Crew.sub"

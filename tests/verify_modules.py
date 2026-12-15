@@ -2,11 +2,13 @@
 
 usage: verify_modules.py --game <Barotrauma install folder> [--mod <mod folder>]
 
-The rebuild must match the committed files byte for byte, and every check in
-``tools/build_modules.py`` must pass on the committed files: root name and
-filelist (B), bare entities and bounds (C), prefab entries and prices (D),
-detachable tags and IDs (E), the allow-list (F), floors, clearances, hulls,
-reserved floor, posters and wiring (H).  Exits 1 on any failure.
+The rebuild must match the committed files (the ``.sub`` files by their
+decompressed content, since gzip output differs between zlib builds, and the
+rest byte for byte).  ``check_filelist`` must pass on the committed
+``filelist.xml``, and every module check in ``build_modules.CHECKS`` (root,
+bare_kept, ids, detachable, allowed, floor, clearance, posters, wires,
+hallway_pins, prefab) must pass on the committed files.  Exits 1 on any
+failure.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import gzip
 import logging
 import sys
 import xml.etree.ElementTree as ET
+import zlib
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -24,6 +27,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import build_modules as bm  # noqa: E402
 
 logger = logging.getLogger(__name__)
+
+
+def same_content(rel: Path, on_disk: bytes, built: bytes) -> bool:
+    """Return True if a committed file matches the fresh build.
+
+    ``.sub`` files compare decompressed, because gzip output depends on the
+    zlib build; other files compare byte for byte.  A ``.sub`` that is not
+    valid gzip differs.
+    """
+    if rel.suffix != ".sub":
+        return on_disk == built
+    try:
+        return gzip.decompress(on_disk) == gzip.decompress(built)
+    except (OSError, EOFError, zlib.error):
+        return False
 
 
 def verify(game_dir: Path, mod_dir: Path) -> list[str]:
@@ -39,14 +57,15 @@ def verify(game_dir: Path, mod_dir: Path) -> list[str]:
         path = mod_dir / rel
         if not path.is_file():
             errors.append(f"{rel.as_posix()} is missing")
-        elif path.read_bytes() != data:
+        elif not same_content(rel, path.read_bytes(), data):
             errors.append(f"{rel.as_posix()} differs from a fresh build")
     filelist = mod_dir / bm.FILELIST
     if not filelist.is_file():
         errors.append("filelist.xml is missing")
     else:
         errors += [
-            f"filelist: {e}" for e in bm.check_filelist(filelist.read_text("utf-8"), layouts)
+            f"filelist: {e}"
+            for e in bm.check_filelist(filelist.read_text("utf-8"), layouts, game.game_version)
         ]
     if errors:
         return errors
