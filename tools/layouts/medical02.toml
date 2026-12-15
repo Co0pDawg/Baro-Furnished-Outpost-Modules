@@ -1,0 +1,61 @@
+# Placement table: furnished medical module 02.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/MedicalModule_02.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyMedical_02, then tuned: the curtain
+# rail and X-ray screen hang on the wall over the bed rather than standing on it;
+# surgical lights from the vanilla MedicalModule_01 hang over the bed; the crate 209,
+# which stood in front of the bench, moves right of it; device hardpoint 216 stays
+# clear.  The bare module has the doctor's workstation already; the twin has no
+# other catalogue workstation.
+# Left out:
+#   not allowed:
+#     banditprop24 [211]
+#     banditprop4 [183]
+#     banditprop7 [215]
+#     labelsarroverticalb [206, 207]
+#     labelsarrowhorizontala [199, 205]
+#     ladder [167]
+#     lightfluorescentl01 [166]
+#     medicalfabricator [130]
+#     memorycomponent [168]
+#     op_jobgraffiti.png [204]
+#     op_sepbody [184]
+#     op_sepdebris2 [213, 214]
+#     op_vendingmachine2 [133]
+#     opdeco_construction_sign [210]
+#     piratedecal3 [182]
+#     rustitemdecal2 [212]
+#     rustwalldecal2 [208]
+#     smallhorizontalback [253, 254]
+#     smallpump [170]
+#     ventconnectora4 [192]
+#     ventconnectora6 [198]
+#     ventlargepipebenda1 [193, 196]
+#     ventpipea2 [194]
+#     ventpipea290deg [195, 197]
+#     waterdetector [169]
+#   decowire3 173: blocks door 119
+key = "medical02"
+display_name = "Furnished Medical Module 2"
+description = "The medical module with a hospital bed, curtain, surgical lights and X-ray screen in the ward, a medical cabinet (empty), a waiting bench, a trash can, a crate, an ER sign, flyers, a calendar and neon lights already in place. Furniture sold in the catalogues can be picked up again."
+summary = "a hospital bed with curtain, surgical lights and X-ray screen, an empty medical cabinet, a waiting bench, a trash can, a crate, an ER sign, flyers, a calendar and neon lights"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyMedical_02.sub"
+bare_prefab = "medicalmodule02"
+output = "Furnished_Medical_02.sub"
+
+sources = { src = "Content/Map/Outposts/MedicalModule_02.sub", med1 = "Content/Map/Outposts/MedicalModule_01.sub" }
+
+pieces = [
+  { source = "src", id = 86, dx = 0, dy = 0, mount = "floor" },  # opdeco_hospitalbed
+  { source = "src", id = 128, dx = 0, dy = 0, mount = "floor" },  # opdeco_medbench
+  { source = "src", id = 134, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+  { source = "src", id = 135, dx = 0, dy = 0, mount = "floor", empty = true },  # medcabinet
+  { source = "src", id = 136, dx = 0, dy = 0, mount = "wall" },  # opdeco_medcurtain2
+  { source = "src", id = 137, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 162, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrcalendar
+  { source = "src", id = 163, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrflyers
+  { source = "src", id = 165, dx = 0, dy = 0, mount = "wall" },  # ersign
+  { source = "src", id = 176, dx = 0, dy = 0, mount = "wall" },  # opdeco_xrayscreen3
+  { source = "src", id = 177, dx = 0, dy = 0, mount = "wall" },  # neonlightwire3
+  { source = "src", id = 209, x = -90, bottom = -266, mount = "floor", drop_layer = true },  # opdeco_box5, from in front of the bench
+  { key = "surgicallights", source = "med1", id = 107, x = -430, bottom = 120, mount = "wall" },  # opdeco_surgicallights, over the bed
+]

@@ -1,0 +1,83 @@
+# Placement table: furnished medical module 03.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/MedicalModule_G1.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyMedical_03, then tuned: the bare
+# module has a floor hatch (149) where the twin's ward bed stands, so the bed moves
+# to the lower middle room, left of device hardpoint 245 and partly in front of the
+# bare painted door 162 (the gap between them is narrower than the bed), with its
+# curtain rail and surgical lights hung over it; the shop in the lower left room keeps one store shelf
+# and gets a counter (the desk, the chair, the store sign and the medical icon, which
+# stood behind or in front of the shelves); its medium shelves and towel rack move
+# to free floor upstairs; the plaque, which blocked door 98, hangs over the bench;
+# the medical cabinet and the crates on it move out of wall 87.
+# The bare module has the doctor's workstation already; the twin has no other
+# catalogue workstation.
+# Left out:
+#   not allowed:
+#     banditprop4 [256]
+#     banditprop5 [255, 262]
+#     banditprop7 [254]
+#     label [191]
+#     labelsarroverticalb [249, 250, 251]
+#     labelsarrowhorizontala [248]
+#     medicalfabricator [164]
+#     memorycomponent [209]
+#     op_clowncurtain1 [291]
+#     op_huskposter1 [198]
+#     op_huskposter3 [197]
+#     op_sepbody [258]
+#     op_sepdebris2 [253]
+#     op_sepposter3 [257]
+#     opdeco_door [171, 190]
+#     opdeco_storagedoor [110, 111, 112, 113]
+#     rustitemdecal2 [239]
+#     rustwalldecal2 [192, 292]
+#     smallpump [211]
+#     sshellagromitb [117, 118]
+#     textdisplay [158]
+#     waterdetector [210]
+#   decowire11 195: blocks door 149
+#   finadeco10 170: the bare finadeco10 142 hangs in the same place
+#   labelsletterc 193, labelsletterw 194: name the twin's washroom door 190, which
+#     the bare module lacks
+#   decowire9 196: the bed takes its floor
+#   shop_shelf4 109, opdeco_computer 88: no free floor in the shop beside the counter
+key = "medical03"
+display_name = "Furnished Medical Module 3"
+description = "The medical module with a hospital bed, curtain and surgical lights, a medical cabinet (empty), a waiting bench, a shop with a store shelf, a counter desk and chair and a medical store sign, medium shelves, a towel rack, a trash can, an ER sign, flyers, a calendar and a plaque already in place. Furniture sold in the catalogues can be picked up again."
+summary = "a hospital bed with curtain and surgical lights, an empty medical cabinet, a waiting bench, a shop with a store shelf, counter and sign, medium shelves, a towel rack, a trash can, an ER sign, flyers, a calendar and a plaque"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyMedical_03.sub"
+bare_prefab = "medicalmodule03"
+output = "Furnished_Medical_03.sub"
+
+sources = { src = "Content/Map/Outposts/MedicalModule_G1.sub" }
+
+pieces = [
+  # lower middle room: the ward bed, off floor hatch 149
+  { source = "src", id = 76, x = 144, bottom = -249, mount = "floor" },  # opdeco_hospitalbed
+  { source = "src", id = 64, x = 140, bottom = -56, mount = "wall" },  # opdeco_medcurtain2, over the bed
+  { source = "src", id = 63, x = 180, bottom = -105, mount = "wall" },  # opdeco_surgicallights, over the bed
+  { source = "src", id = 156, dx = 0, dy = 0, mount = "wall" },  # labelsiconmedical
+  { source = "src", id = 261, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrflyers
+  # upper middle room: the doctor's room
+  { source = "src", id = 77, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1, at the doctor's workstation
+  { source = "src", id = 79, dx = -2, dy = 0, mount = "floor", empty = true },  # medcabinet, out of wall 87
+  { source = "src", id = 225, dx = -20, dy = 0, mount = "floor" },  # opdeco_boxes2, on the cabinet, out of wall 87
+  { source = "src", id = 240, dx = 0, dy = 0, mount = "wall" },  # opdeco_hrcalendar
+  { source = "src", id = 86, x = -50, bottom = 8, mount = "floor" },  # opdeco_shelfmedium, from behind a store shelf
+  { source = "src", id = 116, x = 38, bottom = 8, mount = "floor" },  # opdeco_towelrack, from behind a store shelf
+  # upper left room: the waiting room
+  { source = "src", id = 165, dx = 0, dy = 0, mount = "floor" },  # opdeco_medbench
+  { source = "src", id = 85, x = -870, bottom = 8, mount = "floor" },  # opdeco_shelfmedium, from behind a store shelf
+  { source = "src", id = 157, x = -700, bottom = 150, mount = "wall" },  # op_plaque.png, off door 98, over the bench
+  { source = "src", id = 155, dx = 0, dy = 0, mount = "wall" },  # ersign
+  { source = "src", id = 259, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitnumber5
+  { source = "src", id = 260, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitnumber0
+  # lower left room: the shop
+  { source = "src", id = 108, dx = 0, dy = 0, mount = "floor" },  # shop_shelf4
+  { source = "src", id = 106, x = -720, bottom = -249, mount = "floor" },  # opdeco_desk, the counter
+  { source = "src", id = 89, x = -628, bottom = -249, mount = "floor" },  # opdeco_chair1, behind the counter
+  { source = "src", id = 107, x = -720, bottom = -120, mount = "wall" },  # op_medicalstoresign, above the counter
+  { source = "src", id = 115, x = -532, bottom = -120, mount = "wall" },  # labelsiconmedical
+  # upper right room
+  { source = "src", id = 166, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+]

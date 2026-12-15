@@ -52,6 +52,30 @@
     <ResourceCost item="constructionmaterials" amount="1" />
     <RequiredResearch identifier="dwellerfacilities" />
   </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_engineeringmodule01" name="furnishedoutpostmodules.engineering01.name" description="furnishedoutpostmodules.engineering01.description" category="engineering" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Engineering_01.sub" price="892">
+    <ResourceCost item="constructionmaterials" amount="2" />
+    <RequiredResearch identifier="engineering" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_engineeringmodule02" name="furnishedoutpostmodules.engineering02.name" description="furnishedoutpostmodules.engineering02.description" category="engineering" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Engineering_02.sub" price="814">
+    <ResourceCost item="constructionmaterials" amount="2" />
+    <RequiredResearch identifier="engineering" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_engineeringmodule03" name="furnishedoutpostmodules.engineering03.name" description="furnishedoutpostmodules.engineering03.description" category="engineering" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Engineering_03.sub" price="854">
+    <ResourceCost item="constructionmaterials" amount="2" />
+    <RequiredResearch identifier="engineering" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_engineeringmodule04" name="furnishedoutpostmodules.engineering04.name" description="furnishedoutpostmodules.engineering04.description" category="engineering" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Engineering_04.sub" price="892">
+    <ResourceCost item="constructionmaterials" amount="2" />
+    <RequiredResearch identifier="engineering" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_engineeringmodule05" name="furnishedoutpostmodules.engineering05.name" description="furnishedoutpostmodules.engineering05.description" category="engineering" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Engineering_05.sub" price="796">
+    <ResourceCost item="constructionmaterials" amount="2" />
+    <RequiredResearch identifier="engineering" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_engineeringmodule06" name="furnishedoutpostmodules.engineering06.name" description="furnishedoutpostmodules.engineering06.description" category="engineering" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Engineering_06.sub" price="834">
+    <ResourceCost item="constructionmaterials" amount="2" />
+    <RequiredResearch identifier="engineering" />
+  </PurchasableOutpostModule>
   <PurchasableOutpostModule identifier="furnished_farmingmodule01" name="furnishedoutpostmodules.farming01.name" description="furnishedoutpostmodules.farming01.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Farming01.sub" price="3382">
     <ResourceCost item="constructionmaterials" amount="1" />
     <RequiredResearch identifier="basicfarming" />
@@ -67,6 +91,22 @@
   <PurchasableOutpostModule identifier="furnished_farmingmodule04" name="furnishedoutpostmodules.farming04.name" description="furnishedoutpostmodules.farming04.description" category="farming" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Farming04.sub" price="3264">
     <ResourceCost item="constructionmaterials" amount="1" />
     <RequiredResearch identifier="basicfarming" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_medicalmodule01" name="furnishedoutpostmodules.medical01.name" description="furnishedoutpostmodules.medical01.description" category="medical" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Medical_01.sub" price="1186">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="sterilefacilities" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_medicalmodule02" name="furnishedoutpostmodules.medical02.name" description="furnishedoutpostmodules.medical02.description" category="medical" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Medical_02.sub" price="1186">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="sterilefacilities" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_medicalmodule03" name="furnishedoutpostmodules.medical03.name" description="furnishedoutpostmodules.medical03.description" category="medical" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Medical_03.sub" price="1322">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="sterilefacilities" />
+  </PurchasableOutpostModule>
+  <PurchasableOutpostModule identifier="furnished_medicalmodule04" name="furnishedoutpostmodules.medical04.name" description="furnishedoutpostmodules.medical04.description" category="medical" TimeStepsToBuild="1" MaxCountPerCategory="1" modulefile="%ModDir%/Map/Furnished_Medical_04.sub" price="1186">
+    <ResourceCost item="constructionmaterials" amount="1" />
+    <RequiredResearch identifier="sterilefacilities" />
   </PurchasableOutpostModule>
   <PurchasableOutpostModule identifier="furnished_nightclubmodule" name="furnishedoutpostmodules.nightclub.name" description="furnishedoutpostmodules.nightclub.description" category="misc" TimeStepsToBuild="1" modulefile="%ModDir%/Map/Furnished_Nightclub.sub" price="1574">
     <ResourceCost item="constructionmaterials" amount="3" />

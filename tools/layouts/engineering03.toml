@@ -1,0 +1,106 @@
+# Placement table: furnished engineering module 03.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/Engineering_G1.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyEngineering_03, then tuned: the device
+# hardpoints (49, 53, 54) and the reactor hardpoint stay clear; the medium steel
+# cabinet moves out of wall 67 to the free floor left of hardpoint 53 upstairs; the
+# crates move from under the stairs to the floor right of the stairs, with the crates
+# 208 from hardpoint 53 on top; the neon wire 234 is hung on the wall, not stood on
+# the chair; a desk and a medium shelf from other vanilla modules furnish the upper
+# left room.
+# Catalogue workstations in the source (the bare module has neither):
+#   mechanicsworkstation 304 at "77,-80,208,168": the bare module has device hardpoint
+#     54 there, so it is reserved on the upper left floor at "-740,176,208,168"
+#   electriciansworkstation 305 at "303,-80,208,168": reserved 44 right, off the bare
+#     pump 242, at "347,-80,208,168"
+# Left out:
+#   not allowed:
+#     banditprop10 [164, 165, 166]
+#     banditprop7 [264]
+#     banditprop9 [162]
+#     decobarrier2 [209]
+#     deconstructor [54]
+#     divingsuit [213]
+#     divingsuitlocker [177]
+#     electriciansworkstation [305]
+#     emergencylight [192]
+#     emergencysiren [229]
+#     extinguisher [153]
+#     extinguisherbracket [152]
+#     fabricator [53]
+#     inwallltiev2 [302, 303]
+#     labelsarroverticala [235, 236]
+#     mechanicsworkstation [304]
+#     memorycomponent [136]
+#     op_sepdebris1 [63, 218]
+#     op_sepposter3 [272]
+#     opdeco_construction_sign [49]
+#     opdeco_ladder [179]
+#     outpostoxygenerator [151]
+#     outpostreactor [83]
+#     oxygentank [210, 211, 212, 214]
+#     oxygentankshelf2 [178]
+#     piratedecal3 [215]
+#     rustwalldecal2 [240, 241, 244]
+#     shuttleenginewrecked [62]
+#     smallpump [138]
+#     smallverticalback [217]
+#     statusmonitor [231]
+#     thoriumfuelrod [84]
+#     vent [189]
+#     ventductb290deg [207]
+#     ventlargepipebenda1 [186, 187]
+#     ventpipea2 [180, 181]
+#     ventpipea290deg [188]
+#     waterdetector [137]
+#   junctionbox 169, 170, 171: wired
+#   decowire11 220: blocks door 55
+#   metal_box4 247: blocks ladder 131
+#   cableholdervertical 203: the bare cable holder 168 runs in the same place
+key = "engineering03"
+display_name = "Furnished Engineering Module 3"
+description = "The engineering module dressed as a workshop: crates, a desk, a medium shelf, a medium steel cabinet (empty), a computer and chair, shipyard signs with neon lights and wall wiring already in place, with the machine floor and the mechanic's and electrician's workstation spots kept clear. Furniture sold in the catalogues can be picked up again."
+summary = "crates, a desk, a medium shelf, an empty medium steel cabinet, a computer and chair, shipyard signs with neon lights and wall wiring, and floor kept clear for a mechanic's and an electrician's workstation"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyEngineering_03.sub"
+bare_prefab = "engineeringmodule03"
+output = "Furnished_Engineering_03.sub"
+
+sources = { src = "Content/Map/Outposts/Engineering_G1.sub", adminc = "Content/Map/Outposts/AdminModule_01_Colony.sub", g1 = "Content/Map/Outposts/Admin_G1.sub" }
+
+pieces = [
+  # lower left room: the computer corner by the reactor hardpoint
+  { source = "src", id = 230, dx = 0, dy = 0, mount = "floor" },  # opdeco_computer
+  { source = "src", id = 232, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  { source = "src", id = 233, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 234, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1, hung on the wall
+  # lower right room, right of the stairs
+  { source = "src", id = 168, x = 765, bottom = -249, mount = "floor" },  # opdeco_box1, from under the stairs
+  { source = "src", id = 167, x = 844, bottom = -250, mount = "floor" },  # opdeco_box2, from under the stairs
+  { source = "src", id = 208, x = 838, bottom = -186, mount = "floor" },  # opdeco_boxes1, on the crate, off hardpoint 53
+  { source = "src", id = 222, dx = 0, dy = 0, mount = "wall" },  # decowire3
+  # upper right room
+  { source = "src", id = 158, x = 12, bottom = 8, mount = "floor", empty = true },  # mediumsteelcabinet, out of wall 67
+  { source = "src", id = 216, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign1.png
+  { source = "src", id = 219, dx = 0, dy = 0, mount = "floor" },  # decowire13
+  { source = "src", id = 243, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
+  { source = "src", id = 75, dx = 0, dy = 18, mount = "wall" },  # finadeco10, out of the floor
+  { source = "src", id = 221, dx = 0, dy = 0, mount = "wall" },  # decowire4
+  # upper left room: a desk and a shelf under the shipyard sign
+  { key = "desk", source = "adminc", id = 285, x = -430, bottom = 8, mount = "floor" },  # opdeco_desk
+  { key = "shelf", source = "g1", id = 113, x = -292, bottom = 8, mount = "floor" },  # opdeco_shelfmedium
+  { source = "src", id = 237, dx = 0, dy = 0, mount = "wall" },  # op_shipyardsign2.png
+  { source = "src", id = 238, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1
+  { source = "src", id = 239, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 225, dx = 0, dy = 0, mount = "floor" },  # decowire9
+  { source = "src", id = 226, dx = 0, dy = 0, mount = "wall" },  # decowire15
+]
+
+# The vanilla twin's mechanic's (304) and electrician's (305) workstations; build them
+# with the catalogue.
+reserved = [
+  { label = "mechanic's workstation", rect = "-740,176,208,168", ignore = [
+    { id = 179, reason = "wall decal behind the workstation" },
+  ] },
+  { label = "electrician's workstation", rect = "347,-80,208,168", ignore = [
+    { id = 155, reason = "wall vent behind the workstation" },
+  ] },
+]

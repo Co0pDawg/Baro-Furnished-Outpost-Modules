@@ -1,0 +1,57 @@
+# Placement table: furnished medical module 01.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/MedicalModule_01.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyMedical_01, then tuned: the medical
+# cabinet moves 2 left, out of wall 84; the curtain rail, surgical lights and X-ray
+# screen hang on the wall over the bed, and the neon wire 206 on the wall over the
+# bench, rather than standing on each other; device hardpoint 188 stays clear.
+# The bare module has the doctor's workstation already; the twin has no other
+# catalogue workstation.
+# Left out:
+#   not allowed:
+#     banditprop19 [220]
+#     banditprop24 [199]
+#     labelsarroverticala [169]
+#     labelsarrowhorizontala [170]
+#     medicalfabricator [94]
+#     op_huskposter1 [108]
+#     op_huskposter3 [109, 126]
+#     op_sepdebris2 [200, 202]
+#     op_sepposter2 [219]
+#     rustitemdecal2 [201]
+#     rustwalldecal2 [177]
+key = "medical01"
+display_name = "Furnished Medical Module 1"
+description = "The medical module with a hospital bed, curtain, surgical lights and X-ray screen in the ward, a medical cabinet (empty), a waiting bench, a trash can, a wet floor sign, an ER sign and a SELF SERVE neon sign already in place. Furniture sold in the catalogues can be picked up again."
+summary = "a hospital bed with curtain, surgical lights and X-ray screen, an empty medical cabinet, a waiting bench, a trash can, a wet floor sign, an ER sign and a SELF SERVE neon sign"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyMedical_01.sub"
+bare_prefab = "medicalmodule01"
+output = "Furnished_Medical_01.sub"
+
+sources = { src = "Content/Map/Outposts/MedicalModule_01.sub" }
+
+pieces = [
+  { source = "src", id = 96, dx = -2, dy = 0, mount = "floor", empty = true },  # medcabinet, out of wall 84
+  { source = "src", id = 98, dx = 0, dy = 0, mount = "floor" },  # opdeco_hospitalbed
+  { source = "src", id = 99, dx = 0, dy = 0, mount = "wall" },  # opdeco_medcurtain
+  { source = "src", id = 102, dx = 0, dy = 0, mount = "wall" },  # ersign
+  { source = "src", id = 106, dx = 0, dy = 0, mount = "wall" },  # opdeco_xrayscreen
+  { source = "src", id = 107, dx = 0, dy = 0, mount = "wall" },  # opdeco_surgicallights
+  { source = "src", id = 125, dx = 0, dy = 0, mount = "wall" },  # decowire3
+  { source = "src", id = 145, dx = 0, dy = 0, mount = "wall" },  # neonlights
+  { source = "src", id = 146, dx = 0, dy = 0, mount = "wall" },  # neonlighte
+  { source = "src", id = 147, dx = 0, dy = 0, mount = "wall" },  # neonlightl
+  { source = "src", id = 148, dx = 0, dy = 0, mount = "wall" },  # neonlightf
+  { source = "src", id = 149, dx = 0, dy = 0, mount = "wall" },  # neonlighte
+  { source = "src", id = 150, dx = 0, dy = 0, mount = "wall" },  # neonlights
+  { source = "src", id = 151, dx = 0, dy = 0, mount = "wall" },  # neonlightr
+  { source = "src", id = 152, dx = 0, dy = 0, mount = "wall" },  # neonlightv
+  { source = "src", id = 153, dx = 0, dy = 0, mount = "wall" },  # neonlighte
+  { source = "src", id = 156, dx = 0, dy = 0, mount = "wall" },  # neonlightwire1
+  { source = "src", id = 157, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
+  { source = "src", id = 158, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 163, dx = 0, dy = 0, mount = "floor" },  # opdeco_medbench
+  { source = "src", id = 165, dx = 0, dy = 0, mount = "floor" },  # opdeco_trashcan
+  { source = "src", id = 206, dx = 0, dy = 0, mount = "wall" },  # neonlightwire4
+  { source = "src", id = 221, dx = 0, dy = 0, mount = "floor", drop_layer = true },  # op_wetsign
+  { source = "src", id = 222, dx = 0, dy = 0, mount = "wall" },  # neonlightwire2
+]

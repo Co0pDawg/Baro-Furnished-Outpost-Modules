@@ -1,0 +1,70 @@
+# Placement table: furnished medical module 04.
+# Drafted by tools/draft_layout.py from Content/Map/Outposts/MedicalModule_G2.sub
+# (dx 0, dy 0), whose hulls match the bare EmptyMedical_04, then tuned: the medical
+# cabinet, which blocked floor hatch 121, moves to the upper left room; the neon wire
+# 221 moves 90 left, from behind the X-ray screen, and the shop letters and store
+# sign hang on the wall rather than standing on the shelves; the crates 236 and 237,
+# in front of the bare crates, move to the lower right corner; the crate 193 moves
+# 5 right, out of wall 56; the garden poster moves 68 left, from behind ladder 85;
+# device hardpoint 203 stays clear.
+# The bare module has its own doctor's workstation (110), 15 right of the twin's
+# (113), so no floor is reserved; the chair 119 stands at the bare workstation.
+# Left out:
+#   not allowed:
+#     banditprop13 [1]
+#     banditprop6 [240]
+#     doctorsworkstation [113]
+#     graffiti6 [213]
+#     labelsarrowhorizontala [174, 206]
+#     medicalfabricator [112]
+#     op_huskposter1 [175]
+#     op_huskposter3 [167]
+#     op_sepbody [238]
+#     opdeco_ladder [192]
+#     opdeco_propagandaposter4 [241]
+#     opdeco_storagedoor [242, 243]
+#     rustitemdecal1 [198]
+#   op_medicalstoresign 180: other layer Coalition
+#   op_medicalstoresign 180: other layer Coalition
+#   opdeco_boxes1 194: on device hardpoint 203, and no free floor elsewhere
+key = "medical04"
+display_name = "Furnished Medical Module 4"
+description = "The medical module with a hospital bed, curtain, surgical lights and X-ray screen in the ward, a chair at the doctor's workstation, a medical cabinet (empty), crates, the NEXPHARMA shop letters and a medical store sign, an ER sign, a garden poster, neon lights and wall wiring already in place. Furniture sold in the catalogues can be picked up again."
+summary = "a hospital bed with curtain, surgical lights and X-ray screen, a chair, an empty medical cabinet, crates, shop letters and a medical store sign, an ER sign, a garden poster, neon lights and wall wiring"
+bare_file = "DLC/Home & Harbor/Content/Map/Outposts/EmptyMedical_04.sub"
+bare_prefab = "medicalmodule04"
+output = "Furnished_Medical_04.sub"
+
+sources = { src = "Content/Map/Outposts/MedicalModule_G2.sub" }
+
+pieces = [
+  # upper right room: the ward and the doctor's workstation
+  { source = "src", id = 115, dx = 0, dy = 0, mount = "floor" },  # opdeco_hospitalbed
+  { source = "src", id = 120, dx = 0, dy = 0, mount = "wall" },  # opdeco_medcurtain
+  { source = "src", id = 204, dx = 0, dy = 0, mount = "wall" },  # opdeco_surgicallights
+  { source = "src", id = 220, dx = 0, dy = 0, mount = "wall" },  # opdeco_xrayscreen3
+  { source = "src", id = 221, dx = -90, dy = 0, mount = "wall" },  # neonlightwire1, from behind the X-ray screen
+  { source = "src", id = 119, dx = 0, dy = 0, mount = "floor" },  # opdeco_chair1
+  # upper left room
+  { source = "src", id = 61, dx = 0, dy = 0, mount = "wall" },  # ersign
+  { source = "src", id = 118, x = -400, bottom = 24, mount = "floor", empty = true },  # medcabinet, off floor hatch 121
+  # lower room: the shop front
+  { source = "src", id = 209, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitlettern
+  { source = "src", id = 210, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitlettere
+  { source = "src", id = 211, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitletterx
+  { source = "src", id = 207, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitletterp
+  { source = "src", id = 208, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitletterh
+  { source = "src", id = 212, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitlettera
+  { source = "src", id = 214, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitletterr
+  { source = "src", id = 215, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitletterm
+  { source = "src", id = 216, dx = 0, dy = 0, mount = "wall" },  # labelscaptureitlettera
+  { source = "src", id = 235, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_medicalstoresign
+  # lower room, elsewhere
+  { source = "src", id = 193, dx = 5, dy = 0, mount = "floor" },  # opdeco_box1, out of wall 56
+  { source = "src", id = 195, dx = -68, dy = 0, mount = "wall" },  # op_gardenposter1, from behind ladder 85
+  { source = "src", id = 196, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # decowire13
+  { source = "src", id = 197, dx = 0, dy = 0, mount = "wall" },  # decowire11
+  { source = "src", id = 239, dx = 0, dy = 0, mount = "floor", drop_layer = true },  # decowire9
+  { source = "src", id = 236, x = 596, bottom = -234, mount = "floor", drop_layer = true },  # opdeco_box5, from in front of the bare crates
+  { source = "src", id = 237, x = 581, bottom = -194, mount = "floor", drop_layer = true },  # opdeco_boxes2, on the crate
+]
