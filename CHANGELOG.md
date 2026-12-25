@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-25)
+
+- Furnished Farming Modules 1 to 4 are rebuilt from the farming modules Home & Harbor ships now. The DLC re-saved them for game version 1.15.38.1, after 0.1.0 was built from the 1.15.12.0 save. The three medium lamps in each module (`lightfluorescentm01`) are detachable, as in the bare modules since Home & Harbor 1.29.5.0; the other lamps stay fixed, as in the bare modules. The furniture, grow lights and wiring this mod adds are unchanged.
+- Furnished Farming Modules 1, 3 and 4 also take the other changes the DLC made in that save: vents carry the infestable vent data, the intake vent links to `oxygentankrefiller` as well, OR components have a new `set_falseoutput` pin, and some decorations are tagged `decoration`. Module 2 already had those.
+- Furnished Farming Module 2: Home & Harbor renumbered the module's entity IDs when it re-saved it, so its placement table (`tools/layouts/farming02.toml`) now uses the new numbers.
+- Built for game version 1.15.41.0 and Home & Harbor 1.29.6.0. The other 26 furnished modules are unchanged.
+
 ## 0.1.0 (2026-12-15)
 
 - Furnished Nightclub, Crew, Basin and Bathhouse modules, built from the Home & Harbor modules for game version 1.15.38.1.
