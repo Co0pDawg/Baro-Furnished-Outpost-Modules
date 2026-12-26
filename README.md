@@ -216,3 +216,5 @@ folder that is not a Barotrauma install with Home & Harbor, they fail.
 The tools and tests are MIT licensed (see `LICENSE`). The furnished `.sub`
 files contain Barotrauma and Home & Harbor module and item data. That content
 belongs to its owners, is not covered by the MIT licence, and needs the DLC.
+
+<sub>🤖 Generated with [Claude Code](https://claude.com/claude-code), built with [Orc-istration](https://github.com/Co0pDawg/Orc-istration) 🧌 in [Orca ADE](https://github.com/stablyai/orca) 🐋</sub>
