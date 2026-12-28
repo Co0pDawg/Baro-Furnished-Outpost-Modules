@@ -9,11 +9,18 @@
 # bare relay is switched by the room's light switch, so here every grow light
 # and planter takes a power wire straight from an added fixed junction box.
 #
+# Bare IDs: every bare entity ID below is the DLC's EmptyFarming_02 as saved for
+# game 1.15.38.1.  That save closed the gaps in the old numbering (139, 207 and
+# 208 were unused), so bare IDs up to 138 are as before and the ones above moved
+# down: 191 is now 190, wire 198 is 197, wire 199 is 198, switch 260 is 257 and
+# light 262 is 259.  IDs of the vanilla twin (the sources and the left out list)
+# are unchanged.
+#
 # Power: bare box 78 is linked to no door and full (5 of 5).  Bare light wire
-# 198 (box 78 to light 262) moves its box end to jb1 and the trunk from box 78
-# takes its pin.  jb1: trunk, wire 198, chain to jb2, right planter and light
+# 197 (box 78 to light 259) moves its box end to jb1 and the trunk from box 78
+# takes its pin.  jb1: trunk, wire 197, chain to jb2, right planter and light
 # (5 of 5); jb2: chain, left and middle planters and lights (5 of 5).
-# Door-linked boxes 77 and 191 keep their bare pin counts.
+# Door-linked boxes 77 and 190 keep their bare pin counts.
 #
 # Left out: boxes 174 (blocks floor duct 71 and the reserved floor), plaque
 # 228 (blank without its label), the Separatists-layer planter 288, loot and
@@ -44,8 +51,8 @@ pieces = [
   { key = "light_m", template = "growlight", x = 85, bottom = -66, mount = "wall" },  # below bare light 86
 
   { key = "planter_r", template = "smallplanter", x = 190, bottom = -201, mount = "floor" },  # off the foot of stairs 46
-  { key = "light_r", template = "growlight", x = 177, bottom = -52, mount = "wall" },  # left of bare light 262
-  { source = "farm2", id = 98, x = 345, bottom = -130, mount = "wall" },  # op_gardenplanter3, below jb1 and clear of switch 260
+  { key = "light_r", template = "growlight", x = 177, bottom = -52, mount = "wall" },  # left of bare light 259
+  { source = "farm2", id = 98, x = 345, bottom = -130, mount = "wall" },  # op_gardenplanter3, below jb1 and clear of switch 257
   { source = "farm2", id = 99, dx = 0, dy = 0, mount = "wall", drop_layer = true },  # op_gardenplanter3
   { source = "farm2", id = 165, x = -52, bottom = -313, mount = "floor" },  # opdeco_boxes2
   { source = "farm2", id = 164, x = 52, bottom = -314, mount = "floor" },  # opdeco_box3
@@ -60,25 +67,25 @@ pieces = [
 ]
 
 wires = [
-  { key = "trunk", template = 199, from = { entity = 78, connection = "power" }, to = { piece = "jb1", connection = "power" }, nodes = [[472, 160], [472, 240], [410, 240], [410, 0], [364, 0]] },
-  { key = "chain", template = 199, from = { piece = "jb1", connection = "power" }, to = { piece = "jb2", connection = "power" }, nodes = [[344, -4], [344, 0], [-128, 0], [-128, -4]] },
-  { key = "w_planter_r", template = 199, from = { piece = "jb1", connection = "power" }, to = { piece = "planter_r", connection = "power" }, nodes = [[360, -70], [360, -110], [216, -110], [216, -170]] },
-  { key = "w_light_r", template = 199, from = { piece = "jb1", connection = "power" }, to = { piece = "light_r", connection = "power" }, nodes = [[368, -20], [368, -44], [250, -44]] },
-  { key = "w_planter_l", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "planter_l", connection = "power" }, nodes = [[-140, -70], [-140, -110], [18, -110], [18, -170]] },
-  { key = "w_light_l", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "light_l", connection = "power" }, nodes = [[-132, -20], [-132, -44], [-10, -44]] },
-  { key = "w_planter_m", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "planter_m", connection = "power" }, nodes = [[-124, -70], [-124, -116], [126, -116], [126, -160]] },
-  { key = "w_light_m", template = 199, from = { piece = "jb2", connection = "power" }, to = { piece = "light_m", connection = "power" }, nodes = [[-116, -20], [-116, -58], [100, -58]] },
+  { key = "trunk", template = 198, from = { entity = 78, connection = "power" }, to = { piece = "jb1", connection = "power" }, nodes = [[472, 160], [472, 240], [410, 240], [410, 0], [364, 0]] },
+  { key = "chain", template = 198, from = { piece = "jb1", connection = "power" }, to = { piece = "jb2", connection = "power" }, nodes = [[344, -4], [344, 0], [-128, 0], [-128, -4]] },
+  { key = "w_planter_r", template = 198, from = { piece = "jb1", connection = "power" }, to = { piece = "planter_r", connection = "power" }, nodes = [[360, -70], [360, -110], [216, -110], [216, -170]] },
+  { key = "w_light_r", template = 198, from = { piece = "jb1", connection = "power" }, to = { piece = "light_r", connection = "power" }, nodes = [[368, -20], [368, -44], [250, -44]] },
+  { key = "w_planter_l", template = 198, from = { piece = "jb2", connection = "power" }, to = { piece = "planter_l", connection = "power" }, nodes = [[-140, -70], [-140, -110], [18, -110], [18, -170]] },
+  { key = "w_light_l", template = 198, from = { piece = "jb2", connection = "power" }, to = { piece = "light_l", connection = "power" }, nodes = [[-132, -20], [-132, -44], [-10, -44]] },
+  { key = "w_planter_m", template = 198, from = { piece = "jb2", connection = "power" }, to = { piece = "planter_m", connection = "power" }, nodes = [[-124, -70], [-124, -116], [126, -116], [126, -160]] },
+  { key = "w_light_m", template = 198, from = { piece = "jb2", connection = "power" }, to = { piece = "light_m", connection = "power" }, nodes = [[-116, -20], [-116, -58], [100, -58]] },
 ]
 
-# Bare wire 198 (box 78 to light 262) moves its box end to jb1, so the trunk
+# Bare wire 197 (box 78 to light 259) moves its box end to jb1, so the trunk
 # takes its pin on box 78.
 reroutes = [
-  { wire = 198, from = { entity = 78, connection = "power" }, to = { piece = "jb1", connection = "power" }, nodes = [[352, -10], [352, -30], [296, -30]] },
+  { wire = 197, from = { entity = 78, connection = "power" }, to = { piece = "jb1", connection = "power" }, nodes = [[352, -10], [352, -30], [296, -30]] },
 ]
 
 exceptions = [
-  { id = 78, reason = "bare junction box fed by box 77: wire 198 moves to jb1 and the trunk to jb1 takes its pin, so it stays at 5 of 5" },
-  { id = 198, reason = "bare light wire: its box end moves from junction box 78 to jb1, and its route is redrawn" },
+  { id = 78, reason = "bare junction box fed by box 77: wire 197 moves to jb1 and the trunk to jb1 takes its pin, so it stays at 5 of 5" },
+  { id = 197, reason = "bare light wire: its box end moves from junction box 78 to jb1, and its route is redrawn" },
 ]
 
 reserved = [

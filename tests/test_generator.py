@@ -734,7 +734,7 @@ def test_install_without_the_game_or_the_dlc_is_refused(tmp_path: Path) -> None:
 
 # The game version the committed files were built for; test_game.py checks the
 # committed filelist against the installed DLC's version.
-BUILT_FOR = "1.15.38.1"
+BUILT_FOR = "1.15.41.0"
 
 
 def test_committed_filelist_registers_only_prefabs_and_texts() -> None:

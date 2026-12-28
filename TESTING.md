@@ -120,6 +120,7 @@ for its kind.
 - [ ] Build another module next to it at each door and hatch in turn: the neighbour gets power, and the debug console shows no "Failed to connect junction boxes" warning.
 - [ ] The two added junction boxes cannot be picked up with the device catalogue.
 - [ ] A farmer's workstation fits on the clear floor.
+- [ ] Lamps: build the bare farming module of the same number next to the furnished one, and try to detach each lamp in both (the decoration catalogue sells lamps). Home & Harbor 1.29.5.0 made the three medium lamps (`lightfluorescentm01`) in each farming module detachable. The same three must detach in the furnished module, and the larger and LED lamps stay fixed in both. In Module 2 the three are the lamps between the two LED lamps at the ends of the planting room.
 
 ### Furnished Medical Modules 1 to 4
 
